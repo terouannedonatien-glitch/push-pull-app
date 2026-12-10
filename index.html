@@ -7,688 +7,162 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Push Pull">
-<meta name="theme-color" content="#E3E6E4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191C1F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0B0D" media="(prefers-color-scheme: dark)">
 <meta name="data-through" content="2026-12-10">
 <title>Push Pull</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
+<link rel="preload" href="vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/fonts.css">
-
-
-<style>
-body{margin:0;background:#E3E6E4}
-@media (prefers-color-scheme: dark){body{background:#191C1F}}
-.app{--ground:#E3E6E4;--surface:#F4F5F3;--surface-2:#EBEEEC;--ink:#15171A;--ink-2:#454B52;--line:#B9C0BD;--line-2:#D2D7D4;--edge:#767E84;--slab:#15171A;--slab-ink:#F4F5F2;--slab-2:#A9B0B6;--push:#2455C3;--push-on:#FFFFFF;--push-soft:#CBD8F2;--pull:#F08A24;--pull-2:#F7B26C;--pull-on:#15171A;--pull-soft:#F6D8B8;--alert:#B3261E;--focus:#2455C3;--scrim:rgba(12,14,16,.55);--f-sans:"Archivo","Helvetica Neue",Helvetica,system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;min-height:100vh;background:var(--ground);color:var(--ink);font-family:var(--f-sans);font-size:16px;line-height:1.45;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-.app.t-dark{--ground:#191C1F;--surface:#212529;--surface-2:#282D31;--ink:#EEF0EE;--ink-2:#AAB1B7;--line:#454C52;--line-2:#32383D;--edge:#7C858C;--slab:#F4F5F2;--slab-ink:#15171A;--slab-2:#4E555C;--push:#3463D6;--push-on:#FFFFFF;--push-soft:#25385F;--pull:#F59A3C;--pull-2:#C97A2C;--pull-on:#15171A;--pull-soft:#4A3420;--alert:#FF8A80;--focus:#93B3FF;--scrim:rgba(0,0,0,.62)}
-@media (prefers-color-scheme: dark){.app.t-auto{--ground:#191C1F;--surface:#212529;--surface-2:#282D31;--ink:#EEF0EE;--ink-2:#AAB1B7;--line:#454C52;--line-2:#32383D;--edge:#7C858C;--slab:#F4F5F2;--slab-ink:#15171A;--slab-2:#4E555C;--push:#3463D6;--push-on:#FFFFFF;--push-soft:#25385F;--pull:#F59A3C;--pull-2:#C97A2C;--pull-on:#15171A;--pull-soft:#4A3420;--alert:#FF8A80;--focus:#93B3FF;--scrim:rgba(0,0,0,.62)}}
-.app *,.app *::before,.app *::after{box-sizing:border-box}
-:where(.app) :where(h1,h2,h3,p,dl,dd,ul,ol,figure){margin:0}
-:where(.app) button{font:inherit;color:inherit;cursor:pointer}
-:where(.app) a{color:var(--ink);text-underline-offset:3px}
-.app :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.shell{min-height:100vh}
-.side{display:none}
-.main{width:100%;max-width:760px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;min-height:62px;margin:0 -16px;padding:6px 8px 6px 16px;background:var(--ground);border-bottom:2px solid var(--ink)}
-.wk{display:flex;align-items:center;gap:10px;min-height:48px;min-width:0;flex:1 1 auto}
-.wk-c{display:flex;flex-direction:column;gap:1px;min-width:0}
-.wk-f{font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.25}
-.wk-n{font-stretch:62%;font-weight:800;font-size:36px;line-height:1}
-.wk-d{font-size:14px;font-weight:600;color:var(--ink-2)}
-.wk-tag{display:inline-flex;align-items:center;min-height:28px;padding:0 8px;border:1.5px solid var(--ink);border-radius:2px;background:var(--surface);font-size:12px;font-weight:700;white-space:nowrap}
-.tag-deload,.hatch{background-image:repeating-linear-gradient(45deg,transparent 0 5px,var(--line) 5px 7px)}
-.top-sp{flex-grow:0}
-.iconbtn{width:48px;height:48px;display:grid;place-items:center;border:0;background:none;border-radius:4px;flex:none}
-.iconbtn svg{width:24px;height:24px}
-.botnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom)}
-.nb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;padding:6px 2px;border:0;background:none;color:var(--ink-2);font-size:12px;font-weight:600;font-stretch:75%;line-height:1.1;text-align:center}
-.nb svg{width:24px;height:24px;flex:none}
-.nb.on{color:var(--ink);font-weight:800}
-.botnav .nb.on::before{content:"";position:absolute;top:-2px;left:18%;right:18%;height:5px;background:var(--ink)}
-.brand{display:flex;align-items:center;gap:12px;padding:6px 12px 22px}
-.brand-mark{font-stretch:62%;font-weight:800;font-size:30px;line-height:1;padding:6px 7px;background:var(--ink);color:var(--ground);border-radius:2px}
-.brand-txt{display:flex;flex-direction:column;line-height:1.15;font-size:14px}
-.brand-txt strong{font-size:17px}
-.side-sp{flex-grow:1}
-.view{display:flex;flex-direction:column;gap:18px;padding-top:14px}
-.v-narrow{max-width:760px}
-.vh{font-stretch:75%;font-weight:800;font-size:34px;line-height:1.05;letter-spacing:-.01em}
-.bh{font-stretch:87%;font-weight:800;font-size:22px;line-height:1.15}
-.bh3{font-weight:800;font-size:17px;line-height:1.25}
-.block{display:flex;flex-direction:column;gap:12px;border-top:2px solid var(--ink);padding-top:12px}
-.prose{display:flex;flex-direction:column;gap:10px;max-width:70ch}
-.prose ul{display:flex;flex-direction:column;gap:6px;padding-left:20px}
-.muted{color:var(--ink-2);font-size:14px}
-.note{font-size:14px;color:var(--ink-2)}
-.term{display:inline;padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline dotted 1.5px;text-underline-offset:3px;cursor:help}
-.cite{display:inline;padding:0;border:0;background:none;font:inherit;color:inherit;font-weight:600;text-decoration:underline 1.5px;text-underline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border:2px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--ground);font-weight:700;font-size:16px;text-decoration:none;text-align:center}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.sm{min-height:44px;font-size:15px;padding:0 14px}
-.btn.wide{width:100%}
-.btn.warn{background:var(--alert);border-color:var(--alert);color:var(--ground)}
-.btnrow{display:flex;flex-wrap:wrap;gap:8px}
-.sp{display:inline-flex;align-items:center;min-height:26px;padding:0 9px;border-radius:2px;font-weight:700;font-size:14px;line-height:1;white-space:nowrap}
-.sp-push{background:var(--push);color:var(--push-on)}
-.sp-pull{background:repeating-linear-gradient(135deg,var(--pull) 0 5px,var(--pull-2) 5px 9px);color:var(--pull-on)}
-.sp-legs{background:var(--legs);color:var(--legs-on)}
-.sp-other{background:var(--surface-2);color:var(--ink);border:1.5px solid var(--edge)}
-.sp-sm{min-height:22px;font-size:12px;padding:0 7px}
-.sw{flex:none;width:12px;height:28px;border-radius:2px}
-.sw-push{background:var(--push)}
-.sw-pull{background:repeating-linear-gradient(135deg,var(--pull) 0 4px,var(--pull-2) 4px 7px)}
-.sw-legs{background:var(--legs)}
-.kind{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--ink-2)}
-.glyph{width:22px;height:16px;fill:currentColor;flex:none}
-.sess-head{display:flex;flex-direction:column;gap:6px}
-.sess-tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.sess-title{font-stretch:75%;font-weight:800;font-size:42px;line-height:1;letter-spacing:-.01em}
-.sess-meta{font-size:15px;color:var(--ink-2)}
-.dot{width:10px;height:10px;border:1.5px solid var(--ink-2);border-radius:1px}
-.dot.on{background:var(--ink);border-color:var(--ink)}
-.sets{display:flex;flex-direction:column}
-.ctrl{position:sticky;top:62px;z-index:15;display:flex;align-items:center;gap:8px;overflow-x:auto;margin:0 -16px;padding:8px 16px;background:var(--ground);border-bottom:1px solid var(--line);scrollbar-width:none}
-.ctrl::-webkit-scrollbar{display:none}
-.seg{flex:none;display:inline-flex;border:2px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--surface)}
-.seg button{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:48px;padding:0 14px;border:0;background:transparent;font-weight:700;font-size:15px;white-space:nowrap;border-radius:0}
-.seg button+button{border-left:2px solid var(--ink)}
-.seg button.on{background:var(--ink);color:var(--ground)}
-.seg .sw{width:10px;height:20px}
-.legend{font-size:15px;padding:2px 0 4px}
-.pcards{display:flex;flex-direction:column;gap:22px}
-.pcard{display:flex;flex-direction:column;gap:8px;border-top:2px solid var(--ink);padding-top:10px}
-.pcard-h{display:flex;flex-direction:column;gap:2px}
-.pcard-name{font-weight:800;font-size:18px;line-height:1.2}
-.pcard-scheme{font-stretch:75%;font-weight:800;font-size:17px}
-.pcard-meta{font-size:13px;color:var(--ink-2)}
-.strip{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:74px;gap:6px;overflow-x:auto;margin:0 -16px;padding:2px 16px 10px;list-style:none}
-.cell{display:flex;flex-direction:column;gap:3px;min-height:86px;padding:7px 8px;border:1.5px solid var(--line);border-radius:3px;background:var(--surface)}
-.cw{font-size:12px;font-weight:700;color:var(--ink-2);white-space:nowrap}
-.cl{font-stretch:62%;font-weight:800;font-size:27px;line-height:1}
-.cr{font-size:14px;font-weight:700}
-.cell.deload{background-image:repeating-linear-gradient(45deg,transparent 0 6px,var(--line-2) 6px 8px)}
-.cell.now{background:var(--ink);border-color:var(--ink);color:var(--ground)}
-.cell.now .cw{color:var(--ground)}
-.pgrid{display:none}
-.pg-row{display:grid;grid-template-columns:var(--cols);border-bottom:1px solid var(--line-2)}
-.pg-row>*{display:flex;align-items:center;padding:9px 10px;min-width:0}
-.pg-head{border-bottom:2px solid var(--ink)}
-.pg-head>*{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px}
-.pg-hname{font-weight:800;font-size:14px;line-height:1.2}
-.pg-hscheme{font-size:13px;font-weight:600;color:var(--ink-2)}
-.pg-w{gap:8px;font-stretch:75%;font-weight:800;font-size:18px}
-.pg-cell{font-stretch:87%;font-weight:700;font-size:17px;white-space:nowrap}
-.pg-row.deload{background-image:repeating-linear-gradient(45deg,transparent 0 8px,var(--line-2) 8px 10px)}
-.pg-row.now{background:var(--ink);color:var(--ground)}
-.pg-row.now .pg-hscheme{color:var(--ground)}
-.pg-tag{font-stretch:100%;font-size:12px;font-weight:700;padding:1px 5px;border:1.5px solid currentColor;border-radius:2px;white-space:nowrap}
-.dtable{border-top:2px solid var(--ink);font-size:15px}
-.drow{display:grid;grid-template-columns:var(--cols);gap:0 12px;padding:8px 0;border-bottom:1px solid var(--line-2);align-items:baseline}
-.drow.dhead{font-size:13px;font-weight:700;color:var(--ink-2)}
-.dnum{font-stretch:87%;font-weight:700}
-.em{font-weight:800;text-decoration:underline 2px;text-underline-offset:3px}
-.dim{color:var(--ink-2);font-weight:500}
-.status{display:flex;flex-direction:column;gap:8px;padding:14px;border:2px solid var(--ink);border-radius:4px;background:var(--surface)}
-.status-t{font-size:16px;font-weight:600;line-height:1.4}
-.ms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.ms-cell{display:flex;flex-direction:column;gap:4px;padding:12px;border:2px solid var(--ink);border-radius:4px}
-.ms-cell.cur{background:var(--ink);color:var(--ground)}
-.ms-w{font-stretch:62%;font-weight:800;font-size:56px;line-height:.9}
-.ms-l{font-size:14px;font-weight:600}
-.filebtn{position:relative;overflow:hidden}
-.filebtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.filebtn:focus-within{outline:3px solid var(--focus);outline-offset:2px}
-.legend-k{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--ink-2)}
-.legend-k span{display:inline-flex;align-items:center;gap:6px}
-.lk{width:22px;height:12px;flex:none}
-.lk-band{background:var(--push-soft);border:1px solid var(--line)}
-.lk-p2{height:3px;background:var(--ink)}
-.lk-p3{height:2px;background:var(--ink-2)}
-.lk-thr{height:0;border-top:2px dashed var(--alert)}
-.lk-rec{width:2px;height:14px;border-left:2px dotted var(--ink-2)}
-.lk-pt{width:10px;height:10px;border-radius:50%;background:var(--ink)}
-.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:28px 32px}
-.chart{display:flex;flex-direction:column;gap:6px;border-top:2px solid var(--ink);padding-top:10px}
-.chart-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.chart-h h3{font-weight:800;font-size:17px;flex-grow:1}
-.ec{display:inline-flex;align-items:center;min-height:26px;padding:0 8px;border:1.5px solid var(--ink);border-radius:2px;font-stretch:87%;font-weight:800;font-size:14px;white-space:nowrap}
-.ec.up{background:var(--ink);color:var(--ground)}
-.ec.warn{border-color:var(--alert);color:var(--alert)}
-.ec.nm{border-style:dashed;color:var(--ink-2);border-color:var(--ink-2)}
-.chart-unit{font-size:13px;color:var(--ink-2)}
-.chart svg{display:block;width:100%;height:auto;overflow:visible}
-.chart .g{stroke:var(--line-2);stroke-width:1}
-.chart .band{stroke:none}
-.chart .band-push{fill:var(--push-soft)}
-.chart .band-pull{fill:var(--pull-soft)}
-.chart .band-neutral{fill:var(--line-2)}
-.chart .rec{stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:1.5 3}
-.chart .thr{fill:none;stroke:var(--alert);stroke-width:1.6;stroke-dasharray:5 3}
-.chart .p3{fill:none;stroke:var(--ink-2);stroke-width:1.3}
-.chart .p2{fill:none;stroke:var(--ink);stroke-width:2.2}
-.chart .pt{fill:var(--ink);stroke:var(--surface);stroke-width:2}
-.chart .ax{font-family:var(--f-sans);font-size:12px;font-weight:600;fill:var(--ink-2)}
-.chart .yl{text-anchor:end}
-.chart .xl{text-anchor:middle}
-.chart-read{font-size:14px;font-weight:600}
-.chart-phrase{font-size:14px;color:var(--ink-2)}
-.chiprow{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
-.chiprow::-webkit-scrollbar{display:none}
-.fchip{flex:none;min-height:44px;padding:0 12px;border:1.5px solid var(--edge);border-radius:4px;background:var(--surface);font-weight:600;font-size:14px;white-space:nowrap}
-.fchip.on{background:var(--ink);color:var(--ground);border-color:var(--ink)}
-.jsess{display:flex;flex-direction:column;gap:14px;border-top:2px solid var(--ink);padding-top:10px}
-.jsess-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.jsess-h h3{font-weight:700;font-size:16px}
-.jgroup{display:flex;flex-direction:column;gap:14px}
-.jgroup.ss{padding:10px;border:1.5px dashed var(--edge);border-radius:4px}
-.ss-label{font-size:13px;font-weight:800}
-.jex{display:flex;flex-direction:column;gap:6px}
-.jex-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.jex-name{font-weight:700}
-.tag{display:inline-flex;align-items:center;min-height:22px;padding:0 6px;border:1.5px solid var(--ink-2);border-radius:2px;color:var(--ink-2);font-size:12px;font-weight:700}
-.jsets{font-family:var(--f-mono);font-size:14px}
-.jrow{display:grid;grid-template-columns:44px minmax(0,1fr) 104px;gap:8px;padding:5px 0;border-bottom:1px solid var(--line-2);align-items:baseline}
-.jrow>span:last-child{text-align:right}
-.jrow.jhead{font-family:var(--f-sans);font-size:12px;font-weight:700;color:var(--ink-2)}
-.jrow.fx>span:nth-child(2),.jrow.fx>span:nth-child(3){text-decoration:line-through}
-.jrow.fu>span:nth-child(2){font-style:italic}
-.rstate{display:inline-block;margin-left:8px;font-family:var(--f-sans);font-size:12px;font-weight:800}
-.why{font-size:13px;color:var(--ink-2)}
-.why strong{color:var(--ink)}
-.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:12px}
-.field{display:flex;flex-direction:column;gap:4px;min-width:0}
-.field label{font-size:14px;font-weight:600}
-.field input{width:100%;min-height:48px;padding:0 12px;border:1.5px solid var(--edge);border-radius:4px;background:var(--surface);color:var(--ink);font:700 18px/1 var(--f-sans);font-variant-numeric:tabular-nums}
-.inrow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
-.inrow .field{flex:1 1 140px}
-.readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.readout{display:flex;flex-direction:column;gap:2px;padding:12px;border:1.5px solid var(--ink);border-radius:4px}
-.ro-v{font-stretch:62%;font-weight:800;font-size:40px;line-height:1}
-.ro-l{font-size:13px;font-weight:600;color:var(--ink-2)}
-.checks{display:flex;flex-direction:column}
-.check{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--line-2);cursor:pointer}
-.check input{width:24px;height:24px;flex:none;accent-color:var(--ink)}
-.check-t{display:flex;flex-direction:column;line-height:1.25}
-.check-t small{font-size:13px;color:var(--ink-2)}
-.list{display:flex;flex-direction:column;list-style:none;padding:0}
-.list li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;border-bottom:1px solid var(--line-2)}
-.mhist{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--line-2)}
-.mhist-d{font-weight:800}
-.mhist-v{font-size:14px;color:var(--ink-2)}
-.sec{border-top:2px solid var(--ink)}
-.sec:last-child{border-bottom:2px solid var(--ink)}
-.sec>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 0;list-style:none;cursor:pointer;font-stretch:87%;font-weight:800;font-size:20px;line-height:1.2}
-.sec>summary::-webkit-details-marker{display:none}
-.sec>summary::after{content:"+";flex:none;width:32px;text-align:center;font-stretch:62%;font-weight:700;font-size:32px;line-height:1}
-.sec[open]>summary::after{content:"\2212"}
-.sec-body{display:flex;flex-direction:column;gap:12px;padding:2px 0 26px;max-width:78ch}
-.sec-body ul{display:flex;flex-direction:column;gap:6px;padding-left:20px}
-.formula{padding:12px 16px;border:1.5px solid var(--line);border-radius:4px;background:var(--surface);font-size:19px;line-height:2.1;white-space:nowrap;overflow-x:auto}
-.formula .v{font-style:italic}
-.formula sub{font-size:.7em}
-.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .15em}
-.frac>span:first-child{padding:0 .25em .08em;border-bottom:1.5px solid currentColor}
-.frac>span:last-child{padding:.08em .25em 0}
-.rad{padding:0 .2em;border-top:1.5px solid currentColor}
-.fcap{font-size:13px;font-weight:600;color:var(--ink-2)}
-.fiches{display:flex;flex-direction:column}
-.fiche{border-top:1px solid var(--line)}
-.fiche>summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 0;list-style:none;cursor:pointer;font-weight:700;font-size:16px}
-.fiche>summary::-webkit-details-marker{display:none}
-.fiche>summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:600;width:28px;text-align:center}
-.fiche[open]>summary::after{content:"\2212"}
-.fbody{display:flex;flex-direction:column;gap:8px;padding:0 0 18px}
-.fk{display:block;font-size:13px;font-weight:700;color:var(--ink-2)}
-.refs{display:flex;flex-direction:column;list-style:none;padding:0}
-.ref{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;padding:12px 6px;border-bottom:1px solid var(--line-2);scroll-margin-top:90px}
-.ref.focus{background:var(--surface-2);box-shadow:inset 0 0 0 2px var(--ink)}
-.ref-n{font-stretch:62%;font-weight:800;font-size:24px;line-height:1}
-.ref-b{display:flex;flex-direction:column;gap:4px;min-width:0}
-.ref-b a{font-weight:600;font-size:14px;word-break:break-word}
-.scrim{position:fixed;inset:0;z-index:50;width:100%;height:100%;padding:0;border:0;background:var(--scrim);cursor:default}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;display:flex;flex-direction:column;gap:12px;max-height:86vh;overflow-y:auto;padding:0 16px calc(24px + env(safe-area-inset-bottom));background:var(--surface);color:var(--ink);border-top:3px solid var(--ink);border-radius:8px 8px 0 0;animation:up .18s ease-out}
-@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-.sheet-h{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 8px;background:var(--surface);border-bottom:1px solid var(--line-2)}
-.sheet-t{font-stretch:87%;font-weight:800;font-size:22px;line-height:1.2}
-.weekgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.weekgrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;border:1.5px solid var(--edge);border-radius:4px;background:var(--surface);font-stretch:75%;font-weight:800;font-size:20px;line-height:1.1}
-.weekgrid button small{font-stretch:100%;font-size:12px;font-weight:600}
-.weekgrid button.deload{background-image:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 8px)}
-.weekgrid button.on{background:var(--ink);color:var(--ground);border-color:var(--ink)}
-.warnline{font-size:14px;font-weight:700;color:var(--alert)}
-@media (min-width:960px){
-.shell{display:grid;grid-template-columns:240px minmax(0,1fr)}
-.side{position:sticky;top:0;display:flex;flex-direction:column;gap:2px;height:100vh;padding:20px 12px;background:var(--surface);border-right:2px solid var(--ink)}
-.side .nb{flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:0 12px;font-size:16px;font-stretch:100%;border-radius:4px;text-align:left}
-.side .nb.on{background:var(--ink);color:var(--ground)}
-.botnav,.top-set{display:none}
-.main{max-width:1160px;padding:0 40px 64px}
-.top{margin:0 -40px;padding:8px 40px}
-.ctrl{margin:0 -40px;padding:10px 40px}
-.pcards{display:none}
-.pgrid{display:block;border-top:2px solid var(--ink)}
-.sheet{left:50%;right:auto;bottom:32px;width:620px;margin-left:-310px;border:2px solid var(--ink);border-radius:6px}
-}
-.app{--s1:#2455C3;--s2:#1A9A70;--good:#12784A;--good-soft:#D5EDDF;--bad-soft:#F7D9D6}
-.app.t-dark{--s1:#4F82F0;--s2:#1FA678;--good:#4CC38A;--good-soft:#173D2A;--bad-soft:#4A2320}
-@media (prefers-color-scheme: dark){.app.t-auto{--s1:#4F82F0;--s2:#1FA678;--good:#4CC38A;--good-soft:#173D2A;--bad-soft:#4A2320}}
-.dhead:not(.drow){display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.dash{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"ana" "over";gap:26px}
-.d-ana{grid-area:ana}
-.d-main{grid-area:main;display:flex;flex-direction:column;gap:14px;min-width:0}
-.d-over{grid-area:over;display:flex;flex-direction:column;gap:14px;min-width:0}
-.ana{display:flex;flex-direction:column;gap:12px;padding:14px;border:2px solid var(--ink);border-radius:4px;background:var(--surface)}
-.ana-top{display:flex;flex-direction:column;gap:2px}
-.ana-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.ak{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-top:1px solid var(--line-2)}
-.ak-v{font-stretch:62%;font-weight:800;font-size:28px;line-height:1}
-.ak-l{font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.25}
-.ana-l{display:flex;flex-direction:column;gap:10px;padding-left:18px;font-size:15px}
-.alink{display:inline;padding:0;border:0;background:none;font:inherit;font-weight:800;color:inherit;text-decoration:underline 1.5px;text-underline-offset:3px}
-.ana-late{font-size:14px;padding-top:10px;border-top:1px solid var(--line-2)}
-.picker{position:sticky;top:62px;z-index:15;display:flex;align-items:center;gap:6px;overflow-x:auto;margin:0 -16px;padding:8px 16px;background:var(--ground);border-bottom:1px solid var(--line);scrollbar-width:none}
-.picker::-webkit-scrollbar{display:none}
-.pk-g{flex:none;padding:0 2px 0 8px;font-size:12px;font-weight:800;color:var(--ink-2)}
-.pk-g:first-child{padding-left:0}
-.pchip{flex:none;min-height:44px;padding:0 12px;border:1.5px solid var(--edge);border-radius:4px;background:var(--surface);font-weight:700;font-size:14px;white-space:nowrap}
-.pchip.on{background:var(--ink);color:var(--ground);border-color:var(--ink)}
-.xh{display:flex;flex-direction:column;gap:4px;scroll-margin-top:130px}
-.xh-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.xh-t h2{font-stretch:75%;font-weight:800;font-size:32px;line-height:1.05;letter-spacing:-.01em}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.tile{display:flex;flex-direction:column;gap:3px;min-width:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:4px;background:var(--surface)}
-.tile.hero{grid-column:1/-1;background:var(--slab);color:var(--slab-ink);border-color:var(--slab)}
-.t-l{font-size:12px;font-weight:700;color:var(--ink-2)}
-.tile.hero .t-l,.tile.hero .t-d{color:var(--slab-2)}
-.t-v{font-stretch:62%;font-weight:800;font-size:32px;line-height:1;font-variant-numeric:proportional-nums}
-.tile.hero .t-v{font-size:60px}
-.t-u{margin-left:4px;font-stretch:87%;font-weight:700;font-size:15px}
-.t-d{font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.3}
-.cbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;font-weight:600;color:var(--ink-2)}
-.lgd span{display:inline-flex;align-items:center;gap:6px}
-.lk{width:22px;height:12px;flex:none;overflow:visible}
-.mc{position:relative;margin:0;padding:4px 2px 0;border:1.5px solid var(--line);border-radius:4px;background:var(--surface)}
-.mc svg{display:block;width:100%;height:auto;touch-action:pan-y;overflow:visible}
-.mc-t{display:flex;justify-content:space-between;gap:8px;padding:6px 10px 0;font-size:12px;font-weight:700;color:var(--ink-2)}
-.c-g{stroke:var(--line-2);stroke-width:1}
-.c-ax{font-family:var(--f-sans);font-size:12px;font-weight:600;fill:var(--ink-2)}
-.c-yl{text-anchor:end}
-.c-xl{text-anchor:middle}
-.c-xl2{font-weight:500;font-size:12px}
-.c-rl{text-anchor:middle;font-size:12px}
-.c-tl{text-anchor:middle;font-size:12px;font-weight:800;fill:var(--ink)}
-.c-gl{text-anchor:end;font-size:12px;font-weight:800;fill:var(--ink)}
-.c-vl{text-anchor:middle;font-size:12px;font-weight:800;fill:var(--ink)}
-.c-band{fill:var(--ink-2);fill-opacity:.12;stroke:none}
-.mc-plot{position:relative}
-.sx-head{display:flex;flex-direction:column;gap:6px}
-.sx-how{font-size:14px;max-width:72ch}
-.sxg{display:flex;flex-direction:column;border-top:2px solid var(--ink);padding-top:10px;gap:0}
-.sxg-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:8px}
-.sxg-d{font-size:13px;font-weight:600;color:var(--ink-2)}
-.sxr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;padding:12px 0;border-bottom:1px solid var(--line-2)}
-.sxr.sxh{display:none}
-.sx-n{grid-column:1/-1;display:flex;flex-direction:column;gap:2px}
-.sx-n .alink{font-size:16px;text-align:left}
-.sx-n small{font-size:12px;color:var(--ink-2)}
-.sx-t{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:4px;border:1.5px solid var(--line);background:var(--surface);min-width:0}
-.sx-1{background:var(--slab);color:var(--slab-ink);border-color:var(--slab)}
-.sx-l{font-size:12px;font-weight:700;color:var(--ink-2)}
-.sx-1 .sx-l,.sx-1 .sx-r{color:var(--slab-2)}
-.sx-w{font-stretch:62%;font-weight:800;font-size:30px;line-height:1;font-variant-numeric:proportional-nums}
-.sx-r{font-size:13px;font-weight:600;color:var(--ink-2)}
-.sx-u{display:block;margin-top:2px;font-stretch:100%;font-size:12px;font-weight:700}
-.sx-u:empty{display:none}
-.sx-note{grid-column:1/-1;font-size:12px;color:var(--ink-2)}
-@media (min-width:700px){.sxr{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);align-items:center}.sxr.sxh{display:grid;padding:6px 0;font-size:12px;font-weight:700;color:var(--ink-2)}.sx-n{grid-column:auto}.sx-l{display:none}.sx-note{grid-column:1/-1}}
-.axl{position:absolute;inset:0;pointer-events:none}
-.al{position:absolute;font-size:12px;font-weight:600;line-height:1.15;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
-.al-u{font-weight:800;color:var(--ink)}
-.al-y{text-align:right;transform:translateY(-50%)}
-.al-x{text-align:center;transform:translateX(-50%)}
-.al-x b{display:block;font-weight:700;color:var(--ink)}
-.al-x i{display:block;font-style:normal;font-weight:500;font-size:12px}
-.al-r{font-size:12px;transform:translate(-50%,-100%)}
-.al-g{font-weight:800;color:var(--ink)}
-.al-v{font-weight:800;color:var(--ink)}
-.pseg{display:flex}
-.ind{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-@media (min-width:700px){.ind{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.icard{display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px;border:1.5px solid var(--line);border-radius:4px;background:var(--surface)}
-.icard h4{margin:0;font-weight:800;font-size:15px}
-.ld{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.ld-c{display:flex;flex-direction:column;gap:1px;padding-top:6px;border-top:1px solid var(--line-2)}
-.ld-n{font-size:12px;font-weight:700;color:var(--ink-2)}
-.ld-v{font-stretch:75%;font-weight:800;font-size:24px;line-height:1.1}
-.ld-c small{font-size:12px;color:var(--ink-2)}
-.iv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.iv b{font-stretch:62%;font-weight:800;font-size:34px;line-height:1}
-.itxt{font-size:14px}
-.icap{font-size:12px;font-weight:600;color:var(--ink-2)}
-.dh{display:flex;flex-wrap:wrap;gap:6px}
-.rk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.rk div{display:flex;flex-direction:column;gap:1px;padding-top:6px;border-top:1px solid var(--line-2);min-width:0}
-.rk span{font-size:12px;font-weight:700;color:var(--ink-2)}
-.rk b{font-size:14px;font-weight:800}
-.rp{display:flex;flex-direction:column;gap:12px}
-.rp-h2{padding-top:12px;border-top:2px solid var(--ink)}
-.al-top{font-size:12px;font-weight:700;transform:translateX(-50%)}
-.al-today{color:var(--ink);font-weight:800}
-.al-v,.al-t,.al-g{text-shadow:0 0 2px var(--surface),0 0 3px var(--surface),0 0 4px var(--surface)}
-.c-p2{fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:6 4}
-.c-p3{fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:1.5 3;stroke-linecap:round}
-.c-thr{fill:none;stroke:var(--alert);stroke-width:1.2;stroke-dasharray:4 3}
-.c-rec{stroke:var(--edge);stroke-width:1}
-.c-today{stroke:var(--ink);stroke-width:1;stroke-opacity:.45}
-.c-goal{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
-.c-s1{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.c-s2{fill:none;stroke:var(--s2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.c-d1{fill:var(--s1);stroke:var(--surface);stroke-width:2}
-.c-d2{fill:var(--s2);stroke:var(--surface);stroke-width:2}
-.c-sel{fill:none;stroke:var(--ink);stroke-width:2}
-.c-x{stroke:var(--ink);stroke-width:1}
-.c-bar{fill:var(--edge)}
-.c-bar.on{fill:var(--ink)}
-.tip{position:absolute;top:10px;z-index:3;display:flex;flex-direction:column;gap:3px;min-width:176px;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:var(--surface);color:var(--ink);font-size:12px;pointer-events:none}
-.tip-d{font-weight:800;font-size:13px}
-.tip-r{display:flex;align-items:center;gap:6px;color:var(--ink-2)}
-.tip-r b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
-.tk{display:inline-block;width:12px;height:0;border-top:2px solid var(--ink-2);flex:none}
-.tk1{border-color:var(--s1)}
-.tk2{border-color:var(--s2)}
-.tkp{border-top-style:dashed}
-.tip-s{font-size:12px;color:var(--ink-2)}
-.detail{display:flex;flex-direction:column;gap:10px;padding:14px;border:2px solid var(--ink);border-radius:4px;background:var(--surface)}
-.det-h{display:flex;flex-direction:column;gap:2px}
-.det-h h3{font-weight:800;font-size:17px}
-.det-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.dk{display:flex;flex-direction:column;gap:1px;padding-top:6px;border-top:1px solid var(--line-2)}
-.dk-l{font-size:12px;font-weight:600;color:var(--ink-2)}
-.dk-v{font-stretch:75%;font-weight:800;font-size:22px;line-height:1.1}
-.dk-d{font-size:12px;font-weight:600;color:var(--ink-2)}
-.jrow.dim>span:nth-child(2),.jrow.dim>span:nth-child(3){color:var(--ink-2)}
-.slist{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
-.srow{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr) minmax(0,.75fr) minmax(0,1.05fr) minmax(0,.75fr);gap:6px;align-items:center;width:100%;min-height:48px;padding:6px 4px;border:0;border-bottom:1px solid var(--line-2);background:none;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
-.srow.shead{min-height:32px;font-size:12px;font-weight:700;color:var(--ink-2)}
-.srow.on{background:var(--ink);color:var(--ground)}
-.srow .num{font-weight:800}
-.ocards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.ocard{display:flex;flex-direction:column;gap:4px;min-width:0;padding:10px;border:1.5px solid var(--line);border-radius:4px;background:var(--surface);text-align:left}
-.ocard.on{border:2px solid var(--ink)}
-.oc-h{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;line-height:1.2}
-.oc-h .sw{width:8px;height:16px}
-.oc-v{font-stretch:62%;font-weight:800;font-size:26px;line-height:1;font-variant-numeric:proportional-nums}
-.oc-u{margin-left:3px;font-stretch:87%;font-size:12px;font-weight:700}
-.spark{display:block;width:100%;height:auto;overflow:visible}
-.sp-p{fill:none;stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:4 3}
-.sp-s{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.sp-d{fill:var(--s1);stroke:var(--surface);stroke-width:1.5}
-.olist{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.orow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 0;border:0;border-bottom:1px solid var(--line-2);background:none;text-align:left;font-size:14px}
-.orow.on{font-weight:800}
-.orow small{color:var(--ink-2);font-size:12px;text-align:right}
-@media (min-width:700px){.tiles{grid-template-columns:1.5fr repeat(3,minmax(0,1fr))}.tile.hero{grid-column:auto}.det-k{grid-template-columns:repeat(4,minmax(0,1fr))}.ocards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:960px){.picker{margin:0;padding:8px 0;flex-wrap:wrap;top:62px}}
-@media (min-width:1180px){.dash{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"over ana";align-items:start}.ocards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.newbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;padding:10px 12px;border:2px solid var(--ink);border-radius:4px;background:var(--surface)}
-.newbar p{flex:1 1 200px;font-weight:700;font-size:15px}
-.nb-dot{width:10px;height:10px;border-radius:50%;background:var(--good);flex:none}
-.seg-tag{margin-left:2px;padding:1px 5px;border:1.5px solid currentColor;border-radius:2px;font-size:12px;font-weight:800;line-height:1.2}
-.sx-lead{font-size:16px;font-weight:600}
-.sx-alert{padding:10px 12px;border:2px solid var(--ink);border-radius:4px;font-weight:700;font-size:15px}
-.sx-foot{display:flex;flex-direction:column;gap:6px}
-.sx-off{padding-top:10px}
-.gg{grid-column:1/-1;display:flex;flex-direction:column;gap:4px}
-.gg-t{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--ink-2)}
-.gg-v{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.gg-bar,.gg-key{position:relative;height:8px;border-radius:4px;background:var(--line-2);overflow:hidden}
-.gg-n,.gg-f,.gg-key-n,.gg-key-f{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
-.gg-n,.gg-key-n{background:var(--edge)}
-.gg-f,.gg-key-f{background:var(--ink);z-index:1}
-.gg-help{font-size:13px;color:var(--ink-2)}
-.gg-key{display:inline-block;width:44px;margin-right:8px;vertical-align:middle}
-.gg-key-f{width:45%}.gg-key-n{width:72%}
-.dl{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:3px;font-size:12px;font-weight:800;line-height:1.35;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
-.dl::before{content:"";flex:none;width:0;height:0;border-left:4.5px solid transparent;border-right:4.5px solid transparent}
-.dl-up{background:var(--good-soft)}.dl-up::before{border-bottom:7px solid var(--good)}
-.dl-dn{background:var(--bad-soft)}.dl-dn::before{border-top:7px solid var(--alert)}
-.dl-eq{background:var(--surface-2)}.dl-eq::before{width:8px;height:2px;border:0;background:var(--ink-2)}
-.dl-none{padding:0;background:none;color:var(--ink-2);font-weight:600}.dl-none::before{display:none}
-.tile.hero .dl-none{color:var(--slab-2)}
-.srow.on .dl-none{color:var(--ground)}
-.ib{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:12px;line-height:1;vertical-align:middle;flex:none}
-.ib::after{content:"";position:absolute;inset:-12px}
-.bh-row{display:flex;align-items:center;gap:4px}
-.backbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 8px;border:1.5px solid var(--ink);border-radius:4px;background:var(--surface);font-weight:700;font-size:15px}
-.backbtn svg{width:20px;height:20px}
-.more{align-self:flex-start}
-.ogroup{display:flex;flex-direction:column;gap:8px}
-.ogh{display:flex}
-.ocard .ec{white-space:normal;max-width:100%}
-.oc-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
-.mus{display:flex;flex-direction:column;gap:4px}
-.mu{display:grid;grid-template-columns:78px minmax(0,1fr) 66px;gap:10px;align-items:center;min-height:44px}
-.mu-n{display:flex;flex-direction:column;font-weight:800;font-size:14px;line-height:1.15}
-.mu-n small{font-size:12px;font-weight:600;color:var(--ink-2)}
-.mu-track{position:relative;height:16px;border-radius:4px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line-2)}
-.mu-zone{position:absolute;top:0;bottom:0;background:var(--line)}
-.mu-bar{position:absolute;left:0;top:4px;bottom:4px;border-radius:0 4px 4px 0;background:var(--ink)}
-.mu-tick{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;background:var(--edge);box-shadow:0 0 0 1.5px var(--surface)}
-.mu-sc{min-height:16px}
-.mu-axis{position:relative;height:14px}
-.mu-t{position:absolute;top:0;transform:translateX(-50%);font-size:12px;font-weight:600;color:var(--ink-2)}
-.mu-v{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
-.mu-v b{font-stretch:75%;font-weight:800;font-size:20px}
-.mu-v small{font-size:12px;color:var(--ink-2);white-space:nowrap}
-.lk-mb,.lk-mt,.lk-mz{display:inline-block;flex:none}
-.lk-mb{width:18px;height:8px;border-radius:0 3px 3px 0;background:var(--ink)}
-.lk-mt{width:3px;height:14px;background:var(--edge)}
-.lk-mz{width:18px;height:12px;background:var(--line)}
-.c-tg{fill:none;stroke:var(--s2);stroke-width:1.5;stroke-dasharray:3 3}
-.c-gh{fill:var(--surface);stroke:var(--s2);stroke-width:2}
-.al-t{font-weight:800;color:var(--ink)}
-.pst{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.pst-r{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line-2)}
-.pst-n{font-weight:800;font-size:16px}
-.pst-s{font-stretch:75%;font-weight:800;font-size:17px}
-.pst-m{font-size:13px;color:var(--ink-2)}
-.pst-p{font-size:14px;font-weight:600}
-.rules{padding-left:20px}
-.px{display:block;width:100%;height:auto;overflow:visible}
-.px .b{fill:none;stroke:var(--ink);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round}
-.px .bf{fill:none;stroke:var(--ink);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round;opacity:.32}
-.px .t{fill:none;stroke:var(--ink);stroke-width:11;stroke-linecap:round}
-.px .tf{fill:var(--ink);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
-.px .hd{fill:var(--ink)}
-.px .g{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
-.px .ghost{opacity:.2}
-.px .mu{fill:var(--acc)}
-.px .mu2{fill:none;stroke:var(--acc);stroke-width:6.5;stroke-linecap:round}
-.px .mu3{fill:none;stroke:var(--acc);stroke-width:7;stroke-linecap:round}
-.px .mu4{fill:none;stroke:var(--acc);stroke-width:4.5;stroke-linecap:round}
-.px .soft{opacity:.6}
-.px .eq{fill:none;stroke:var(--ink-2);stroke-width:2;stroke-linecap:round}
-.px .eqf{fill:var(--ink-2)}
-.px .rail{stroke:var(--line);stroke-width:2.5}
-.px .bn{fill:var(--ink-2)}
-.px .bn2{fill:none;stroke:var(--ink-2);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.px .bk{fill:none;stroke:var(--line);stroke-width:2}
-.px .pl{fill:var(--ink-2)}
-.px .bar{stroke:var(--ink-2);stroke-width:3;stroke-linecap:round}
-.px .barf{stroke:var(--ink-2);stroke-width:3.6;stroke-linecap:round}
-.px .cab{stroke:var(--ink-2);stroke-width:1.2}
-.px .gr{stroke:var(--line);stroke-width:1.5}
-.px .ar{fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round}
-.px .ahp{fill:var(--acc)}
-.px .rope{stroke:var(--ink-2);stroke-width:2.4;stroke-linecap:round}
-.px .gh{opacity:.2}
-.px .halo,.px .halo10{fill:none;stroke:var(--px-bg);stroke-width:11.5;stroke-linecap:round;stroke-linejoin:round}
-.px .halo10{stroke-width:10}
-.app{--px-bg:var(--ground)}
-.ocard{--px-bg:var(--surface)}
-.app{--legs:#2E8B57;--legs-on:#FFFFFF}.app.t-dark{--legs:#4CB782;--legs-on:#0E2A1C}@media (prefers-color-scheme: dark){.app.t-auto{--legs:#4CB782;--legs-on:#0E2A1C}}
-.acc-push{--acc:var(--push)}.acc-pull{--acc:var(--pull)}.acc-legs{--acc:var(--legs)}
-.sx-n{flex-direction:row;align-items:center;gap:12px}
-.sx-nt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.sx-px{flex:none;width:64px}
-.oc-px{flex:none;width:38px;margin:-4px 0}
-.or-n{display:flex;align-items:center;gap:10px;min-width:0}
-.or-px{flex:none;width:40px}
-.xh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px}
-.xh-c{display:flex;flex-direction:column;gap:4px;min-width:0}
-.xh-px{width:112px}
-.pst-r{flex-direction:row;align-items:flex-start;gap:12px}
-.pst-t{display:flex;flex-direction:column;gap:2px;min-width:0}
-.pst-px{flex:none;width:64px;margin-top:2px}
-.fi-px{flex:none;width:44px}
-.jx-px{flex:none;width:36px}
-.jex-name{flex:1 1 180px;min-width:0}
-@media (min-width:700px){.xh-px{width:150px}}
-@media (prefers-reduced-motion: reduce){.app *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
-
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="root"></div>
-<script type="text/x-dc-template" id="dc-template">
-<div class="app {{themeClass}}">
+<script type="text/x-dc-template" id="dc-template"><div class="app {{themeClass}}">
 <div class="shell">
+
 <nav class="side" aria-label="Navigation principale">
-<div class="brand"><span class="brand-mark">P/P</span><span class="brand-txt"><strong>Push / Pull</strong><span>12 semaines</span></span></div>
-<button type="button" class="{{nav.sx}}" aria-current="{{navCur.sx}}" onClick="{{go.sx}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6.5 7.5v9M17.5 7.5v9M21 10v4M6.5 12h11"></path></svg><span>Séance</span></button>
-<button type="button" class="{{nav.progr}}" aria-current="{{navCur.progr}}" onClick="{{go.progr}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17"></path><path d="M4 16.5c3.5-.5 5.5-4.5 8.5-7s5.5-3 8-3.5"></path><circle cx="8" cy="13.6" r="1.3"></circle><circle cx="15" cy="8.2" r="1.3"></circle></svg><span>Progression</span></button>
-<button type="button" class="{{nav.body}}" aria-current="{{navCur.body}}" onClick="{{go.body}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1"></rect><path d="M6.5 8v3M10.5 8v4.5M14.5 8v3M18.5 8v4.5"></path></svg><span>Corps</span></button>
-<button type="button" class="{{nav.guide}}" aria-current="{{navCur.guide}}" onClick="{{go.guide}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c2.8-1.2 5.8-1.2 8.5.6v13.4c-2.7-1.8-5.7-1.8-8.5-.6z"></path><path d="M20.5 5.5c-2.8-1.2-5.8-1.2-8.5.6v13.4c2.7-1.8 5.7-1.8 8.5-.6z"></path></svg><span>Guide</span></button>
+<div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span class="brand-txt"><strong>Push / Pull</strong><span>Bloc 12 semaines</span></span></div>
+<button type="button" class="{{nav.sx}}" aria-current="{{navCur.sx}}" onClick="{{go.sx}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"></path></svg><span>Séance</span></button>
+<button type="button" class="{{nav.progr}}" aria-current="{{navCur.progr}}" onClick="{{go.progr}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17l5.5-5.5 4 4 7.5-7.5"></path><path d="M15 8h5.5v5.5"></path></svg><span>Progression</span></button>
+<button type="button" class="{{nav.body}}" aria-current="{{navCur.body}}" onClick="{{go.body}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"></rect><path d="M8 10a5.5 5.5 0 018 0"></path><path d="M12 10l1.5-2"></path></svg><span>Corps</span></button>
+<button type="button" class="{{nav.guide}}" aria-current="{{navCur.guide}}" onClick="{{go.guide}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5.2 7.9 4.5 4 4.5v13c3.9 0 6.3.7 8 2 1.7-1.3 4.1-2 8-2v-13c-3.9 0-6.3.7-8 2z"></path><path d="M12 6.5v13"></path></svg><span>Guide</span></button>
 <span class="side-sp"></span>
 <button type="button" class="nb" onClick="{{openSettings}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg><span>Réglages</span></button>
 </nav>
+
 <div class="main">
 <header class="top">
-<div class="wk"><span class="wk-n">{{hdr.wk}}</span><span class="wk-c"><span class="wk-d">{{hdr.dates}}</span><span class="wk-f">{{fresh.line}}</span></span></div>
-<sc-if value="{{hdr.isDeload}}" hint-placeholder-val="{{ false }}"><button type="button" class="wk-tag tag-deload" onClick="{{tipAll}}">Allègement</button></sc-if>
-<sc-if value="{{hdr.hasTag}}" hint-placeholder-val="{{ false }}"><span class="wk-tag">{{hdr.tag}}</span></sc-if>
+<div class="wk">
+<span class="wk-badge"><span class="wk-n">{{hdr.wk}}</span><span class="wk-of">/12</span></span>
+<span class="wk-c"><span class="wk-d">{{hdr.dates}}</span><span class="wk-f"><i class="live" aria-hidden="true"></i>{{fresh.line}}</span></span>
+</div>
+<sc-if value="{{hdr.isDeload}}"><button type="button" class="wk-tag tag-deload" onClick="{{tipAll}}">Allègement</button></sc-if>
+<sc-if value="{{hdr.hasTag}}"><span class="wk-tag">{{hdr.tag}}</span></sc-if>
 <span class="top-sp"></span>
 <button type="button" class="iconbtn top-set" aria-label="Réglages" onClick="{{openSettings}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg></button>
 </header>
-<sc-if value="{{fresh.hasNew}}" hint-placeholder-val="{{ false }}"><div class="newbar" role="status"><span class="nb-dot" aria-hidden="true"></span><p>{{fresh.newTxt}}</p><div class="btnrow"><button type="button" class="btn sm" onClick="{{fresh.toLog}}">Voir le carnet</button><button type="button" class="btn ghost sm" onClick="{{fresh.ok}}">OK</button></div></div></sc-if>
 
-<sc-if value="{{isSx}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{fresh.hasNew}}"><div class="newbar" role="status"><span class="nb-dot" aria-hidden="true"></span><p>{{fresh.newTxt}}</p><div class="btnrow"><button type="button" class="btn sm" onClick="{{fresh.toLog}}">Voir le carnet</button><button type="button" class="btn ghost sm" onClick="{{fresh.ok}}">OK</button></div></div></sc-if>
+
+<!-- ============ SÉANCE ============ -->
+<sc-if value="{{isSx}}">
 <section class="view" aria-labelledby="h-sx">
 <div class="dhead">
-<h1 id="h-sx" class="vh">Séance du jour</h1>
+<div class="ttl"><p class="eyebrow">Aujourd'hui</p><h1 id="h-sx" class="vh">Séance du jour</h1></div>
 <div class="seg" role="group" aria-label="Split affiché">
-<button type="button" class="{{sx.bPush.cls}}" aria-pressed="{{sx.bPush.on}}" onClick="{{sx.bPush.pick}}"><span class="sw sw-push" aria-hidden="true"></span>Push<sc-if value="{{sx.bPush.auto}}" hint-placeholder-val="{{ true }}"><span class="seg-tag">du jour</span></sc-if></button>
-<button type="button" class="{{sx.bPull.cls}}" aria-pressed="{{sx.bPull.on}}" onClick="{{sx.bPull.pick}}"><span class="sw sw-pull" aria-hidden="true"></span>Pull<sc-if value="{{sx.bPull.auto}}" hint-placeholder-val="{{ false }}"><span class="seg-tag">du jour</span></sc-if></button>
-<button type="button" class="{{sx.bLegs.cls}}" aria-pressed="{{sx.bLegs.on}}" onClick="{{sx.bLegs.pick}}"><span class="sw sw-legs" aria-hidden="true"></span>Jambes<sc-if value="{{sx.bLegs.auto}}" hint-placeholder-val="{{ false }}"><span class="seg-tag">du jour</span></sc-if></button>
+<button type="button" class="{{sx.bPush.cls}}" aria-pressed="{{sx.bPush.on}}" onClick="{{sx.bPush.pick}}"><span class="sw sw-push" aria-hidden="true"></span>Push<sc-if value="{{sx.bPush.auto}}"><span class="seg-tag">du jour</span></sc-if></button>
+<button type="button" class="{{sx.bPull.cls}}" aria-pressed="{{sx.bPull.on}}" onClick="{{sx.bPull.pick}}"><span class="sw sw-pull" aria-hidden="true"></span>Pull<sc-if value="{{sx.bPull.auto}}"><span class="seg-tag">du jour</span></sc-if></button>
+<button type="button" class="{{sx.bLegs.cls}}" aria-pressed="{{sx.bLegs.on}}" onClick="{{sx.bLegs.pick}}"><span class="sw sw-legs" aria-hidden="true"></span>Jambes<sc-if value="{{sx.bLegs.auto}}"><span class="seg-tag">du jour</span></sc-if></button>
 </div>
 </div>
 <p class="sx-lead">{{sx.lead}}</p>
-<sc-if value="{{sx.isDeload}}" hint-placeholder-val="{{ false }}"><p class="sx-alert hatch">{{sx.deload}}</p></sc-if>
-<p class="gg-help"><span class="gg-key" aria-hidden="true"><span class="gg-key-f"></span><span class="gg-key-n"></span></span>Barre de <button type="button" class="term" onClick="{{sx.tipPal}}">palier</button> : plein = reps de ta dernière séance, clair = visée de la prochaine, bout = palier avant la charge suivante.</p>
+<sc-if value="{{sx.isDeload}}"><p class="sx-alert hatch">{{sx.deload}}</p></sc-if>
+<p class="gg-help"><span class="gg-key" aria-hidden="true"><span class="gg-key-n"></span><span class="gg-key-f"></span></span><span>Barre de <button type="button" class="term" onClick="{{sx.tipPal}}">palier</button> : plein = reps de ta dernière séance, clair = visée de la prochaine, bout = palier avant la charge suivante.</span></p>
 <section class="sxg" aria-label="{{sx.g.aria}}">
-<div class="sxr sxh" aria-hidden="true"><span>Exercice</span><span>{{sx.g.d1}}</span><span>{{sx.g.d2}}</span></div>
-<sc-for list="{{sx.g.rows}}" as="r" hint-placeholder-count="5">
-<div class="sxr">
-<div class="sx-n"><sc-if value="{{r.px.has}}" hint-placeholder-val="{{ true }}"><span class="sx-px {{r.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{r.px.s}}" as="q" hint-placeholder-count="20"><sc-if value="{{q.P}}" hint-placeholder-val="{{ true }}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}" hint-placeholder-val="{{ false }}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}" hint-placeholder-val="{{ false }}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}" hint-placeholder-val="{{ false }}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}" hint-placeholder-val="{{ false }}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}" hint-placeholder-val="{{ false }}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="sx-nt"><button type="button" class="alink" onClick="{{r.pick}}">{{r.name}}</button><small>{{r.last}}</small></span></div>
+<sc-for list="{{sx.g.rows}}" as="r">
+<article class="sxr {{r.px.acc}}">
+<div class="sx-n"><sc-if value="{{r.px.has}}"><span class="pxt sx-px {{r.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{r.px.s}}" as="q"><sc-if value="{{q.P}}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="sx-nt"><button type="button" class="alink sx-name" onClick="{{r.pick}}">{{r.name}}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><small>{{r.last}}</small></span></div>
 <div class="sx-t sx-1"><span class="sx-l">{{sx.g.d1}}</span><span class="sx-w">{{r.nW}}<span class="sx-u">{{r.nU}}</span></span><span class="sx-r">{{r.nR}}</span></div>
 <div class="sx-t sx-2"><span class="sx-l">{{sx.g.d2}}</span><span class="sx-w">{{r.kW}}<span class="sx-u">{{r.kU}}</span></span><span class="sx-r">{{r.kR}}</span></div>
 <div class="gg" role="img" aria-label="{{r.gAria}}"><div class="gg-t" aria-hidden="true"><span>{{r.gL}}</span><span class="gg-v">{{r.gV}}</span></div><div class="gg-bar" aria-hidden="true"><span class="gg-n" style="{{r.gNs}}"></span><span class="gg-f" style="{{r.gFs}}"></span></div></div>
-<sc-if value="{{r.hasNote}}" hint-placeholder-val="{{ false }}"><p class="sx-note">{{r.note}}</p></sc-if>
-</div>
+<sc-if value="{{r.hasNote}}"><p class="sx-note">{{r.note}}</p></sc-if>
+</article>
 </sc-for>
-<sc-if value="{{sx.g.hasOff}}" hint-placeholder-val="{{ false }}"><p class="muted sx-off">{{sx.g.off}}</p></sc-if>
+<sc-if value="{{sx.g.hasOff}}"><p class="muted sx-off">{{sx.g.off}}</p></sc-if>
 </section>
-<div class="sx-foot">
+<div class="sx-foot card soft">
 <p class="muted">{{sx.meta}}</p>
 <p class="sx-how">{{sx.how}} <button type="button" class="alink" onClick="{{sx.method}}">Voir la méthode</button></p>
 </div>
 </section>
 </sc-if>
 
-<sc-if value="{{isProgr}}" hint-placeholder-val="{{ false }}">
+<!-- ============ PROGRESSION ============ -->
+<sc-if value="{{isProgr}}">
 <section class="view" aria-labelledby="h-progr">
 <div class="dhead">
-<h1 id="h-progr" class="vh">Progression</h1>
+<div class="ttl"><p class="eyebrow">Suivi</p><h1 id="h-progr" class="vh">Progression</h1></div>
 <div class="seg" role="group" aria-label="Affichage">
 <button type="button" class="{{progr.tabDash.cls}}" aria-pressed="{{progr.tabDash.on}}" onClick="{{progr.tabDash.pick}}">Dashboard</button>
 <button type="button" class="{{progr.tabLog.cls}}" aria-pressed="{{progr.tabLog.on}}" onClick="{{progr.tabLog.pick}}">Carnet</button>
 </div>
 </div>
-<sc-if value="{{progr.isDash}}" hint-placeholder-val="{{ true }}">
-<sc-if value="{{progr.isGrid}}" hint-placeholder-val="{{ true }}">
+
+<sc-if value="{{progr.isDash}}">
+<sc-if value="{{progr.isGrid}}">
 <div class="dash">
 <section class="d-ana ana" aria-labelledby="ana-h">
-<div class="ana-top"><h2 id="ana-h" class="bh">Analyse à date</h2><span class="muted">{{progr.anaMeta}}</span></div>
+<div class="ana-top"><span class="pill-ai" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"></path><path d="M18.5 16v4M16.5 18h4"></path></svg></span><div><h2 id="ana-h" class="bh">Analyse à date</h2><span class="muted">{{progr.anaMeta}}</span></div></div>
 <div class="ana-k">
-<sc-for list="{{progr.anaK}}" as="k" hint-placeholder-count="3"><div class="ak"><span class="ak-v">{{k.v}}</span><span class="ak-l">{{k.l}}</span></div></sc-for>
+<sc-for list="{{progr.anaK}}" as="k"><div class="ak"><span class="ak-v">{{k.v}}</span><span class="ak-l">{{k.l}}</span></div></sc-for>
 </div>
 <ul class="ana-l">
-<sc-for list="{{progr.anaTop}}" as="b" hint-placeholder-count="3"><li><sc-if value="{{b.hasX}}" hint-placeholder-val="{{ false }}"><button type="button" class="alink" onClick="{{b.pick}}">{{b.h}}</button> </sc-if><sc-if value="{{b.noX}}" hint-placeholder-val="{{ true }}"><strong>{{b.h}}</strong> </sc-if><sc-for list="{{b.segs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></li></sc-for>
-<sc-if value="{{progr.anaMore}}" hint-placeholder-val="{{ false }}"><sc-for list="{{progr.anaRest}}" as="b" hint-placeholder-count="4"><li><sc-if value="{{b.hasX}}" hint-placeholder-val="{{ false }}"><button type="button" class="alink" onClick="{{b.pick}}">{{b.h}}</button> </sc-if><sc-if value="{{b.noX}}" hint-placeholder-val="{{ true }}"><strong>{{b.h}}</strong> </sc-if><sc-for list="{{b.segs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></li></sc-for></sc-if>
+<sc-for list="{{progr.anaTop}}" as="b"><li><sc-if value="{{b.hasX}}"><button type="button" class="alink" onClick="{{b.pick}}">{{b.h}}</button> </sc-if><sc-if value="{{b.noX}}"><strong>{{b.h}}</strong> </sc-if><sc-for list="{{b.segs}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></li></sc-for>
+<sc-if value="{{progr.anaMore}}"><sc-for list="{{progr.anaRest}}" as="b"><li><sc-if value="{{b.hasX}}"><button type="button" class="alink" onClick="{{b.pick}}">{{b.h}}</button> </sc-if><sc-if value="{{b.noX}}"><strong>{{b.h}}</strong> </sc-if><sc-for list="{{b.segs}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></li></sc-for></sc-if>
 </ul>
-<sc-if value="{{progr.hasMore}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn ghost sm more" aria-expanded="{{progr.anaMore}}" onClick="{{progr.toggleMore}}">{{progr.moreLbl}}</button></sc-if>
-<p class="ana-late"><strong>Retards potentiels (calcul automatique) :</strong> {{progr.lateTxt}}</p>
+<sc-if value="{{progr.hasMore}}"><button type="button" class="btn ghost sm more" aria-expanded="{{progr.anaMore}}" onClick="{{progr.toggleMore}}">{{progr.moreLbl}}</button></sc-if>
+<p class="ana-late"><span class="ana-late-k">Retards potentiels</span>{{progr.lateTxt}}</p>
 </section>
 
 <div class="d-over">
 <section class="block" aria-labelledby="ov-h">
-<h2 id="ov-h" class="bh">Exercices suivis</h2>
+<div class="bh-row"><h2 id="ov-h" class="bh">Exercices suivis</h2></div>
 <p class="muted">Niveau lissé, en charge pour 10 reps (reps au poids de corps pour les tractions), et variation vs la séance précédente, neutre sous le bruit. Courbe du niveau et plan (tirets). Statut : écart au plan rapporté au bruit de l'exercice. Touche un exercice pour son détail.</p>
-<sc-for list="{{progr.ogroups}}" as="g" hint-placeholder-count="3">
+<sc-for list="{{progr.ogroups}}" as="g">
 <div class="ogroup">
 <h3 class="ogh"><span class="sp sp-sm {{g.spCls}}">{{g.label}}</span></h3>
 <div class="ocards">
-<sc-for list="{{g.cards}}" as="o" hint-placeholder-count="5"><button type="button" class="{{o.cls}}" aria-label="{{o.aria}}" onClick="{{o.pick}}"><span class="oc-h"><sc-if value="{{o.px.has}}" hint-placeholder-val="{{ true }}"><span class="oc-px {{o.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{o.px.s}}" as="q" hint-placeholder-count="20"><sc-if value="{{q.P}}" hint-placeholder-val="{{ true }}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}" hint-placeholder-val="{{ false }}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}" hint-placeholder-val="{{ false }}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}" hint-placeholder-val="{{ false }}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}" hint-placeholder-val="{{ false }}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}" hint-placeholder-val="{{ false }}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if>{{o.name}}</span><span class="oc-row"><span class="oc-v">{{o.val}}<span class="oc-u">{{o.unit}}</span></span><span class="{{o.d.cls}}">{{o.d.txt}}</span></span><svg class="spark" viewBox="0 0 120 34" aria-hidden="true"><polyline class="sp-p" points="{{o.pp}}"></polyline><polyline class="sp-s" points="{{o.ps}}"></polyline><circle class="sp-d" cx="{{o.lx}}" cy="{{o.ly}}" r="3"></circle></svg><span class="{{o.ecCls}}">{{o.ecTxt}}</span></button></sc-for>
+<sc-for list="{{g.cards}}" as="o"><button type="button" class="{{o.cls}} {{o.px.acc}}" aria-label="{{o.aria}}" onClick="{{o.pick}}"><span class="oc-h"><sc-if value="{{o.px.has}}"><span class="pxt oc-px {{o.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{o.px.s}}" as="q"><sc-if value="{{q.P}}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="oc-name">{{o.name}}</span></span><span class="oc-row"><span class="oc-v">{{o.val}}<span class="oc-u">{{o.unit}}</span></span><span class="{{o.d.cls}}">{{o.d.txt}}</span></span><svg class="spark" viewBox="0 0 120 34" aria-hidden="true"><polyline class="sp-p" points="{{o.pp}}"></polyline><polyline class="sp-s" points="{{o.ps}}"></polyline><circle class="sp-d" cx="{{o.lx}}" cy="{{o.ly}}" r="3"></circle></svg><span class="{{o.ecCls}}">{{o.ecTxt}}</span></button></sc-for>
 </div>
 </div>
 </sc-for>
 </section>
 
-<section class="block" aria-labelledby="mu-h">
+<section class="block card" aria-labelledby="mu-h">
 <div class="bh-row"><h2 id="mu-h" class="bh3">{{progr.mus.title}}</h2><button type="button" class="ib" aria-label="Explication : séries par muscle" onClick="{{progr.mus.tip}}">i</button></div>
 <div class="mus">
-<sc-for list="{{progr.mus.rows}}" as="m" hint-placeholder-count="5"><div class="mu" role="img" aria-label="{{m.aria}}"><span class="mu-n" aria-hidden="true">{{m.name}}<small>{{m.st}}</small></span><span class="mu-track" aria-hidden="true"><span class="mu-bar" style="{{m.bar}}"></span><span class="mu-tick" style="{{m.tick}}"></span></span><span class="mu-v" aria-hidden="true"><b>{{m.v}}</b><small>{{m.p}}</small></span></div></sc-for>
-<div class="mu mu-sc" aria-hidden="true"><span></span><span class="mu-axis"><sc-for list="{{progr.mus.ticks}}" as="t" hint-placeholder-count="3"><span class="mu-t" style="{{t.s}}">{{t.l}}</span></sc-for></span><span></span></div>
+<sc-for list="{{progr.mus.rows}}" as="m"><div class="mu" role="img" aria-label="{{m.aria}}"><span class="mu-n" aria-hidden="true">{{m.name}}<small>{{m.st}}</small></span><span class="mu-track" aria-hidden="true"><span class="mu-bar" style="{{m.bar}}"></span><span class="mu-tick" style="{{m.tick}}"></span></span><span class="mu-v" aria-hidden="true"><b>{{m.v}}</b><small>{{m.p}}</small></span></div></sc-for>
+<div class="mu mu-sc" aria-hidden="true"><span></span><span class="mu-axis"><sc-for list="{{progr.mus.ticks}}" as="t"><span class="mu-t" style="{{t.s}}">{{t.l}}</span></sc-for></span><span></span></div>
 </div>
 <p class="lgd"><span><i class="lk-mb" aria-hidden="true"></i>Semaine en cours</span><span><i class="lk-mt" aria-hidden="true"></i>Semaine précédente</span></p>
 <p class="muted">{{progr.mus.ratio}}</p>
-<sc-if value="{{progr.mus.hasUnk}}" hint-placeholder-val="{{ false }}"><p class="muted">{{progr.mus.unk}}</p></sc-if>
+<sc-if value="{{progr.mus.hasUnk}}"><p class="muted">{{progr.mus.unk}}</p></sc-if>
 </section>
 
-<section class="block" aria-labelledby="ot-h">
+<section class="block card" aria-labelledby="ot-h">
 <h2 id="ot-h" class="bh3">Autres exercices</h2>
 <p class="muted">Suivi secondaire, sans cible. Touche pour afficher la courbe.</p>
 <div class="olist">
-<sc-for list="{{progr.others}}" as="o" hint-placeholder-count="6"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}"><span class="or-n"><sc-if value="{{o.px.has}}" hint-placeholder-val="{{ true }}"><span class="or-px {{o.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{o.px.s}}" as="q" hint-placeholder-count="20"><sc-if value="{{q.P}}" hint-placeholder-val="{{ true }}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}" hint-placeholder-val="{{ false }}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}" hint-placeholder-val="{{ false }}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}" hint-placeholder-val="{{ false }}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}" hint-placeholder-val="{{ false }}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}" hint-placeholder-val="{{ false }}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span>{{o.name}}</span></span><small>{{o.sub}}</small></button></sc-for>
+<sc-for list="{{progr.others}}" as="o"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}"><span class="or-n"><sc-if value="{{o.px.has}}"><span class="pxt or-px {{o.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{o.px.s}}" as="q"><sc-if value="{{q.P}}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="or-t"><span>{{o.name}}</span><small>{{o.sub}}</small></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></sc-for>
 </div>
 </section>
 </div>
 </div>
 </sc-if>
 
-<sc-if value="{{progr.isX}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{progr.isX}}">
 <div class="d-main">
 <button type="button" class="backbtn" onClick="{{progr.back}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"></path></svg>Vue d'ensemble</button>
 <div class="picker" role="group" aria-label="Exercice affiché">
-<sc-for list="{{progr.picker}}" as="g" hint-placeholder-count="3"><span class="pk-g">{{g.label}}</span><sc-for list="{{g.items}}" as="p" hint-placeholder-count="4"><button type="button" class="{{p.cls}}" aria-pressed="{{p.on}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></sc-for>
+<sc-for list="{{progr.picker}}" as="g"><span class="pk-g">{{g.label}}</span><sc-for list="{{g.items}}" as="p"><button type="button" class="{{p.cls}}" aria-pressed="{{p.on}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></sc-for>
 </div>
-<header class="xh" id="xh">
+<header class="xh {{progr.x.px.acc}}" id="xh">
 <div class="xh-c">
-<div class="xh-t"><span class="sp {{progr.x.spCls}}">{{progr.x.spLabel}}</span><h2>{{progr.x.name}}</h2><sc-if value="{{progr.x.hasTag}}" hint-placeholder-val="{{ false }}"><span class="tag">{{progr.x.tag}}</span></sc-if></div>
+<div class="xh-t"><span class="sp {{progr.x.spCls}}">{{progr.x.spLabel}}</span><sc-if value="{{progr.x.hasTag}}"><span class="tag">{{progr.x.tag}}</span></sc-if></div>
+<h2>{{progr.x.name}}</h2>
 <p class="muted">{{progr.x.sub}}</p>
 </div>
-<sc-if value="{{progr.x.px.has}}" hint-placeholder-val="{{ true }}"><div class="xh-px {{progr.x.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{progr.x.px.s}}" as="q" hint-placeholder-count="20"><sc-if value="{{q.P}}" hint-placeholder-val="{{ true }}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}" hint-placeholder-val="{{ false }}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}" hint-placeholder-val="{{ false }}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}" hint-placeholder-val="{{ false }}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}" hint-placeholder-val="{{ false }}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}" hint-placeholder-val="{{ false }}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></div></sc-if>
+<sc-if value="{{progr.x.px.has}}"><div class="pxt xh-px {{progr.x.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{progr.x.px.s}}" as="q"><sc-if value="{{q.P}}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></div></sc-if>
 </header>
 <div class="pseg"><div class="seg" role="group" aria-label="Période des graphiques">
 <button type="button" class="{{progr.rRecent.cls}}" aria-pressed="{{progr.rRecent.on}}" onClick="{{progr.rRecent.pick}}">Récent</button>
 <button type="button" class="{{progr.rBloc.cls}}" aria-pressed="{{progr.rBloc.on}}" onClick="{{progr.rBloc.pick}}">Bloc 12 sem.</button>
 </div></div>
-<sc-if value="{{progr.x.hasReps}}" hint-placeholder-val="{{ false }}">
+
+<sc-if value="{{progr.x.hasReps}}">
 <section class="rp" aria-labelledby="rp-h">
 <div class="bh-row"><h3 id="rp-h" class="bh3">Reps au poids de corps</h3><button type="button" class="ib" aria-label="Explication : reps au poids de corps" onClick="{{progr.x.tipR}}">i</button></div>
 <p class="muted">{{progr.x.r.sub}}</p>
@@ -698,107 +172,108 @@ body{margin:0;background:#E3E6E4}
 <div class="tile"><span class="t-l">Plan aujourd'hui</span><span class="t-v">{{progr.x.r.kP}}<span class="t-u">reps</span></span><span class="t-d">{{progr.x.r.kPd}}</span></div>
 <div class="tile"><span class="t-l">Projection S12</span><span class="t-v">{{progr.x.r.kO}}<span class="t-u">reps</span></span><span class="t-d">{{progr.x.r.kOd}}</span></div>
 </div>
+<figure class="mc">
 <div class="lgd" aria-label="Légende">
 <span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-s1" x1="1" y1="6" x2="21" y2="6"></line><circle class="c-d1" cx="11" cy="6" r="4"></circle></svg>Meilleure série</span>
 <span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-s2" x1="1" y1="6" x2="21" y2="6"></line><rect class="c-d2" x="6.5" y="1.5" width="9" height="9" rx="1"></rect></svg>Moyenne par série</span>
-<sc-if value="{{progr.x.r.hasTg}}" hint-placeholder-val="{{ true }}"><span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-tg" x1="1" y1="6" x2="21" y2="6"></line><rect class="c-gh" x="6.5" y="1.5" width="9" height="9" rx="1"></rect></svg>Cible séance du jour et S+1</span></sc-if>
-<span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-p2" x1="1" y1="6" x2="21" y2="6"></line></svg>Plan</span><span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><rect class="c-band" x="1" y="1" width="20" height="10"></rect></svg>Projection à 80 %</span>
+<sc-if value="{{progr.x.r.hasTg}}"><span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-tg" x1="1" y1="6" x2="21" y2="6"></line><rect class="c-gh" x="6.5" y="1.5" width="9" height="9" rx="1"></rect></svg>Cible séance du jour et S+1</span></sc-if>
+<span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-p2" x1="1" y1="6" x2="21" y2="6"></line></svg>Plan</span><span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><rect class="c-band" x="1" y="1" width="20" height="10" rx="2"></rect></svg>Projection à 80 %</span>
 </div>
-<figure class="mc">
 <div class="mc-plot">
 <svg viewBox="{{progr.x.r.vb}}" role="img" aria-label="{{progr.x.r.aria}}" onPointerMove="{{progr.x.r.move}}" onPointerLeave="{{progr.x.r.leave}}" onClick="{{progr.x.r.click}}">
-<sc-for list="{{progr.x.r.yt}}" as="t" hint-placeholder-count="4"><line class="c-g" x1="{{progr.x.r.L}}" x2="{{progr.x.r.xR}}" y1="{{t.y}}" y2="{{t.y}}"></line></sc-for>
-<sc-for list="{{progr.x.r.xt}}" as="t" hint-placeholder-count="4"><line class="c-g" x1="{{t.x}}" x2="{{t.x}}" y1="{{progr.x.r.T}}" y2="{{progr.x.r.yB}}"></line></sc-for>
-<sc-for list="{{progr.x.r.rec}}" as="r" hint-placeholder-count="0"><line class="c-rec" x1="{{r.x}}" x2="{{r.x}}" y1="{{progr.x.r.T}}" y2="{{progr.x.r.yB}}"></line></sc-for>
-<sc-if value="{{progr.x.r.hasP}}" hint-placeholder-val="{{ false }}"><polygon class="c-band" points="{{progr.x.r.band}}"></polygon><polyline class="c-p2" points="{{progr.x.r.p2}}"></polyline></sc-if>
-<sc-if value="{{progr.x.r.hasToday}}" hint-placeholder-val="{{ false }}"><line class="c-today" x1="{{progr.x.r.tx}}" x2="{{progr.x.r.tx}}" y1="{{progr.x.r.T}}" y2="{{progr.x.r.yB}}"></line></sc-if>
+<sc-for list="{{progr.x.r.yt}}" as="t"><line class="c-g" x1="{{progr.x.r.L}}" x2="{{progr.x.r.xR}}" y1="{{t.y}}" y2="{{t.y}}"></line></sc-for>
+<sc-for list="{{progr.x.r.xt}}" as="t"><line class="c-g c-gv" x1="{{t.x}}" x2="{{t.x}}" y1="{{progr.x.r.T}}" y2="{{progr.x.r.yB}}"></line></sc-for>
+<sc-for list="{{progr.x.r.rec}}" as="r"><line class="c-rec" x1="{{r.x}}" x2="{{r.x}}" y1="{{progr.x.r.T}}" y2="{{progr.x.r.yB}}"></line></sc-for>
+<sc-if value="{{progr.x.r.hasP}}"><polygon class="c-band" points="{{progr.x.r.band}}"></polygon><polyline class="c-p2" points="{{progr.x.r.p2}}"></polyline></sc-if>
+<sc-if value="{{progr.x.r.hasToday}}"><line class="c-today" x1="{{progr.x.r.tx}}" x2="{{progr.x.r.tx}}" y1="{{progr.x.r.T}}" y2="{{progr.x.r.yB}}"></line></sc-if>
 <polyline class="c-s2" points="{{progr.x.r.s2}}"></polyline>
 <polyline class="c-s1" points="{{progr.x.r.s1}}"></polyline>
-<sc-if value="{{progr.x.r.hasTg}}" hint-placeholder-val="{{ false }}"><polyline class="c-tg" points="{{progr.x.r.tgLine}}"></polyline><sc-for list="{{progr.x.r.tg}}" as="q" hint-placeholder-count="2"><rect class="c-gh" x="{{q.x}}" y="{{q.y}}" width="9" height="9" rx="1"></rect></sc-for></sc-if>
-<sc-if value="{{progr.x.r.hasHov}}" hint-placeholder-val="{{ false }}"><line class="c-x" x1="{{progr.x.r.hx}}" x2="{{progr.x.r.hx}}" y1="{{progr.x.r.T}}" y2="{{progr.x.r.yB}}"></line></sc-if>
-<sc-for list="{{progr.x.r.pts}}" as="p" hint-placeholder-count="4"><rect class="c-d2" x="{{p.sx}}" y="{{p.sy}}" width="9" height="9" rx="1"></rect><circle class="c-d1" cx="{{p.cx}}" cy="{{p.cy1}}" r="4.5"></circle><sc-if value="{{p.sel}}" hint-placeholder-val="{{ false }}"><circle class="c-sel" cx="{{p.cx}}" cy="{{p.cy1}}" r="8.5"></circle></sc-if></sc-for>
+<sc-if value="{{progr.x.r.hasTg}}"><polyline class="c-tg" points="{{progr.x.r.tgLine}}"></polyline><sc-for list="{{progr.x.r.tg}}" as="q"><rect class="c-gh" x="{{q.x}}" y="{{q.y}}" width="9" height="9" rx="2"></rect></sc-for></sc-if>
+<sc-if value="{{progr.x.r.hasHov}}"><line class="c-x" x1="{{progr.x.r.hx}}" x2="{{progr.x.r.hx}}" y1="{{progr.x.r.T}}" y2="{{progr.x.r.yB}}"></line></sc-if>
+<sc-for list="{{progr.x.r.pts}}" as="p"><rect class="c-d2" x="{{p.sx}}" y="{{p.sy}}" width="9" height="9" rx="2"></rect><circle class="c-d1" cx="{{p.cx}}" cy="{{p.cy1}}" r="4.5"></circle><sc-if value="{{p.sel}}"><circle class="c-sel" cx="{{p.cx}}" cy="{{p.cy1}}" r="8.5"></circle></sc-if></sc-for>
 </svg>
 <div class="axl" aria-hidden="true">
 <span class="al al-u" style="left: 2px; top: 0">reps</span>
-<sc-for list="{{progr.x.r.yt}}" as="t" hint-placeholder-count="4"><span class="al al-y" style="{{t.ls}}">{{t.label}}</span></sc-for>
-<sc-for list="{{progr.x.r.xt}}" as="t" hint-placeholder-count="4"><span class="al al-x" style="{{t.ls}}"><b>{{t.l1}}</b><i>{{t.l2}}</i></span></sc-for>
-<sc-for list="{{progr.x.r.tops}}" as="r" hint-placeholder-count="1"><span class="{{r.cls}}" style="{{r.ls}}">{{r.t}}</span></sc-for>
-<sc-if value="{{progr.x.r.hasLast}}" hint-placeholder-val="{{ false }}"><span class="al al-v" style="{{progr.x.r.lls}}">{{progr.x.r.lastTxt}}</span></sc-if>
-<sc-if value="{{progr.x.r.hasTg}}" hint-placeholder-val="{{ false }}"><span class="al al-t" style="{{progr.x.r.tgls}}">{{progr.x.r.tgTxt}}</span></sc-if>
+<sc-for list="{{progr.x.r.yt}}" as="t"><span class="al al-y" style="{{t.ls}}">{{t.label}}</span></sc-for>
+<sc-for list="{{progr.x.r.xt}}" as="t"><span class="al al-x" style="{{t.ls}}"><b>{{t.l1}}</b><i>{{t.l2}}</i></span></sc-for>
+<sc-for list="{{progr.x.r.tops}}" as="r"><span class="{{r.cls}}" style="{{r.ls}}">{{r.t}}</span></sc-for>
+<sc-if value="{{progr.x.r.hasLast}}"><span class="al al-v" style="{{progr.x.r.lls}}">{{progr.x.r.lastTxt}}</span></sc-if>
+<sc-if value="{{progr.x.r.hasTg}}"><span class="al al-t" style="{{progr.x.r.tgls}}">{{progr.x.r.tgTxt}}</span></sc-if>
 </div>
 </div>
-<sc-if value="{{progr.x.r.hasHov}}" hint-placeholder-val="{{ false }}"><div class="tip" style="{{progr.x.r.tipStyle}}" aria-hidden="true"><span class="tip-d">{{progr.x.r.tip.d}}</span><span class="tip-r"><i class="tk tk1"></i><b>{{progr.x.r.tip.b}}</b> meilleure série</span><span class="tip-r"><i class="tk tk2"></i><b>{{progr.x.r.tip.a}}</b> moyenne</span><sc-if value="{{progr.x.r.tip.hasP}}" hint-placeholder-val="{{ false }}"><span class="tip-r"><i class="tk tkp"></i><b>{{progr.x.r.tip.p}}</b> plan</span></sc-if><span class="tip-s">{{progr.x.r.tip.s}}</span></div></sc-if>
+<sc-if value="{{progr.x.r.hasHov}}"><div class="tip" style="{{progr.x.r.tipStyle}}" aria-hidden="true"><span class="tip-d">{{progr.x.r.tip.d}}</span><span class="tip-r"><i class="tk tk1"></i><b>{{progr.x.r.tip.b}}</b> meilleure série</span><span class="tip-r"><i class="tk tk2"></i><b>{{progr.x.r.tip.a}}</b> moyenne</span><sc-if value="{{progr.x.r.tip.hasP}}"><span class="tip-r"><i class="tk tkp"></i><b>{{progr.x.r.tip.p}}</b> plan</span></sc-if><span class="tip-s">{{progr.x.r.tip.s}}</span></div></sc-if>
 </figure>
 </section>
 <h3 class="bh3 rp-h2">1RM estimé, poids de corps + lest</h3>
 </sc-if>
+
 <div class="tiles">
 <div class="tile hero"><span class="t-l">Niveau lissé, charge pour 10 reps<button type="button" class="ib" aria-label="Explication : niveau lissé" onClick="{{progr.x.tipW}}">i</button></span><span class="t-v">{{progr.x.kW}}<span class="t-u">{{progr.x.kWu}}</span></span><span class="t-d">{{progr.x.kWl}} <span class="{{progr.x.kWc.cls}}">{{progr.x.kWc.txt}}</span></span></div>
 <div class="tile"><span class="t-l">1RM max<button type="button" class="ib" aria-label="Explication : 1RM max" onClick="{{progr.x.tipM}}">i</button></span><span class="t-v">{{progr.x.kM}}<span class="t-u">{{progr.x.unit}}</span></span><span class="t-d">{{progr.x.kMd}}</span></div>
 <div class="tile"><span class="t-l">Écart au plan<button type="button" class="ib" aria-label="Explication : écart au plan" onClick="{{progr.x.tipG}}">i</button></span><span class="t-v">{{progr.x.kG}}</span><span class="t-d">{{progr.x.kGd}}</span></div>
 <div class="tile"><span class="t-l">Projection S12<button type="button" class="ib" aria-label="Explication : projection S12" onClick="{{progr.x.tipO}}">i</button></span><span class="t-v">{{progr.x.kO}}<span class="t-u">{{progr.x.kOu}}</span></span><span class="t-d">{{progr.x.kOd}}</span></div>
 </div>
-<div class="cbar">
+
+<figure class="mc">
 <div class="lgd" aria-label="Légende">
 <span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><circle class="c-d1" cx="11" cy="6" r="4"></circle></svg>Meilleure série (1RM)</span>
 <span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-s2" x1="1" y1="6" x2="21" y2="6"></line></svg>Niveau lissé</span>
-<sc-if value="{{progr.x.c.hasTg}}" hint-placeholder-val="{{ true }}"><span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-tg" x1="1" y1="6" x2="21" y2="6"></line><rect class="c-gh" x="6.5" y="1.5" width="9" height="9" rx="1"></rect></svg>Cible séance du jour et S+1</span></sc-if>
-<sc-if value="{{progr.x.hasP}}" hint-placeholder-val="{{ true }}"><span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-p2" x1="1" y1="6" x2="21" y2="6"></line></svg>Plan</span><span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><rect class="c-band" x="1" y="1" width="20" height="10"></rect></svg>Projection à 80 %</span></sc-if>
+<sc-if value="{{progr.x.c.hasTg}}"><span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-tg" x1="1" y1="6" x2="21" y2="6"></line><rect class="c-gh" x="6.5" y="1.5" width="9" height="9" rx="2"></rect></svg>Cible séance du jour et S+1</span></sc-if>
+<sc-if value="{{progr.x.hasP}}"><span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-p2" x1="1" y1="6" x2="21" y2="6"></line></svg>Plan</span><span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><rect class="c-band" x="1" y="1" width="20" height="10" rx="2"></rect></svg>Projection à 80 %</span></sc-if>
 </div>
-</div>
-<figure class="mc">
 <div class="mc-plot">
 <svg viewBox="{{progr.x.c.vb}}" role="img" aria-label="{{progr.x.c.aria}}" onPointerMove="{{progr.x.c.move}}" onPointerLeave="{{progr.x.c.leave}}" onClick="{{progr.x.c.click}}">
-<sc-for list="{{progr.x.c.yt}}" as="t" hint-placeholder-count="4"><line class="c-g" x1="{{progr.x.c.L}}" x2="{{progr.x.c.xR}}" y1="{{t.y}}" y2="{{t.y}}"></line></sc-for>
-<sc-for list="{{progr.x.c.xt}}" as="t" hint-placeholder-count="4"><line class="c-g" x1="{{t.x}}" x2="{{t.x}}" y1="{{progr.x.c.T}}" y2="{{progr.x.c.yB}}"></line></sc-for>
-<sc-for list="{{progr.x.c.rec}}" as="r" hint-placeholder-count="0"><line class="c-rec" x1="{{r.x}}" x2="{{r.x}}" y1="{{progr.x.c.T}}" y2="{{progr.x.c.yB}}"></line></sc-for>
-<sc-if value="{{progr.x.c.hasP}}" hint-placeholder-val="{{ false }}"><polygon class="c-band" points="{{progr.x.c.band}}"></polygon><polyline class="c-p2" points="{{progr.x.c.p2}}"></polyline></sc-if>
-<sc-if value="{{progr.x.c.hasToday}}" hint-placeholder-val="{{ false }}"><line class="c-today" x1="{{progr.x.c.tx}}" x2="{{progr.x.c.tx}}" y1="{{progr.x.c.T}}" y2="{{progr.x.c.yB}}"></line></sc-if>
-<sc-if value="{{progr.x.c.hasGoal}}" hint-placeholder-val="{{ false }}"><line class="c-goal" x1="{{progr.x.c.gx1}}" x2="{{progr.x.c.gx2}}" y1="{{progr.x.c.gy}}" y2="{{progr.x.c.gy}}"></line></sc-if>
+<sc-for list="{{progr.x.c.yt}}" as="t"><line class="c-g" x1="{{progr.x.c.L}}" x2="{{progr.x.c.xR}}" y1="{{t.y}}" y2="{{t.y}}"></line></sc-for>
+<sc-for list="{{progr.x.c.xt}}" as="t"><line class="c-g c-gv" x1="{{t.x}}" x2="{{t.x}}" y1="{{progr.x.c.T}}" y2="{{progr.x.c.yB}}"></line></sc-for>
+<sc-for list="{{progr.x.c.rec}}" as="r"><line class="c-rec" x1="{{r.x}}" x2="{{r.x}}" y1="{{progr.x.c.T}}" y2="{{progr.x.c.yB}}"></line></sc-for>
+<sc-if value="{{progr.x.c.hasP}}"><polygon class="c-band" points="{{progr.x.c.band}}"></polygon><polyline class="c-p2" points="{{progr.x.c.p2}}"></polyline></sc-if>
+<sc-if value="{{progr.x.c.hasToday}}"><line class="c-today" x1="{{progr.x.c.tx}}" x2="{{progr.x.c.tx}}" y1="{{progr.x.c.T}}" y2="{{progr.x.c.yB}}"></line></sc-if>
+<sc-if value="{{progr.x.c.hasGoal}}"><line class="c-goal" x1="{{progr.x.c.gx1}}" x2="{{progr.x.c.gx2}}" y1="{{progr.x.c.gy}}" y2="{{progr.x.c.gy}}"></line></sc-if>
 <polyline class="c-s2" points="{{progr.x.c.s2}}"></polyline>
 <polyline class="c-s1" points="{{progr.x.c.s1}}"></polyline>
-<sc-if value="{{progr.x.c.hasTg}}" hint-placeholder-val="{{ false }}"><polyline class="c-tg" points="{{progr.x.c.tgLine}}"></polyline><sc-for list="{{progr.x.c.tg}}" as="q" hint-placeholder-count="2"><rect class="c-gh" x="{{q.x}}" y="{{q.y}}" width="9" height="9" rx="1"></rect></sc-for></sc-if>
-<sc-if value="{{progr.x.c.hasHov}}" hint-placeholder-val="{{ false }}"><line class="c-x" x1="{{progr.x.c.hx}}" x2="{{progr.x.c.hx}}" y1="{{progr.x.c.T}}" y2="{{progr.x.c.yB}}"></line></sc-if>
-<sc-for list="{{progr.x.c.pts}}" as="p" hint-placeholder-count="6"><sc-if value="{{p.has2}}" hint-placeholder-val="{{ false }}"><rect class="c-d2" x="{{p.sx}}" y="{{p.sy}}" width="9" height="9" rx="1"></rect></sc-if><circle class="c-d1" cx="{{p.cx}}" cy="{{p.cy1}}" r="4.5"></circle><sc-if value="{{p.sel}}" hint-placeholder-val="{{ false }}"><circle class="c-sel" cx="{{p.cx}}" cy="{{p.cy1}}" r="8.5"></circle></sc-if></sc-for>
+<sc-if value="{{progr.x.c.hasTg}}"><polyline class="c-tg" points="{{progr.x.c.tgLine}}"></polyline><sc-for list="{{progr.x.c.tg}}" as="q"><rect class="c-gh" x="{{q.x}}" y="{{q.y}}" width="9" height="9" rx="2"></rect></sc-for></sc-if>
+<sc-if value="{{progr.x.c.hasHov}}"><line class="c-x" x1="{{progr.x.c.hx}}" x2="{{progr.x.c.hx}}" y1="{{progr.x.c.T}}" y2="{{progr.x.c.yB}}"></line></sc-if>
+<sc-for list="{{progr.x.c.pts}}" as="p"><sc-if value="{{p.has2}}"><rect class="c-d2" x="{{p.sx}}" y="{{p.sy}}" width="9" height="9" rx="2"></rect></sc-if><circle class="c-d1" cx="{{p.cx}}" cy="{{p.cy1}}" r="4.5"></circle><sc-if value="{{p.sel}}"><circle class="c-sel" cx="{{p.cx}}" cy="{{p.cy1}}" r="8.5"></circle></sc-if></sc-for>
 </svg>
 <div class="axl" aria-hidden="true">
 <span class="al al-u" style="{{progr.x.c.uls}}">{{progr.x.unit}}</span>
-<sc-for list="{{progr.x.c.yt}}" as="t" hint-placeholder-count="4"><span class="al al-y" style="{{t.ls}}">{{t.label}}</span></sc-for>
-<sc-for list="{{progr.x.c.xt}}" as="t" hint-placeholder-count="4"><span class="al al-x" style="{{t.ls}}"><b>{{t.l1}}</b><i>{{t.l2}}</i></span></sc-for>
-<sc-for list="{{progr.x.c.tops}}" as="r" hint-placeholder-count="1"><span class="{{r.cls}}" style="{{r.ls}}">{{r.t}}</span></sc-for>
-<sc-if value="{{progr.x.c.hasGoal}}" hint-placeholder-val="{{ false }}"><span class="al al-g" style="{{progr.x.c.gls}}">{{progr.x.c.goalTxt}}</span></sc-if>
-<sc-if value="{{progr.x.c.hasLast}}" hint-placeholder-val="{{ false }}"><span class="al al-v" style="{{progr.x.c.lls}}">{{progr.x.c.lastTxt}}</span></sc-if>
-<sc-if value="{{progr.x.c.hasTg}}" hint-placeholder-val="{{ false }}"><span class="al al-t" style="{{progr.x.c.tgls}}">{{progr.x.c.tgTxt}}</span></sc-if>
+<sc-for list="{{progr.x.c.yt}}" as="t"><span class="al al-y" style="{{t.ls}}">{{t.label}}</span></sc-for>
+<sc-for list="{{progr.x.c.xt}}" as="t"><span class="al al-x" style="{{t.ls}}"><b>{{t.l1}}</b><i>{{t.l2}}</i></span></sc-for>
+<sc-for list="{{progr.x.c.tops}}" as="r"><span class="{{r.cls}}" style="{{r.ls}}">{{r.t}}</span></sc-for>
+<sc-if value="{{progr.x.c.hasGoal}}"><span class="al al-g" style="{{progr.x.c.gls}}">{{progr.x.c.goalTxt}}</span></sc-if>
+<sc-if value="{{progr.x.c.hasLast}}"><span class="al al-v" style="{{progr.x.c.lls}}">{{progr.x.c.lastTxt}}</span></sc-if>
+<sc-if value="{{progr.x.c.hasTg}}"><span class="al al-t" style="{{progr.x.c.tgls}}">{{progr.x.c.tgTxt}}</span></sc-if>
 </div>
 </div>
-<sc-if value="{{progr.x.c.hasTip}}" hint-placeholder-val="{{ false }}"><div class="tip" style="{{progr.x.c.tipStyle}}" aria-hidden="true"><span class="tip-d">{{progr.x.c.tip.d}}</span><span class="tip-r"><i class="tk tk1"></i><b>{{progr.x.c.tip.m}}</b> meilleure série</span><span class="tip-r"><i class="tk tk2"></i><b>{{progr.x.c.tip.w}}</b> niveau</span><sc-if value="{{progr.x.c.tip.hasP}}" hint-placeholder-val="{{ false }}"><span class="tip-r"><i class="tk tkp"></i><b>{{progr.x.c.tip.p}}</b> plan</span></sc-if><span class="tip-r"><i class="tk"></i><b>{{progr.x.c.tip.v}}</b> volume</span><span class="tip-s">{{progr.x.c.tip.s}}</span></div></sc-if>
-</figure>
-<figure class="mc">
+<sc-if value="{{progr.x.c.hasTip}}"><div class="tip" style="{{progr.x.c.tipStyle}}" aria-hidden="true"><span class="tip-d">{{progr.x.c.tip.d}}</span><span class="tip-r"><i class="tk tk1"></i><b>{{progr.x.c.tip.m}}</b> meilleure série</span><span class="tip-r"><i class="tk tk2"></i><b>{{progr.x.c.tip.w}}</b> niveau</span><sc-if value="{{progr.x.c.tip.hasP}}"><span class="tip-r"><i class="tk tkp"></i><b>{{progr.x.c.tip.p}}</b> plan</span></sc-if><span class="tip-r"><i class="tk"></i><b>{{progr.x.c.tip.v}}</b> volume</span><span class="tip-s">{{progr.x.c.tip.s}}</span></div></sc-if>
+<div class="mc-vol">
 <div class="mc-t"><span>{{progr.x.v.title}}</span><span>{{progr.x.v.maxTxt}}</span></div>
 <svg viewBox="{{progr.x.v.vb}}" role="img" aria-label="{{progr.x.v.aria}}" onPointerMove="{{progr.x.c.move}}" onPointerLeave="{{progr.x.c.leave}}" onClick="{{progr.x.c.click}}">
 <line class="c-g" x1="{{progr.x.c.L}}" x2="{{progr.x.c.xR}}" y1="{{progr.x.v.yb}}" y2="{{progr.x.v.yb}}"></line>
-<sc-if value="{{progr.x.c.hasHov}}" hint-placeholder-val="{{ false }}"><line class="c-x" x1="{{progr.x.c.hx}}" x2="{{progr.x.c.hx}}" y1="{{progr.x.v.T}}" y2="{{progr.x.v.yb}}"></line></sc-if>
-<sc-for list="{{progr.x.v.bars}}" as="b" hint-placeholder-count="6"><path class="{{b.cls}}" d="{{b.d}}"></path></sc-for>
+<sc-if value="{{progr.x.c.hasHov}}"><line class="c-x" x1="{{progr.x.c.hx}}" x2="{{progr.x.c.hx}}" y1="{{progr.x.v.T}}" y2="{{progr.x.v.yb}}"></line></sc-if>
+<sc-for list="{{progr.x.v.bars}}" as="b"><path class="{{b.cls}}" d="{{b.d}}"></path></sc-for>
 </svg>
+</div>
 </figure>
 <p class="muted">Touche ou survole un point pour lire la séance, touche-le pour l'ouvrir ci-dessous. La liste des séances plus bas donne les mêmes valeurs.</p>
+
 <section class="block" aria-labelledby="ind-h">
-<h3 id="ind-h" class="bh3">Indicateurs</h3>
+<h3 id="ind-h" class="bh">Indicateurs</h3>
 <div class="ind">
-<div class="icard"><div class="bh-row"><h4>Charges utiles</h4><button type="button" class="ib" aria-label="Explication : charges utiles" onClick="{{progr.x.ind.tipC}}">i</button></div>
-<div class="ld"><sc-for list="{{progr.x.ind.loads}}" as="l" hint-placeholder-count="2"><div class="ld-c"><span class="ld-n">{{l.n}}</span><b class="ld-v">{{l.v}}</b><small>{{l.d}}</small></div></sc-for></div>
+<div class="icard"><div class="bh-row"><span class="ic-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11l2 11.5h-15z"></path><path d="M9.5 8a2.5 2.5 0 015 0"></path></svg></span><h4>Charges utiles</h4><button type="button" class="ib" aria-label="Explication : charges utiles" onClick="{{progr.x.ind.tipC}}">i</button></div>
+<div class="ld"><sc-for list="{{progr.x.ind.loads}}" as="l"><div class="ld-c"><span class="ld-n">{{l.n}}</span><b class="ld-v">{{l.v}}</b><small>{{l.d}}</small></div></sc-for></div>
 <p class="muted">{{progr.x.ind.loadsSub}}</p></div>
-<div class="icard"><div class="bh-row"><h4>Chute de reps entre séries</h4><button type="button" class="ib" aria-label="Explication : chute de reps" onClick="{{progr.x.ind.tipF}}">i</button></div>
+<div class="icard"><div class="bh-row"><span class="ic-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7l5.5 5.5 4-4 7.5 7.5"></path><path d="M15 16h5.5v-5.5"></path></svg></span><h4>Chute de reps entre séries</h4><button type="button" class="ib" aria-label="Explication : chute de reps" onClick="{{progr.x.ind.tipF}}">i</button></div>
 <div class="iv"><b>{{progr.x.ind.dropV}}</b><span class="{{progr.x.ind.dropCls}}">{{progr.x.ind.dropSt}}</span></div>
 <p class="icap">Reps perdues entre la 1re et la dernière série, à la même charge. Repère : jusqu'à −20 % correct, au-delà de −30 % trop de fatigue.</p>
 <p class="muted">{{progr.x.ind.dropReps}}</p>
-<sc-if value="{{progr.x.ind.hasDrop}}" hint-placeholder-val="{{ true }}"><p class="itxt">{{progr.x.ind.dropTxt}}</p></sc-if>
-<div class="dh"><sc-for list="{{progr.x.ind.dropHist}}" as="h" hint-placeholder-count="3"><span class="{{h.cls}}">{{h.t}}</span></sc-for></div></div>
-<div class="icard"><div class="bh-row"><h4>Prochain cap</h4><button type="button" class="ib" aria-label="Explication : prochain cap" onClick="{{progr.x.ind.tipK}}">i</button></div>
+<sc-if value="{{progr.x.ind.hasDrop}}"><p class="itxt">{{progr.x.ind.dropTxt}}</p></sc-if>
+<div class="dh"><sc-for list="{{progr.x.ind.dropHist}}" as="h"><span class="{{h.cls}}">{{h.t}}</span></sc-for></div></div>
+<div class="icard"><div class="bh-row"><span class="ic-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 20.5v-16"></path><path d="M5.5 4.5h11l-2.2 4 2.2 4h-11"></path></svg></span><h4>Prochain cap</h4><button type="button" class="ib" aria-label="Explication : prochain cap" onClick="{{progr.x.ind.tipK}}">i</button></div>
 <div class="dtable" role="table" style="--cols: minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr)"><div class="drow dhead" role="row"><span role="columnheader">Cap</span><span role="columnheader">Plan</span><span role="columnheader">Ton rythme, à 80 %</span></div>
-<sc-for list="{{progr.x.ind.caps}}" as="k" hint-placeholder-count="2"><div class="drow" role="row"><span role="rowheader"><strong>{{k.t}}</strong></span><span role="cell">{{k.p2}}</span><span role="cell">{{k.r}}</span></div></sc-for></div>
+<sc-for list="{{progr.x.ind.caps}}" as="k"><div class="drow" role="row"><span role="rowheader"><strong>{{k.t}}</strong></span><span role="cell">{{k.p2}}</span><span role="cell">{{k.r}}</span></div></sc-for></div>
 <p class="muted">{{progr.x.ind.capSub}}</p></div>
-<div class="icard"><div class="bh-row"><h4>Rythme et ralentissement</h4><button type="button" class="ib" aria-label="Explication : rythme des gains" onClick="{{progr.x.ind.tipR}}">i</button></div>
+<div class="icard"><div class="bh-row"><span class="ic-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5a8 8 0 1116 0"></path><path d="M12 16.5l4-5"></path></svg></span><h4>Rythme et ralentissement</h4><button type="button" class="ib" aria-label="Explication : rythme des gains" onClick="{{progr.x.ind.tipR}}">i</button></div>
 <div class="iv"><span class="{{progr.x.ind.rCls}}">{{progr.x.ind.rPhase}}</span></div>
 <div class="rk"><div><span>3 dernières semaines</span><b>{{progr.x.ind.rNow}}</b></div><div><span>Modèle</span><b>{{progr.x.ind.rModel}}</b></div><div><span>3 semaines d'avant</span><b>{{progr.x.ind.rPrev}}</b></div></div>
 <p class="itxt">{{progr.x.ind.rTxt}}</p></div>
@@ -806,56 +281,58 @@ body{margin:0;background:#E3E6E4}
 </section>
 
 <section class="detail" aria-labelledby="det-h" aria-live="polite">
-<div class="det-h"><h3 id="det-h">{{progr.x.det.title}}</h3><span class="muted">{{progr.x.det.sub}}</span></div>
+<div class="det-h"><span class="eyebrow">Séance sélectionnée</span><h3 id="det-h">{{progr.x.det.title}}</h3><span class="muted">{{progr.x.det.sub}}</span></div>
 <div class="det-k">
-<sc-for list="{{progr.x.det.k}}" as="k" hint-placeholder-count="4"><div class="dk"><span class="dk-l">{{k.l}}</span><span class="dk-v">{{k.v}}</span><span class="dk-d"><span class="{{k.d.cls}}">{{k.d.txt}}</span></span></div></sc-for>
+<sc-for list="{{progr.x.det.k}}" as="k"><div class="dk"><span class="dk-l">{{k.l}}</span><span class="dk-v">{{k.v}}</span><span class="dk-d"><span class="{{k.d.cls}}">{{k.d.txt}}</span></span></div></sc-for>
 </div>
 <p class="muted">{{progr.x.det.proj}}</p>
 <div class="jsets" role="table" aria-label="Séries de la séance">
 <div class="jrow jhead" role="row"><span role="columnheader">Série</span><span role="columnheader">Charge × reps</span><span role="columnheader">1RM · rôle</span></div>
-<sc-for list="{{progr.x.det.rows}}" as="r" hint-placeholder-count="3"><div class="{{r.cls}}" role="row"><span role="cell">{{r.n}}</span><span role="cell">{{r.txt}}</span><span role="cell">{{r.e1}}<span class="rstate">{{r.role}}</span></span></div></sc-for>
+<sc-for list="{{progr.x.det.rows}}" as="r"><div class="{{r.cls}}" role="row"><span role="cell">{{r.n}}</span><span role="cell">{{r.txt}}</span><span role="cell">{{r.e1}}<span class="rstate">{{r.role}}</span></span></div></sc-for>
 </div>
-<sc-for list="{{progr.x.det.notes}}" as="n" hint-placeholder-count="0"><p class="why"><strong>{{n.k}}</strong> {{n.t}}</p></sc-for>
+<sc-for list="{{progr.x.det.notes}}" as="n"><p class="why"><strong>{{n.k}}</strong> {{n.t}}</p></sc-for>
 </section>
 
 <section class="block" aria-labelledby="sl-h">
-<div class="bh-row"><h3 id="sl-h" class="bh3">Séances comparées</h3><button type="button" class="ib" aria-label="Explication : variation vs séance précédente" onClick="{{progr.x.tipD}}">i</button></div>
+<div class="bh-row"><h3 id="sl-h" class="bh">Séances comparées</h3><button type="button" class="ib" aria-label="Explication : variation vs séance précédente" onClick="{{progr.x.tipD}}">i</button></div>
 <div class="slist">
 <div class="srow shead" aria-hidden="true"><span>Date</span><span>Meilleure série</span><span>1RM</span><span>vs préc.</span><span>Volume</span></div>
-<sc-for list="{{progr.x.rows}}" as="r" hint-placeholder-count="6"><button type="button" class="{{r.cls}}" aria-pressed="{{r.on}}" aria-label="{{r.aria}}" onClick="{{r.pick}}"><span>{{r.d}}</span><span>{{r.top}}</span><span class="num">{{r.w}}</span><span><span class="{{r.dw.cls}}">{{r.dw.txt}}</span></span><span>{{r.vol}}</span></button></sc-for>
+<sc-for list="{{progr.x.rows}}" as="r"><button type="button" class="{{r.cls}}" aria-pressed="{{r.on}}" aria-label="{{r.aria}}" onClick="{{r.pick}}"><span>{{r.d}}</span><span>{{r.top}}</span><span class="num">{{r.w}}</span><span><span class="{{r.dw.cls}}">{{r.dw.txt}}</span></span><span>{{r.vol}}</span></button></sc-for>
 </div>
 </section>
 </div>
 </sc-if>
 </sc-if>
 
-<sc-if value="{{progr.isLog}}" hint-placeholder-val="{{ false }}">
-<div class="seg" role="group" aria-label="Filtrer par séance" style="align-self: flex-start">
+<sc-if value="{{progr.isLog}}">
+<div class="logbar">
+<div class="seg" role="group" aria-label="Filtrer par séance">
 <button type="button" class="{{progr.fAll.cls}}" aria-pressed="{{progr.fAll.on}}" onClick="{{progr.fAll.pick}}">Tout</button>
 <button type="button" class="{{progr.fPush.cls}}" aria-pressed="{{progr.fPush.on}}" onClick="{{progr.fPush.pick}}"><span class="sw sw-push" aria-hidden="true"></span>Push</button>
 <button type="button" class="{{progr.fPull.cls}}" aria-pressed="{{progr.fPull.on}}" onClick="{{progr.fPull.pick}}"><span class="sw sw-pull" aria-hidden="true"></span>Pull</button>
 <button type="button" class="{{progr.fLegs.cls}}" aria-pressed="{{progr.fLegs.on}}" onClick="{{progr.fLegs.pick}}"><span class="sw sw-legs" aria-hidden="true"></span>Jambes</button>
 </div>
 <div class="chiprow" role="group" aria-label="Filtrer par exercice">
-<sc-for list="{{progr.exChips}}" as="f" hint-placeholder-count="6"><button type="button" class="{{f.cls}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for>
+<sc-for list="{{progr.exChips}}" as="f"><button type="button" class="{{f.cls}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for>
+</div>
 </div>
 <p class="muted">{{progr.logInfo}}</p>
-<sc-for list="{{progr.sessions}}" as="j" hint-placeholder-count="3">
+<sc-for list="{{progr.sessions}}" as="j">
 <article class="jsess">
 <header class="jsess-h"><span class="sp sp-sm {{j.spCls}}">{{j.t}}</span><h3>{{j.when}}</h3></header>
-<sc-if value="{{j.hasNote}}" hint-placeholder-val="{{ false }}"><p class="note">{{j.note}}</p></sc-if>
-<sc-for list="{{j.groups}}" as="g" hint-placeholder-count="3">
+<sc-if value="{{j.hasNote}}"><p class="note">{{j.note}}</p></sc-if>
+<sc-for list="{{j.groups}}" as="g">
 <div class="{{g.cls}}">
-<sc-if value="{{g.isSS}}" hint-placeholder-val="{{ false }}"><p class="ss-label">Superset</p></sc-if>
-<sc-for list="{{g.items}}" as="x" hint-placeholder-count="1">
+<sc-if value="{{g.isSS}}"><p class="ss-label">Superset</p></sc-if>
+<sc-for list="{{g.items}}" as="x">
 <div class="jex">
-<div class="jex-h"><sc-if value="{{x.px.has}}" hint-placeholder-val="{{ true }}"><span class="jx-px {{x.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{x.px.s}}" as="q" hint-placeholder-count="20"><sc-if value="{{q.P}}" hint-placeholder-val="{{ true }}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}" hint-placeholder-val="{{ false }}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}" hint-placeholder-val="{{ false }}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}" hint-placeholder-val="{{ false }}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}" hint-placeholder-val="{{ false }}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}" hint-placeholder-val="{{ false }}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="jex-name">{{x.name}}</span><sc-for list="{{x.tags}}" as="tg" hint-placeholder-count="0"><span class="tag">{{tg.t}}</span></sc-for></div>
-<sc-if value="{{x.hasNote}}" hint-placeholder-val="{{ false }}"><p class="note">Note de séance : « {{x.note}} »</p></sc-if>
+<div class="jex-h"><sc-if value="{{x.px.has}}"><span class="pxt jx-px {{x.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{x.px.s}}" as="q"><sc-if value="{{q.P}}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="jex-name">{{x.name}}</span><sc-for list="{{x.tags}}" as="tg"><span class="tag">{{tg.t}}</span></sc-for></div>
+<sc-if value="{{x.hasNote}}"><p class="note">Note de séance : « {{x.note}} »</p></sc-if>
 <div class="jsets" role="table" aria-label="Séries, {{x.name}}">
 <div class="jrow jhead" role="row"><span role="columnheader">Série</span><span role="columnheader">Charge × reps</span><span role="columnheader">1RM estimé</span></div>
-<sc-for list="{{x.rows}}" as="r" hint-placeholder-count="3"><div class="{{r.cls}}" role="row"><span role="cell">{{r.n}}</span><span role="cell">{{r.txt}}</span><span role="cell">{{r.orm}}<span class="rstate">{{r.state}}</span></span></div></sc-for>
+<sc-for list="{{x.rows}}" as="r"><div class="{{r.cls}}" role="row"><span role="cell">{{r.n}}</span><span role="cell">{{r.txt}}</span><span role="cell">{{r.orm}}<span class="rstate">{{r.state}}</span></span></div></sc-for>
 </div>
-<sc-for list="{{x.whys}}" as="y" hint-placeholder-count="0"><p class="why"><strong>{{y.k}}</strong> {{y.t}}</p></sc-for>
+<sc-for list="{{x.whys}}" as="y"><p class="why"><strong>{{y.k}}</strong> {{y.t}}</p></sc-for>
 </div>
 </sc-for>
 </div>
@@ -866,34 +343,34 @@ body{margin:0;background:#E3E6E4}
 </section>
 </sc-if>
 
-<sc-if value="{{isBody}}" hint-placeholder-val="{{ false }}">
+<!-- ============ CORPS ============ -->
+<sc-if value="{{isBody}}">
 <section class="view v-narrow" aria-labelledby="h-body">
-<h1 id="h-body" class="vh">Corps</h1>
-<section class="block">
+<div class="ttl"><p class="eyebrow">Composition</p><h1 id="h-body" class="vh">Corps</h1></div>
+<section class="block card">
 <h2 class="bh">Poids de corps</h2>
-<p><sc-for list="{{body.wIntro}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p>
+<p><sc-for list="{{body.wIntro}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p>
 <figure class="chart">
 <div class="mc-plot">
 <svg viewBox="0 0 340 190" role="img" aria-label="{{body.wAria}}">
-<sc-for list="{{body.wc.yt}}" as="t" hint-placeholder-count="4"><line class="g" x1="40" x2="330" y1="{{t.y}}" y2="{{t.y}}"></line></sc-for>
+<sc-for list="{{body.wc.yt}}" as="t"><line class="g" x1="40" x2="330" y1="{{t.y}}" y2="{{t.y}}"></line></sc-for>
 <polygon class="band band-neutral" points="{{body.wc.band}}"></polygon>
-<sc-for list="{{body.wc.rec}}" as="r" hint-placeholder-count="3"><line class="rec" x1="{{r.x}}" x2="{{r.x}}" y1="12" y2="164"></line></sc-for>
+<sc-for list="{{body.wc.rec}}" as="r"><line class="rec" x1="{{r.x}}" x2="{{r.x}}" y1="12" y2="164"></line></sc-for>
 <polyline class="p3" points="{{body.wc.hi}}"></polyline>
 <polyline class="p2" points="{{body.wc.lo}}"></polyline>
-<sc-for list="{{body.wc.dots}}" as="d" hint-placeholder-count="1"><circle class="pt" cx="{{d.cx}}" cy="{{d.cy}}" r="4.5"></circle></sc-for>
-<sc-for list="{{body.wc.xt}}" as="t" hint-placeholder-count="4"></sc-for>
+<sc-for list="{{body.wc.dots}}" as="d"><circle class="pt" cx="{{d.cx}}" cy="{{d.cy}}" r="4.5"></circle></sc-for>
 </svg>
 <div class="axl" aria-hidden="true">
 <span class="al al-u" style="left: 0; top: 0">kg</span>
-<sc-for list="{{body.wc.yt}}" as="t" hint-placeholder-count="4"><span class="al al-y" style="{{t.ls}}">{{t.label}}</span></sc-for>
-<sc-for list="{{body.wc.xt}}" as="t" hint-placeholder-count="4"><span class="al al-x" style="{{t.ls}}"><b>{{t.label}}</b></span></sc-for>
+<sc-for list="{{body.wc.yt}}" as="t"><span class="al al-y" style="{{t.ls}}">{{t.label}}</span></sc-for>
+<sc-for list="{{body.wc.xt}}" as="t"><span class="al al-x" style="{{t.ls}}"><b>{{t.label}}</b></span></sc-for>
 </div>
 </div>
 <figcaption class="legend-k"><span><i class="lk lk-p2"></i>Prise basse, +0,25 %/sem.</span><span><i class="lk lk-p3"></i>Prise haute, +0,5 %/sem.</span><span><i class="lk lk-pt"></i>Pesée</span></figcaption>
 </figure>
 <div class="dtable" role="table" style="--cols: minmax(0,1fr) repeat(2, minmax(0,1.4fr))">
 <div class="drow dhead" role="row"><span role="columnheader">Contrôle</span><span role="columnheader">Prise basse, +0,25 %/sem. (kg)</span><span role="columnheader">Prise haute, +0,5 %/sem. (kg)</span></div>
-<sc-for list="{{body.wTable}}" as="r" hint-placeholder-count="4"><div class="drow" role="row"><span role="rowheader" class="dnum">{{r.c}}</span><span role="cell" class="dnum">{{r.lo}}</span><span role="cell" class="dnum">{{r.hi}}</span></div></sc-for>
+<sc-for list="{{body.wTable}}" as="r"><div class="drow" role="row"><span role="rowheader" class="dnum">{{r.c}}</span><span role="cell" class="dnum">{{r.lo}}</span><span role="cell" class="dnum">{{r.hi}}</span></div></sc-for>
 </div>
 <p class="muted">Cette prise inclut muscle, eau, glycogène et un peu de graisse : le tour de taille permet de faire la part.</p>
 <div class="inrow">
@@ -901,19 +378,20 @@ body{margin:0;background:#E3E6E4}
 <div class="field"><label for="w-kg">Poids (kg)</label><input id="w-kg" type="text" inputMode="decimal" autoComplete="off" placeholder="76,0" value="{{body.wKg}}" onChange="{{body.setWKg}}"></div>
 <button type="button" class="btn" onClick="{{body.addW}}">Ajouter la pesée</button>
 </div>
-<sc-if value="{{body.hasWMsg}}" hint-placeholder-val="{{ false }}"><p class="warnline" role="alert">{{body.wMsg}}</p></sc-if>
+<sc-if value="{{body.hasWMsg}}"><p class="warnline" role="alert">{{body.wMsg}}</p></sc-if>
 <div class="readouts">
 <div class="readout"><span class="ro-v">{{body.avg7}}</span><span class="ro-l">{{body.avg7Label}}</span></div>
 <div class="readout"><span class="ro-v">{{body.lastW}}</span><span class="ro-l">{{body.lastWLabel}}</span></div>
 </div>
 <ul class="list" aria-label="Pesées">
-<sc-for list="{{body.wList}}" as="p" hint-placeholder-count="1"><li><span>{{p.txt}}</span><button type="button" class="btn ghost sm" aria-label="{{p.delAria}}" onClick="{{p.del}}">Retirer</button></li></sc-for>
+<sc-for list="{{body.wList}}" as="p"><li><span>{{p.txt}}</span><button type="button" class="btn ghost sm" aria-label="{{p.delAria}}" onClick="{{p.del}}">Retirer</button></li></sc-for>
 </ul>
 </section>
-<section class="block">
+
+<section class="block card">
 <h2 class="bh">Tour de bras</h2>
 <div class="prose">
-<sc-for list="{{body.armTxt}}" as="para" hint-placeholder-count="3"><p><sc-for list="{{para.segs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p></sc-for>
+<sc-for list="{{body.armTxt}}" as="para"><p><sc-for list="{{para.segs}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p></sc-for>
 </div>
 <div class="formula" role="math" aria-label="Delta C égale C zéro fois, racine de 1 plus 0,55 fois g, moins 1"><span class="v">ΔC</span> = <span class="v">C</span><sub>0</sub> × (√<span class="rad">1 + 0,55 × <span class="v">g</span></span> − 1)</div>
 <p class="fcap">C₀ = tour de bras de départ, g = gain de section (0,10 à 0,20). Pour 32 cm : +0,9 à +1,7 cm. Pour 35 cm : +1,0 à +1,9 cm.</p>
@@ -923,88 +401,93 @@ body{margin:0;background:#E3E6E4}
 <div class="readout"><span class="ro-v">{{body.arm2}}</span><span class="ro-l">{{body.arm2L}}</span></div>
 </div>
 </section>
-<section class="block">
+
+<section class="block card">
 <h2 class="bh">Protéines</h2>
-<p><sc-for list="{{body.protTxt}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p>
+<p><sc-for list="{{body.protTxt}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p>
 <div class="inrow"><div class="field"><label for="prot-kg">Poids de corps (kg)</label><input id="prot-kg" type="text" inputMode="decimal" autoComplete="off" placeholder="{{body.protPh}}" value="{{body.protKg}}" onChange="{{body.setProt}}"></div></div>
 <div class="readouts">
-<div class="readout"><span class="ro-v">{{body.protLo}}</span><span class="ro-l">g par jour à 1,6 g/kg</span></div>
-<div class="readout"><span class="ro-v">{{body.protHi}}</span><span class="ro-l">g par jour à 2,2 g/kg</span></div>
+<div class="readout"><span class="ro-v">{{body.protLo}}<small>g</small></span><span class="ro-l">par jour à 1,6 g/kg</span></div>
+<div class="readout"><span class="ro-v">{{body.protHi}}<small>g</small></span><span class="ro-l">par jour à 2,2 g/kg</span></div>
 </div>
 </section>
-<section class="block">
+
+<section class="block card">
 <h2 class="bh">Mesures</h2>
 <h3 class="bh3">Protocole</h3>
 <p>Matin, à jeun, même mètre ruban, 3 mesures moyennées : bras relâché et contracté (point le plus large), poitrine, épaules, taille au nombril. Poids = moyenne de 7 pesées quotidiennes. Photos face, profil et dos, même lumière. L'onglet mensurations de Hevy ne contient aujourd'hui que le poids du 22 sept.</p>
 <h3 class="bh3">Checklist</h3>
 <div class="checks">
-<sc-for list="{{body.checks}}" as="k" hint-placeholder-count="4"><label class="check"><input type="checkbox" checked="{{k.on}}" onChange="{{k.toggle}}"><span class="check-t"><span><strong>{{k.w}}</strong> {{k.t}}</span><small>{{k.d}}</small></span></label></sc-for>
+<sc-for list="{{body.checks}}" as="k"><label class="check"><input type="checkbox" checked="{{k.on}}" onChange="{{k.toggle}}"><span class="check-t"><span><strong>{{k.w}}</strong> {{k.t}}</span><small>{{k.d}}</small></span></label></sc-for>
 </div>
 <p class="muted">Lecture : bras en hausse et taille stable = prise musculaire. Taille qui monte de plus de 1 cm par mois = surplus à réduire (règle pratique, pas un seuil publié).</p>
 <h3 class="bh3">Mensurations</h3>
 <div class="inrow"><div class="field"><label for="m-date">Date de la mesure</label><input id="m-date" type="date" value="{{body.mDate}}" onChange="{{body.setMDate}}"></div></div>
 <div class="fields">
-<sc-for list="{{body.mFields}}" as="f" hint-placeholder-count="16"><div class="field"><label for="{{f.id}}">{{f.label}}</label><input id="{{f.id}}" type="text" inputMode="decimal" autoComplete="off" placeholder="{{f.ph}}" value="{{f.v}}" onChange="{{f.set}}"></div></sc-for>
+<sc-for list="{{body.mFields}}" as="f"><div class="field"><label for="{{f.id}}">{{f.label}}</label><input id="{{f.id}}" type="text" inputMode="decimal" autoComplete="off" placeholder="{{f.ph}}" value="{{f.v}}" onChange="{{f.set}}"></div></sc-for>
 </div>
 <div class="btnrow"><button type="button" class="btn" onClick="{{body.saveM}}">Enregistrer les mensurations</button></div>
-<sc-if value="{{body.hasMMsg}}" hint-placeholder-val="{{ false }}"><p class="warnline" role="alert">{{body.mMsg}}</p></sc-if>
+<sc-if value="{{body.hasMMsg}}"><p class="warnline" role="alert">{{body.mMsg}}</p></sc-if>
 <div>
-<sc-for list="{{body.mHist}}" as="m" hint-placeholder-count="1"><div class="mhist"><div class="btnrow" style="justify-content: space-between; align-items: center"><span class="mhist-d">{{m.d}}</span><button type="button" class="btn ghost sm" aria-label="{{m.delAria}}" onClick="{{m.del}}">Retirer</button></div><span class="mhist-v">{{m.v}}</span></div></sc-for>
+<sc-for list="{{body.mHist}}" as="m"><div class="mhist"><div class="mhist-h"><span class="mhist-d">{{m.d}}</span><button type="button" class="btn ghost sm" aria-label="{{m.delAria}}" onClick="{{m.del}}">Retirer</button></div><span class="mhist-v">{{m.v}}</span></div></sc-for>
 </div>
 </section>
 </section>
 </sc-if>
 
-<sc-if value="{{isGuide}}" hint-placeholder-val="{{ false }}">
+<!-- ============ GUIDE ============ -->
+<sc-if value="{{isGuide}}">
 <section class="view v-narrow" aria-labelledby="h-guide">
 <div class="dhead">
-<h1 id="h-guide" class="vh">Guide</h1>
+<div class="ttl"><p class="eyebrow">Référence</p><h1 id="h-guide" class="vh">Guide</h1></div>
 <div class="seg" role="group" aria-label="Rubrique">
 <button type="button" class="{{guide.tP.cls}}" aria-pressed="{{guide.tP.on}}" onClick="{{guide.tP.pick}}">Programme</button>
 <button type="button" class="{{guide.tM.cls}}" aria-pressed="{{guide.tM.on}}" onClick="{{guide.tM.pick}}">Méthode</button>
 <button type="button" class="{{guide.tT.cls}}" aria-pressed="{{guide.tT.on}}" onClick="{{guide.tT.pick}}">Technique</button>
 </div>
 </div>
-<sc-if value="{{guide.isP}}" hint-placeholder-val="{{ true }}">
-<sc-for list="{{guide.prog.splits}}" as="g" hint-placeholder-count="2">
-<section class="block">
+
+<sc-if value="{{guide.isP}}">
+<sc-for list="{{guide.prog.splits}}" as="g">
+<section class="block card">
 <h2 class="bh"><span class="sp {{g.spCls}}">{{g.label}}</span></h2>
 <div class="pst">
-<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="5"><div class="pst-r"><sc-if value="{{r.px.has}}" hint-placeholder-val="{{ true }}"><span class="pst-px {{r.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{r.px.s}}" as="q" hint-placeholder-count="20"><sc-if value="{{q.P}}" hint-placeholder-val="{{ true }}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}" hint-placeholder-val="{{ false }}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}" hint-placeholder-val="{{ false }}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}" hint-placeholder-val="{{ false }}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}" hint-placeholder-val="{{ false }}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}" hint-placeholder-val="{{ false }}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="pst-t"><span class="pst-n">{{r.name}}</span><span class="pst-s">{{r.scheme}}</span><span class="pst-m">{{r.meta}}</span><span class="pst-p">{{r.pal}}</span></span></div></sc-for>
+<sc-for list="{{g.rows}}" as="r"><div class="pst-r"><sc-if value="{{r.px.has}}"><span class="pxt pst-px {{r.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{r.px.s}}" as="q"><sc-if value="{{q.P}}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="pst-t"><span class="pst-n">{{r.name}}</span><span class="pst-s">{{r.scheme}}</span><span class="pst-m">{{r.meta}}</span><span class="pst-p">{{r.pal}}</span></span></div></sc-for>
 </div>
 </section>
 </sc-for>
-<section class="block">
+<section class="block card">
 <h2 class="bh3">Règles</h2>
 <ul class="prose rules">
-<sc-for list="{{guide.prog.info}}" as="it" hint-placeholder-count="5"><li><sc-for list="{{it.segs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></li></sc-for>
+<sc-for list="{{guide.prog.info}}" as="it"><li><sc-for list="{{it.segs}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></li></sc-for>
 </ul>
 </section>
 </sc-if>
-<sc-if value="{{guide.isM}}" hint-placeholder-val="{{ false }}">
-<div>
-<sc-for list="{{guide.meth.secs}}" as="sec" hint-placeholder-count="8">
+
+<sc-if value="{{guide.isM}}">
+<div class="secs">
+<sc-for list="{{guide.meth.secs}}" as="sec">
 <details class="sec" id="{{sec.id}}">
 <summary>{{sec.title}}</summary>
 <div class="sec-body">
-<sc-for list="{{sec.blocks}}" as="b" hint-placeholder-count="3">
-<sc-if value="{{b.isH}}" hint-placeholder-val="{{ false }}"><h3 class="bh3">{{b.t}}</h3></sc-if>
-<sc-if value="{{b.isP}}" hint-placeholder-val="{{ true }}"><p><sc-for list="{{b.segs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p></sc-if>
-<sc-if value="{{b.isL}}" hint-placeholder-val="{{ false }}"><ul><sc-for list="{{b.items}}" as="it" hint-placeholder-count="2"><li><sc-for list="{{it.segs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></li></sc-for></ul></sc-if>
-<sc-if value="{{b.isTab}}" hint-placeholder-val="{{ false }}"><div class="dtable" role="table" style="{{b.style}}"><div class="drow dhead" role="row"><sc-for list="{{b.cols}}" as="h" hint-placeholder-count="3"><span role="columnheader">{{h.t}}</span></sc-for></div><sc-for list="{{b.rows}}" as="r" hint-placeholder-count="4"><div class="drow" role="row"><sc-for list="{{r.cells}}" as="x" hint-placeholder-count="3"><span role="cell" class="{{x.cls}}">{{x.t}}</span></sc-for></div></sc-for></div></sc-if>
-<sc-if value="{{b.isF1}}" hint-placeholder-val="{{ false }}"><div class="formula" role="math" aria-label="1RM de s égale 1RM zéro fois, 1 plus k fois logarithme népérien de, T zéro plus s, sur T zéro"><span class="v">1RM</span>(<span class="v">s</span>) = <span class="v">1RM</span><sub>0</sub> × (1 + <span class="v">k</span> × ln(<span class="frac"><span><span class="v">T</span><sub>0</sub> + <span class="v">s</span></span><span><span class="v">T</span><sub>0</sub></span></span>))</div></sc-if>
-<sc-if value="{{b.isF2}}" hint-placeholder-val="{{ false }}"><div class="formula" role="math" aria-label="1RM égale charge fois, 1 plus reps sur 30"><span class="v">1RM</span> = charge × (1 + <span class="frac"><span>reps</span><span>30</span></span>)</div></sc-if>
-<sc-if value="{{b.isF3}}" hint-placeholder-val="{{ false }}"><div><div class="formula" role="math" aria-label="Charge prescrite égale 1RM projeté divisé par, 1 plus, reps visées plus RIR, sur 30">Charge prescrite = <span class="frac"><span><span class="v">1RM</span> projeté</span><span>1 + <span class="frac"><span>reps visées + RIR</span><span>30</span></span></span></span></div><p class="fcap">Arrondie à l'incrément inférieur, comme la séance du jour.</p></div></sc-if>
-<sc-if value="{{b.isF4}}" hint-placeholder-val="{{ false }}"><div><div class="formula" role="math" aria-label="Tractions : 1RM égale, poids de corps plus lest, fois, 1 plus reps sur 30">Tractions : <span class="v">1RM</span> = (poids de corps + lest) × (1 + <span class="frac"><span>reps</span><span>30</span></span>)</div></div></sc-if>
-<sc-if value="{{b.isCalc}}" hint-placeholder-val="{{ false }}">
-<div class="prose">
+<sc-for list="{{sec.blocks}}" as="b">
+<sc-if value="{{b.isH}}"><h3 class="bh3">{{b.t}}</h3></sc-if>
+<sc-if value="{{b.isP}}"><p><sc-for list="{{b.segs}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p></sc-if>
+<sc-if value="{{b.isL}}"><ul><sc-for list="{{b.items}}" as="it"><li><sc-for list="{{it.segs}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></li></sc-for></ul></sc-if>
+<sc-if value="{{b.isTab}}"><div class="dtable" role="table" style="{{b.style}}"><div class="drow dhead" role="row"><sc-for list="{{b.cols}}" as="h"><span role="columnheader">{{h.t}}</span></sc-for></div><sc-for list="{{b.rows}}" as="r"><div class="drow" role="row"><sc-for list="{{r.cells}}" as="x"><span role="cell" class="{{x.cls}}">{{x.t}}</span></sc-for></div></sc-for></div></sc-if>
+<sc-if value="{{b.isF1}}"><div class="formula" role="math" aria-label="1RM de s égale 1RM zéro fois, 1 plus k fois logarithme népérien de, T zéro plus s, sur T zéro"><span class="v">1RM</span>(<span class="v">s</span>) = <span class="v">1RM</span><sub>0</sub> × (1 + <span class="v">k</span> × ln(<span class="frac"><span><span class="v">T</span><sub>0</sub> + <span class="v">s</span></span><span><span class="v">T</span><sub>0</sub></span></span>))</div></sc-if>
+<sc-if value="{{b.isF2}}"><div class="formula" role="math" aria-label="1RM égale charge fois, 1 plus reps sur 30"><span class="v">1RM</span> = charge × (1 + <span class="frac"><span>reps</span><span>30</span></span>)</div></sc-if>
+<sc-if value="{{b.isF3}}"><div><div class="formula" role="math" aria-label="Charge prescrite égale 1RM projeté divisé par, 1 plus, reps visées plus RIR, sur 30">Charge prescrite = <span class="frac"><span><span class="v">1RM</span> projeté</span><span>1 + <span class="frac"><span>reps visées + RIR</span><span>30</span></span></span></span></div><p class="fcap">Arrondie à l'incrément inférieur, comme la séance du jour.</p></div></sc-if>
+<sc-if value="{{b.isF4}}"><div><div class="formula" role="math" aria-label="Tractions : 1RM égale, poids de corps plus lest, fois, 1 plus reps sur 30">Tractions : <span class="v">1RM</span> = (poids de corps + lest) × (1 + <span class="frac"><span>reps</span><span>30</span></span>)</div></div></sc-if>
+<sc-if value="{{b.isCalc}}">
+<div class="calc">
 <h3 class="bh3">1RM estimé (Epley)</h3>
 <div class="inrow">
 <div class="field"><label for="ep-w">Charge (kg)</label><input id="ep-w" type="text" inputMode="decimal" autoComplete="off" value="{{guide.meth.calc.epW}}" onChange="{{guide.meth.calc.setEpW}}"></div>
 <div class="field"><label for="ep-r">Reps</label><input id="ep-r" type="text" inputMode="numeric" autoComplete="off" value="{{guide.meth.calc.epR}}" onChange="{{guide.meth.calc.setEpR}}"></div>
 </div>
-<div class="readout"><span class="ro-v">{{guide.meth.calc.epRes}}</span><span class="ro-l">1RM estimé</span></div>
-<sc-if value="{{guide.meth.calc.hasEpWarn}}" hint-placeholder-val="{{ false }}"><p class="warnline">{{guide.meth.calc.epWarn}}</p></sc-if>
+<div class="readout accent"><span class="ro-v">{{guide.meth.calc.epRes}}</span><span class="ro-l">1RM estimé</span></div>
+<sc-if value="{{guide.meth.calc.hasEpWarn}}"><p class="warnline">{{guide.meth.calc.epWarn}}</p></sc-if>
 <h3 class="bh3">Charge prescrite</h3>
 <div class="inrow">
 <div class="field"><label for="pr-o">1RM projeté (kg)</label><input id="pr-o" type="text" inputMode="decimal" autoComplete="off" value="{{guide.meth.calc.prO}}" onChange="{{guide.meth.calc.setPrO}}"></div>
@@ -1012,11 +495,11 @@ body{margin:0;background:#E3E6E4}
 <div class="field"><label for="pr-rir">RIR</label><input id="pr-rir" type="text" inputMode="decimal" autoComplete="off" value="{{guide.meth.calc.prRir}}" onChange="{{guide.meth.calc.setPrRir}}"></div>
 <div class="field"><label for="pr-inc">Incrément (kg)</label><input id="pr-inc" type="text" inputMode="decimal" autoComplete="off" value="{{guide.meth.calc.prInc}}" onChange="{{guide.meth.calc.setPrInc}}"></div>
 </div>
-<div class="readout"><span class="ro-v">{{guide.meth.calc.prRes}}</span><span class="ro-l">{{guide.meth.calc.prRaw}}</span></div>
+<div class="readout accent"><span class="ro-v">{{guide.meth.calc.prRes}}</span><span class="ro-l">{{guide.meth.calc.prRaw}}</span></div>
 </div>
 </sc-if>
-<sc-if value="{{b.isGloss}}" hint-placeholder-val="{{ false }}">
-<div class="dtable" role="table" style="--cols: minmax(0,1fr) minmax(0,3fr)"><sc-for list="{{guide.meth.gloss}}" as="g" hint-placeholder-count="6"><div class="drow" role="row"><span role="rowheader"><strong>{{g.t}}</strong></span><span role="cell"><sc-for list="{{g.segs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></span></div></sc-for></div>
+<sc-if value="{{b.isGloss}}">
+<div class="dtable" role="table" style="--cols: minmax(0,1fr) minmax(0,3fr)"><sc-for list="{{guide.meth.gloss}}" as="g"><div class="drow" role="row"><span role="rowheader"><strong>{{g.t}}</strong></span><span role="cell"><sc-for list="{{g.segs}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></span></div></sc-for></div>
 </sc-if>
 </sc-for>
 </div>
@@ -1024,64 +507,23 @@ body{margin:0;background:#E3E6E4}
 </sc-for>
 </div>
 </sc-if>
-<sc-if value="{{guide.isT}}" hint-placeholder-val="{{ false }}">
-<section class="block">
+
+<sc-if value="{{guide.isT}}">
+<section class="block card">
 <h2 class="bh">Règle générale</h2>
 <p>Amplitude complète, charge bien tenue en position étirée, descente contrôlée, montée franche.</p>
-<ul class="prose" style="padding-left: 20px">
-<sc-for list="{{guide.tech.rules}}" as="it" hint-placeholder-count="4"><li><sc-for list="{{it.segs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></li></sc-for>
+<ul class="prose rules">
+<sc-for list="{{guide.tech.rules}}" as="it"><li><sc-for list="{{it.segs}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></li></sc-for>
 </ul>
 </section>
-<section class="block">
-<h2 class="bh">Fiches Push</h2>
-<div class="fiches">
-<sc-for list="{{guide.tech.push}}" as="f" hint-placeholder-count="8">
-<details class="fiche"><summary><sc-if value="{{f.px.has}}" hint-placeholder-val="{{ true }}"><span class="fi-px {{f.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{f.px.s}}" as="q" hint-placeholder-count="20"><sc-if value="{{q.P}}" hint-placeholder-val="{{ true }}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}" hint-placeholder-val="{{ false }}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}" hint-placeholder-val="{{ false }}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}" hint-placeholder-val="{{ false }}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}" hint-placeholder-val="{{ false }}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}" hint-placeholder-val="{{ false }}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="sp sp-sm {{f.spCls}}">{{f.spLabel}}</span>{{f.name}}</summary>
-<div class="fbody">
-<p class="muted">{{f.meta}}</p>
-<p><span class="fk">Exécution</span>{{f.x}}</p>
-<p><span class="fk">Pourquoi</span><sc-for list="{{f.ysegs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p>
-<p><span class="fk">Source</span><sc-for list="{{f.srcSegs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p>
-</div>
-</details>
-</sc-for>
-</div>
-</section>
-<section class="block">
-<h2 class="bh">Fiches Pull</h2>
-<div class="fiches">
-<sc-for list="{{guide.tech.pull}}" as="f" hint-placeholder-count="12">
-<details class="fiche"><summary><sc-if value="{{f.px.has}}" hint-placeholder-val="{{ true }}"><span class="fi-px {{f.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{f.px.s}}" as="q" hint-placeholder-count="20"><sc-if value="{{q.P}}" hint-placeholder-val="{{ true }}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}" hint-placeholder-val="{{ false }}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}" hint-placeholder-val="{{ false }}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}" hint-placeholder-val="{{ false }}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}" hint-placeholder-val="{{ false }}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}" hint-placeholder-val="{{ false }}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="sp sp-sm {{f.spCls}}">{{f.spLabel}}</span>{{f.name}}</summary>
-<div class="fbody">
-<p class="muted">{{f.meta}}</p>
-<p><span class="fk">Exécution</span>{{f.x}}</p>
-<p><span class="fk">Pourquoi</span><sc-for list="{{f.ysegs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p>
-<p><span class="fk">Source</span><sc-for list="{{f.srcSegs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p>
-</div>
-</details>
-</sc-for>
-</div>
-</section>
-<section class="block">
-<h2 class="bh">Fiches Jambes</h2>
-<div class="fiches">
-<sc-for list="{{guide.tech.legs}}" as="f" hint-placeholder-count="6">
-<details class="fiche"><summary><sc-if value="{{f.px.has}}" hint-placeholder-val="{{ true }}"><span class="fi-px {{f.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{f.px.s}}" as="q" hint-placeholder-count="20"><sc-if value="{{q.P}}" hint-placeholder-val="{{ true }}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}" hint-placeholder-val="{{ false }}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}" hint-placeholder-val="{{ false }}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}" hint-placeholder-val="{{ false }}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}" hint-placeholder-val="{{ false }}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}" hint-placeholder-val="{{ false }}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="sp sp-sm {{f.spCls}}">{{f.spLabel}}</span>{{f.name}}</summary>
-<div class="fbody">
-<p class="muted">{{f.meta}}</p>
-<p><span class="fk">Exécution</span>{{f.x}}</p>
-<p><span class="fk">Pourquoi</span><sc-for list="{{f.ysegs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p>
-<p><span class="fk">Source</span><sc-for list="{{f.srcSegs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p>
-</div>
-</details>
-</sc-for>
-</div>
+<section class="block card"><h2 class="bh">Fiches Push</h2><div class="fiches"><sc-for list="{{guide.tech.push}}" as="f"><details class="fiche"><summary><sc-if value="{{f.px.has}}"><span class="pxt fi-px {{f.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{f.px.s}}" as="q"><sc-if value="{{q.P}}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="fi-name">{{f.name}}</span><span class="sp sp-sm {{f.spCls}}">{{f.spLabel}}</span></summary><div class="fbody"><p class="muted">{{f.meta}}</p><p><span class="fk">Exécution</span>{{f.x}}</p><p><span class="fk">Pourquoi</span><sc-for list="{{f.ysegs}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p><p><span class="fk">Source</span><sc-for list="{{f.srcSegs}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p></div></details></sc-for></div></section>
+<section class="block card"><h2 class="bh">Fiches Pull</h2><div class="fiches"><sc-for list="{{guide.tech.pull}}" as="f"><details class="fiche"><summary><sc-if value="{{f.px.has}}"><span class="pxt fi-px {{f.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{f.px.s}}" as="q"><sc-if value="{{q.P}}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="fi-name">{{f.name}}</span><span class="sp sp-sm {{f.spCls}}">{{f.spLabel}}</span></summary><div class="fbody"><p class="muted">{{f.meta}}</p><p><span class="fk">Exécution</span>{{f.x}}</p><p><span class="fk">Pourquoi</span><sc-for list="{{f.ysegs}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p><p><span class="fk">Source</span><sc-for list="{{f.srcSegs}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p></div></details></sc-for></div></section>
+<section class="block card"><h2 class="bh">Fiches Jambes</h2><div class="fiches"><sc-for list="{{guide.tech.legs}}" as="f"><details class="fiche"><summary><sc-if value="{{f.px.has}}"><span class="pxt fi-px {{f.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{f.px.s}}" as="q"><sc-if value="{{q.P}}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="fi-name">{{f.name}}</span><span class="sp sp-sm {{f.spCls}}">{{f.spLabel}}</span></summary><div class="fbody"><p class="muted">{{f.meta}}</p><p><span class="fk">Exécution</span>{{f.x}}</p><p><span class="fk">Pourquoi</span><sc-for list="{{f.ysegs}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p><p><span class="fk">Source</span><sc-for list="{{f.srcSegs}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p></div></details></sc-for></div></section>
 <p class="muted">Les recommandations sans source citée relèvent de la biomécanique et de la pratique courante, pas d'essais comparatifs dédiés.</p>
-</section>
-<section class="block" aria-labelledby="h-refs">
+<section class="block card" aria-labelledby="h-refs">
 <h2 id="h-refs" class="bh">Références</h2>
 <ol class="refs">
-<sc-for list="{{guide.tech.refs}}" as="r" hint-placeholder-count="18"><li class="{{r.cls}}" id="{{r.id}}" tabIndex="-1"><span class="ref-n">{{r.n}}</span><span class="ref-b"><span>{{r.full}}</span><a href="{{r.url}}" target="_blank" rel="noopener noreferrer">{{r.urlLabel}}</a></span></li></sc-for>
+<sc-for list="{{guide.tech.refs}}" as="r"><li class="{{r.cls}}" id="{{r.id}}" tabIndex="-1"><span class="ref-n">{{r.n}}</span><span class="ref-b"><span>{{r.full}}</span><a href="{{r.url}}" target="_blank" rel="noopener noreferrer">{{r.urlLabel}}</a></span></li></sc-for>
 </ol>
 <p class="muted">Pictogrammes : dessins originaux du dashboard, poses inspirées d'Everkinetic (everkinetic.com, Greg Priday), licence CC BY-SA 4.0.</p>
 </section>
@@ -1092,32 +534,33 @@ body{margin:0;background:#E3E6E4}
 </div>
 
 <nav class="botnav" aria-label="Navigation principale">
-<button type="button" class="{{nav.sx}}" aria-current="{{navCur.sx}}" onClick="{{go.sx}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6.5 7.5v9M17.5 7.5v9M21 10v4M6.5 12h11"></path></svg><span>Séance</span></button>
-<button type="button" class="{{nav.progr}}" aria-current="{{navCur.progr}}" onClick="{{go.progr}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17"></path><path d="M4 16.5c3.5-.5 5.5-4.5 8.5-7s5.5-3 8-3.5"></path><circle cx="8" cy="13.6" r="1.3"></circle><circle cx="15" cy="8.2" r="1.3"></circle></svg><span>Progression</span></button>
-<button type="button" class="{{nav.body}}" aria-current="{{navCur.body}}" onClick="{{go.body}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1"></rect><path d="M6.5 8v3M10.5 8v4.5M14.5 8v3M18.5 8v4.5"></path></svg><span>Corps</span></button>
-<button type="button" class="{{nav.guide}}" aria-current="{{navCur.guide}}" onClick="{{go.guide}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c2.8-1.2 5.8-1.2 8.5.6v13.4c-2.7-1.8-5.7-1.8-8.5-.6z"></path><path d="M20.5 5.5c-2.8-1.2-5.8-1.2-8.5.6v13.4c2.7-1.8 5.7-1.8 8.5-.6z"></path></svg><span>Guide</span></button>
+<button type="button" class="{{nav.sx}}" aria-current="{{navCur.sx}}" onClick="{{go.sx}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"></path></svg><span>Séance</span></button>
+<button type="button" class="{{nav.progr}}" aria-current="{{navCur.progr}}" onClick="{{go.progr}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17l5.5-5.5 4 4 7.5-7.5"></path><path d="M15 8h5.5v5.5"></path></svg><span>Progression</span></button>
+<button type="button" class="{{nav.body}}" aria-current="{{navCur.body}}" onClick="{{go.body}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"></rect><path d="M8 10a5.5 5.5 0 018 0"></path><path d="M12 10l1.5-2"></path></svg><span>Corps</span></button>
+<button type="button" class="{{nav.guide}}" aria-current="{{navCur.guide}}" onClick="{{go.guide}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5.2 7.9 4.5 4 4.5v13c3.9 0 6.3.7 8 2 1.7-1.3 4.1-2 8-2v-13c-3.9 0-6.3.7-8 2z"></path><path d="M12 6.5v13"></path></svg><span>Guide</span></button>
 </nav>
 
-<sc-if value="{{sheet.on}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{sheet.on}}">
 <button type="button" class="scrim" aria-label="Fermer" tabIndex="-1" onClick="{{sheet.close}}"></button>
 <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" onKeyDown="{{sheet.key}}">
-<div class="sheet-h"><h2 id="sheet-title" class="sheet-t">{{sheet.title}}</h2><button type="button" class="iconbtn sheet-x" aria-label="Fermer" onClick="{{sheet.close}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg></button></div>
-<sc-if value="{{sheet.isTip}}" hint-placeholder-val="{{ false }}"><p style="font-size: 17px"><sc-for list="{{sheet.def}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p></sc-if>
-<sc-if value="{{sheet.isFiche}}" hint-placeholder-val="{{ false }}">
+<span class="grab" aria-hidden="true"></span>
+<div class="sheet-h"><h2 id="sheet-title" class="sheet-t">{{sheet.title}}</h2><button type="button" class="iconbtn sheet-x" aria-label="Fermer" onClick="{{sheet.close}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg></button></div>
+<sc-if value="{{sheet.isTip}}"><p class="sheet-p"><sc-for list="{{sheet.def}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p></sc-if>
+<sc-if value="{{sheet.isFiche}}">
 <div class="fbody">
 <p class="muted">{{sheet.f.hevy}}</p>
 <p class="muted">{{sheet.f.meta}}</p>
 <p><span class="fk">Exécution</span>{{sheet.f.x}}</p>
-<p><span class="fk">Pourquoi</span><sc-for list="{{sheet.f.ysegs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p>
-<p><span class="fk">Source</span><sc-for list="{{sheet.f.srcSegs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.isT}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.isB}}" hint-placeholder-val="{{ false }}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}" hint-placeholder-val="{{ false }}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}" hint-placeholder-val="{{ false }}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p>
+<p><span class="fk">Pourquoi</span><sc-for list="{{sheet.f.ysegs}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p>
+<p><span class="fk">Source</span><sc-for list="{{sheet.f.srcSegs}}" as="s"><sc-if value="{{s.isT}}">{{s.t}}</sc-if><sc-if value="{{s.isB}}"><strong>{{s.t}}</strong></sc-if><sc-if value="{{s.isC}}"><button type="button" class="cite" onClick="{{s.go}}">{{s.t}}</button></sc-if><sc-if value="{{s.isG}}"><button type="button" class="term" onClick="{{s.tip}}">{{s.t}}</button></sc-if></sc-for></p>
 <p><span class="fk">Règle générale</span>Amplitude complète, charge tenue en position étirée, descente d'environ 2 s, montée aussi rapide que possible, sans rebond. Une rep avec élan ne compte ni pour le RIR ni pour la progression.</p>
 </div>
 </sc-if>
-<sc-if value="{{sheet.isSet}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{sheet.isSet}}">
 <div class="field"><label for="s1-date">Début de S1 (lundi)</label><input id="s1-date" type="date" value="{{sheet.s1}}" onChange="{{sheet.setS1}}"></div>
 <p class="muted">La semaine courante se calcule à partir de cette date. S0 = semaine qui précède.</p>
-<div class="field"><span style="font-size: 14px; font-weight: 600">Thème</span>
-<div class="seg" role="group" aria-label="Thème" style="align-self: flex-start">
+<div class="field"><span class="flabel">Thème</span>
+<div class="seg" role="group" aria-label="Thème">
 <button type="button" class="{{sheet.thAuto.cls}}" aria-pressed="{{sheet.thAuto.on}}" onClick="{{sheet.thAuto.pick}}">Auto</button>
 <button type="button" class="{{sheet.thLight.cls}}" aria-pressed="{{sheet.thLight.on}}" onClick="{{sheet.thLight.pick}}">Clair</button>
 <button type="button" class="{{sheet.thDark.cls}}" aria-pressed="{{sheet.thDark.on}}" onClick="{{sheet.thDark.pick}}">Sombre</button>
