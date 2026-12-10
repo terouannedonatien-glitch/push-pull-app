@@ -1,6 +1,6 @@
 /* Hors ligne : tout est mis en cache à l'installation ; chaque nouvelle version publiée
    remplace l'ancienne dès que l'app est rouverte avec du réseau. */
-const VERSION = "61b7f2d0be4b";
+const VERSION = "b007c5c8c375";
 const FILES = ["./", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "index.html", "manifest.webmanifest", "runtime.js", "style.css", "vendor/PREACT-LICENSE", "vendor/fonts.css", "vendor/fonts/GEIST-LICENSE.txt", "vendor/fonts/Geist.woff2", "vendor/fonts/GeistMono.woff2", "vendor/preact.min.js"];
 const CACHE = "pushpull-" + VERSION;
 

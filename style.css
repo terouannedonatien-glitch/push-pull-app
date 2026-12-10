@@ -626,7 +626,7 @@ html{-webkit-text-size-adjust:100%}
   .xh-px{width:136px;height:112px}
   .vh{font-size:38px}
 }
-@media (min-width:1180px){
+@media (min-width:1400px){
   .dash{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"over ana";align-items:start}
   .d-ana{position:sticky;top:84px}
 }
