@@ -1,0 +1,552 @@
+<div class="app {{themeClass}}">
+<div class="shell">
+
+<nav class="side" aria-label="Navigation principale">
+<div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span class="brand-txt"><strong>Push / Pull</strong><span>Bloc 12 semaines</span></span></div>
+<button type="button" class="{{nav.sx}}" aria-current="{{navCur.sx}}" onClick="{{go.sx}}">@@ICON_SX@@<span>Séance</span></button>
+<button type="button" class="{{nav.progr}}" aria-current="{{navCur.progr}}" onClick="{{go.progr}}">@@ICON_PROGR@@<span>Progression</span></button>
+<button type="button" class="{{nav.body}}" aria-current="{{navCur.body}}" onClick="{{go.body}}">@@ICON_BODY@@<span>Corps</span></button>
+<button type="button" class="{{nav.guide}}" aria-current="{{navCur.guide}}" onClick="{{go.guide}}">@@ICON_GUIDE@@<span>Guide</span></button>
+<span class="side-sp"></span>
+<button type="button" class="nb" onClick="{{openSettings}}">@@ICON_SET@@<span>Réglages</span></button>
+</nav>
+
+<div class="main">
+<header class="top">
+<div class="wk">
+<span class="wk-badge"><span class="wk-n">{{hdr.wk}}</span><span class="wk-of">/12</span></span>
+<span class="wk-c"><span class="wk-d">{{hdr.dates}}</span><span class="wk-f"><i class="live" aria-hidden="true"></i>{{fresh.line}}</span></span>
+</div>
+<sc-if value="{{hdr.isDeload}}"><button type="button" class="wk-tag tag-deload" onClick="{{tipAll}}">Allègement</button></sc-if>
+<sc-if value="{{hdr.hasTag}}"><span class="wk-tag">{{hdr.tag}}</span></sc-if>
+<span class="top-sp"></span>
+<button type="button" class="iconbtn top-set" aria-label="Réglages" onClick="{{openSettings}}">@@ICON_SET@@</button>
+</header>
+
+<sc-if value="{{fresh.hasNew}}"><div class="newbar" role="status"><span class="nb-dot" aria-hidden="true"></span><p>{{fresh.newTxt}}</p><div class="btnrow"><button type="button" class="btn sm" onClick="{{fresh.toLog}}">Voir le carnet</button><button type="button" class="btn ghost sm" onClick="{{fresh.ok}}">OK</button></div></div></sc-if>
+
+<!-- ============ SÉANCE ============ -->
+<sc-if value="{{isSx}}">
+<section class="view" aria-labelledby="h-sx">
+<div class="dhead">
+<div class="ttl"><p class="eyebrow">Aujourd'hui</p><h1 id="h-sx" class="vh">Séance du jour</h1></div>
+<div class="seg" role="group" aria-label="Split affiché">
+<button type="button" class="{{sx.bPush.cls}}" aria-pressed="{{sx.bPush.on}}" onClick="{{sx.bPush.pick}}"><span class="sw sw-push" aria-hidden="true"></span>Push<sc-if value="{{sx.bPush.auto}}"><span class="seg-tag">du jour</span></sc-if></button>
+<button type="button" class="{{sx.bPull.cls}}" aria-pressed="{{sx.bPull.on}}" onClick="{{sx.bPull.pick}}"><span class="sw sw-pull" aria-hidden="true"></span>Pull<sc-if value="{{sx.bPull.auto}}"><span class="seg-tag">du jour</span></sc-if></button>
+<button type="button" class="{{sx.bLegs.cls}}" aria-pressed="{{sx.bLegs.on}}" onClick="{{sx.bLegs.pick}}"><span class="sw sw-legs" aria-hidden="true"></span>Jambes<sc-if value="{{sx.bLegs.auto}}"><span class="seg-tag">du jour</span></sc-if></button>
+</div>
+</div>
+<p class="sx-lead">{{sx.lead}}</p>
+<sc-if value="{{sx.isDeload}}"><p class="sx-alert hatch">{{sx.deload}}</p></sc-if>
+<p class="gg-help"><span class="gg-key" aria-hidden="true"><span class="gg-key-n"></span><span class="gg-key-f"></span></span><span>Barre de <button type="button" class="term" onClick="{{sx.tipPal}}">palier</button> : plein = reps de ta dernière séance, clair = visée de la prochaine, bout = palier avant la charge suivante.</span></p>
+<section class="sxg" aria-label="{{sx.g.aria}}">
+<sc-for list="{{sx.g.rows}}" as="r">
+<article class="sxr {{r.px.acc}}">
+<div class="sx-n"><sc-if value="{{r.px.has}}"><span class="pxt sx-px {{r.px.acc}}">@@PX(r.px)@@</span></sc-if><span class="sx-nt"><button type="button" class="alink sx-name" onClick="{{r.pick}}">{{r.name}}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><small>{{r.last}}</small></span></div>
+<div class="sx-t sx-1"><span class="sx-l">{{sx.g.d1}}</span><span class="sx-w">{{r.nW}}<span class="sx-u">{{r.nU}}</span></span><span class="sx-r">{{r.nR}}</span></div>
+<div class="sx-t sx-2"><span class="sx-l">{{sx.g.d2}}</span><span class="sx-w">{{r.kW}}<span class="sx-u">{{r.kU}}</span></span><span class="sx-r">{{r.kR}}</span></div>
+<div class="gg" role="img" aria-label="{{r.gAria}}"><div class="gg-t" aria-hidden="true"><span>{{r.gL}}</span><span class="gg-v">{{r.gV}}</span></div><div class="gg-bar" aria-hidden="true"><span class="gg-n" style="{{r.gNs}}"></span><span class="gg-f" style="{{r.gFs}}"></span></div></div>
+<sc-if value="{{r.hasNote}}"><p class="sx-note">{{r.note}}</p></sc-if>
+</article>
+</sc-for>
+<sc-if value="{{sx.g.hasOff}}"><p class="muted sx-off">{{sx.g.off}}</p></sc-if>
+</section>
+<div class="sx-foot card soft">
+<p class="muted">{{sx.meta}}</p>
+<p class="sx-how">{{sx.how}} <button type="button" class="alink" onClick="{{sx.method}}">Voir la méthode</button></p>
+</div>
+</section>
+</sc-if>
+
+<!-- ============ PROGRESSION ============ -->
+<sc-if value="{{isProgr}}">
+<section class="view" aria-labelledby="h-progr">
+<div class="dhead">
+<div class="ttl"><p class="eyebrow">Suivi</p><h1 id="h-progr" class="vh">Progression</h1></div>
+<div class="seg" role="group" aria-label="Affichage">
+<button type="button" class="{{progr.tabDash.cls}}" aria-pressed="{{progr.tabDash.on}}" onClick="{{progr.tabDash.pick}}">Dashboard</button>
+<button type="button" class="{{progr.tabLog.cls}}" aria-pressed="{{progr.tabLog.on}}" onClick="{{progr.tabLog.pick}}">Carnet</button>
+</div>
+</div>
+
+<sc-if value="{{progr.isDash}}">
+<sc-if value="{{progr.isGrid}}">
+<div class="dash">
+<section class="d-ana ana" aria-labelledby="ana-h">
+<div class="ana-top"><span class="pill-ai" aria-hidden="true">@@ICON_SPARK@@</span><div><h2 id="ana-h" class="bh">Analyse à date</h2><span class="muted">{{progr.anaMeta}}</span></div></div>
+<div class="ana-k">
+<sc-for list="{{progr.anaK}}" as="k"><div class="ak"><span class="ak-v">{{k.v}}</span><span class="ak-l">{{k.l}}</span></div></sc-for>
+</div>
+<ul class="ana-l">
+<sc-for list="{{progr.anaTop}}" as="b"><li><sc-if value="{{b.hasX}}"><button type="button" class="alink" onClick="{{b.pick}}">{{b.h}}</button> </sc-if><sc-if value="{{b.noX}}"><strong>{{b.h}}</strong> </sc-if>@@SEGS(b.segs)@@</li></sc-for>
+<sc-if value="{{progr.anaMore}}"><sc-for list="{{progr.anaRest}}" as="b"><li><sc-if value="{{b.hasX}}"><button type="button" class="alink" onClick="{{b.pick}}">{{b.h}}</button> </sc-if><sc-if value="{{b.noX}}"><strong>{{b.h}}</strong> </sc-if>@@SEGS(b.segs)@@</li></sc-for></sc-if>
+</ul>
+<sc-if value="{{progr.hasMore}}"><button type="button" class="btn ghost sm more" aria-expanded="{{progr.anaMore}}" onClick="{{progr.toggleMore}}">{{progr.moreLbl}}</button></sc-if>
+<p class="ana-late"><span class="ana-late-k">Retards potentiels</span>{{progr.lateTxt}}</p>
+</section>
+
+<div class="d-over">
+<section class="block" aria-labelledby="ov-h">
+<div class="bh-row"><h2 id="ov-h" class="bh">Exercices suivis</h2></div>
+<p class="muted">Niveau lissé, en charge pour 10 reps (reps au poids de corps pour les tractions), et variation vs la séance précédente, neutre sous le bruit. Courbe du niveau et plan (tirets). Statut : écart au plan rapporté au bruit de l'exercice. Touche un exercice pour son détail.</p>
+<sc-for list="{{progr.ogroups}}" as="g">
+<div class="ogroup">
+<h3 class="ogh"><span class="sp sp-sm {{g.spCls}}">{{g.label}}</span></h3>
+<div class="ocards">
+<sc-for list="{{g.cards}}" as="o"><button type="button" class="{{o.cls}} {{o.px.acc}}" aria-label="{{o.aria}}" onClick="{{o.pick}}"><span class="oc-h"><sc-if value="{{o.px.has}}"><span class="pxt oc-px {{o.px.acc}}">@@PX(o.px)@@</span></sc-if><span class="oc-name">{{o.name}}</span></span><span class="oc-row"><span class="oc-v">{{o.val}}<span class="oc-u">{{o.unit}}</span></span><span class="{{o.d.cls}}">{{o.d.txt}}</span></span><svg class="spark" viewBox="0 0 120 34" aria-hidden="true"><polyline class="sp-p" points="{{o.pp}}"></polyline><polyline class="sp-s" points="{{o.ps}}"></polyline><circle class="sp-d" cx="{{o.lx}}" cy="{{o.ly}}" r="3"></circle></svg><span class="{{o.ecCls}}">{{o.ecTxt}}</span></button></sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section class="block card" aria-labelledby="mu-h">
+<div class="bh-row"><h2 id="mu-h" class="bh3">{{progr.mus.title}}</h2><button type="button" class="ib" aria-label="Explication : séries par muscle" onClick="{{progr.mus.tip}}">i</button></div>
+<div class="mus">
+<sc-for list="{{progr.mus.rows}}" as="m"><div class="mu" role="img" aria-label="{{m.aria}}"><span class="mu-n" aria-hidden="true">{{m.name}}<small>{{m.st}}</small></span><span class="mu-track" aria-hidden="true"><span class="mu-bar" style="{{m.bar}}"></span><span class="mu-tick" style="{{m.tick}}"></span></span><span class="mu-v" aria-hidden="true"><b>{{m.v}}</b><small>{{m.p}}</small></span></div></sc-for>
+<div class="mu mu-sc" aria-hidden="true"><span></span><span class="mu-axis"><sc-for list="{{progr.mus.ticks}}" as="t"><span class="mu-t" style="{{t.s}}">{{t.l}}</span></sc-for></span><span></span></div>
+</div>
+<p class="lgd"><span><i class="lk-mb" aria-hidden="true"></i>Semaine en cours</span><span><i class="lk-mt" aria-hidden="true"></i>Semaine précédente</span></p>
+<p class="muted">{{progr.mus.ratio}}</p>
+<sc-if value="{{progr.mus.hasUnk}}"><p class="muted">{{progr.mus.unk}}</p></sc-if>
+</section>
+
+<section class="block card" aria-labelledby="ot-h">
+<h2 id="ot-h" class="bh3">Autres exercices</h2>
+<p class="muted">Suivi secondaire, sans cible. Touche pour afficher la courbe.</p>
+<div class="olist">
+<sc-for list="{{progr.others}}" as="o"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}"><span class="or-n"><sc-if value="{{o.px.has}}"><span class="pxt or-px {{o.px.acc}}">@@PX(o.px)@@</span></sc-if><span class="or-t"><span>{{o.name}}</span><small>{{o.sub}}</small></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></sc-for>
+</div>
+</section>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{progr.isX}}">
+<div class="d-main">
+<button type="button" class="backbtn" onClick="{{progr.back}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"></path></svg>Vue d'ensemble</button>
+<div class="picker" role="group" aria-label="Exercice affiché">
+<sc-for list="{{progr.picker}}" as="g"><span class="pk-g">{{g.label}}</span><sc-for list="{{g.items}}" as="p"><button type="button" class="{{p.cls}}" aria-pressed="{{p.on}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></sc-for>
+</div>
+<header class="xh {{progr.x.px.acc}}" id="xh">
+<div class="xh-c">
+<div class="xh-t"><span class="sp {{progr.x.spCls}}">{{progr.x.spLabel}}</span><sc-if value="{{progr.x.hasTag}}"><span class="tag">{{progr.x.tag}}</span></sc-if></div>
+<h2>{{progr.x.name}}</h2>
+<p class="muted">{{progr.x.sub}}</p>
+</div>
+<sc-if value="{{progr.x.px.has}}"><div class="pxt xh-px {{progr.x.px.acc}}">@@PX(progr.x.px)@@</div></sc-if>
+</header>
+<div class="pseg"><div class="seg" role="group" aria-label="Période des graphiques">
+<button type="button" class="{{progr.rRecent.cls}}" aria-pressed="{{progr.rRecent.on}}" onClick="{{progr.rRecent.pick}}">Récent</button>
+<button type="button" class="{{progr.rBloc.cls}}" aria-pressed="{{progr.rBloc.on}}" onClick="{{progr.rBloc.pick}}">Bloc 12 sem.</button>
+</div></div>
+
+<sc-if value="{{progr.x.hasReps}}">
+<section class="rp" aria-labelledby="rp-h">
+<div class="bh-row"><h3 id="rp-h" class="bh3">Reps au poids de corps</h3><button type="button" class="ib" aria-label="Explication : reps au poids de corps" onClick="{{progr.x.tipR}}">i</button></div>
+<p class="muted">{{progr.x.r.sub}}</p>
+<div class="tiles">
+<div class="tile hero"><span class="t-l">Meilleure série, dernière séance</span><span class="t-v">{{progr.x.r.kB}}<span class="t-u">reps</span></span><span class="t-d">{{progr.x.r.kBl}} <span class="{{progr.x.r.kBc.cls}}">{{progr.x.r.kBc.txt}}</span></span></div>
+<div class="tile"><span class="t-l">Moyenne par série</span><span class="t-v">{{progr.x.r.kA}}<span class="t-u">reps</span></span><span class="t-d">{{progr.x.r.kAd}}</span></div>
+<div class="tile"><span class="t-l">Plan aujourd'hui</span><span class="t-v">{{progr.x.r.kP}}<span class="t-u">reps</span></span><span class="t-d">{{progr.x.r.kPd}}</span></div>
+<div class="tile"><span class="t-l">Projection S12</span><span class="t-v">{{progr.x.r.kO}}<span class="t-u">reps</span></span><span class="t-d">{{progr.x.r.kOd}}</span></div>
+</div>
+<figure class="mc">
+<div class="lgd" aria-label="Légende">
+<span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-s1" x1="1" y1="6" x2="21" y2="6"></line><circle class="c-d1" cx="11" cy="6" r="4"></circle></svg>Meilleure série</span>
+<span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-s2" x1="1" y1="6" x2="21" y2="6"></line><rect class="c-d2" x="6.5" y="1.5" width="9" height="9" rx="1"></rect></svg>Moyenne par série</span>
+<sc-if value="{{progr.x.r.hasTg}}"><span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-tg" x1="1" y1="6" x2="21" y2="6"></line><rect class="c-gh" x="6.5" y="1.5" width="9" height="9" rx="1"></rect></svg>Cible séance du jour et S+1</span></sc-if>
+<span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-p2" x1="1" y1="6" x2="21" y2="6"></line></svg>Plan</span><span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><rect class="c-band" x="1" y="1" width="20" height="10" rx="2"></rect></svg>Projection à 80 %</span>
+</div>
+<div class="mc-plot">
+<svg viewBox="{{progr.x.r.vb}}" role="img" aria-label="{{progr.x.r.aria}}" onPointerMove="{{progr.x.r.move}}" onPointerLeave="{{progr.x.r.leave}}" onClick="{{progr.x.r.click}}">
+<sc-for list="{{progr.x.r.yt}}" as="t"><line class="c-g" x1="{{progr.x.r.L}}" x2="{{progr.x.r.xR}}" y1="{{t.y}}" y2="{{t.y}}"></line></sc-for>
+<sc-for list="{{progr.x.r.xt}}" as="t"><line class="c-g c-gv" x1="{{t.x}}" x2="{{t.x}}" y1="{{progr.x.r.T}}" y2="{{progr.x.r.yB}}"></line></sc-for>
+<sc-for list="{{progr.x.r.rec}}" as="r"><line class="c-rec" x1="{{r.x}}" x2="{{r.x}}" y1="{{progr.x.r.T}}" y2="{{progr.x.r.yB}}"></line></sc-for>
+<sc-if value="{{progr.x.r.hasP}}"><polygon class="c-band" points="{{progr.x.r.band}}"></polygon><polyline class="c-p2" points="{{progr.x.r.p2}}"></polyline></sc-if>
+<sc-if value="{{progr.x.r.hasToday}}"><line class="c-today" x1="{{progr.x.r.tx}}" x2="{{progr.x.r.tx}}" y1="{{progr.x.r.T}}" y2="{{progr.x.r.yB}}"></line></sc-if>
+<polyline class="c-s2" points="{{progr.x.r.s2}}"></polyline>
+<polyline class="c-s1" points="{{progr.x.r.s1}}"></polyline>
+<sc-if value="{{progr.x.r.hasTg}}"><polyline class="c-tg" points="{{progr.x.r.tgLine}}"></polyline><sc-for list="{{progr.x.r.tg}}" as="q"><rect class="c-gh" x="{{q.x}}" y="{{q.y}}" width="9" height="9" rx="2"></rect></sc-for></sc-if>
+<sc-if value="{{progr.x.r.hasHov}}"><line class="c-x" x1="{{progr.x.r.hx}}" x2="{{progr.x.r.hx}}" y1="{{progr.x.r.T}}" y2="{{progr.x.r.yB}}"></line></sc-if>
+<sc-for list="{{progr.x.r.pts}}" as="p"><rect class="c-d2" x="{{p.sx}}" y="{{p.sy}}" width="9" height="9" rx="2"></rect><circle class="c-d1" cx="{{p.cx}}" cy="{{p.cy1}}" r="4.5"></circle><sc-if value="{{p.sel}}"><circle class="c-sel" cx="{{p.cx}}" cy="{{p.cy1}}" r="8.5"></circle></sc-if></sc-for>
+</svg>
+<div class="axl" aria-hidden="true">
+<span class="al al-u" style="left: 2px; top: 0">reps</span>
+<sc-for list="{{progr.x.r.yt}}" as="t"><span class="al al-y" style="{{t.ls}}">{{t.label}}</span></sc-for>
+<sc-for list="{{progr.x.r.xt}}" as="t"><span class="al al-x" style="{{t.ls}}"><b>{{t.l1}}</b><i>{{t.l2}}</i></span></sc-for>
+<sc-for list="{{progr.x.r.tops}}" as="r"><span class="{{r.cls}}" style="{{r.ls}}">{{r.t}}</span></sc-for>
+<sc-if value="{{progr.x.r.hasLast}}"><span class="al al-v" style="{{progr.x.r.lls}}">{{progr.x.r.lastTxt}}</span></sc-if>
+<sc-if value="{{progr.x.r.hasTg}}"><span class="al al-t" style="{{progr.x.r.tgls}}">{{progr.x.r.tgTxt}}</span></sc-if>
+</div>
+</div>
+<sc-if value="{{progr.x.r.hasHov}}"><div class="tip" style="{{progr.x.r.tipStyle}}" aria-hidden="true"><span class="tip-d">{{progr.x.r.tip.d}}</span><span class="tip-r"><i class="tk tk1"></i><b>{{progr.x.r.tip.b}}</b> meilleure série</span><span class="tip-r"><i class="tk tk2"></i><b>{{progr.x.r.tip.a}}</b> moyenne</span><sc-if value="{{progr.x.r.tip.hasP}}"><span class="tip-r"><i class="tk tkp"></i><b>{{progr.x.r.tip.p}}</b> plan</span></sc-if><span class="tip-s">{{progr.x.r.tip.s}}</span></div></sc-if>
+</figure>
+</section>
+<h3 class="bh3 rp-h2">1RM estimé, poids de corps + lest</h3>
+</sc-if>
+
+<div class="tiles">
+<div class="tile hero"><span class="t-l">Niveau lissé, charge pour 10 reps<button type="button" class="ib" aria-label="Explication : niveau lissé" onClick="{{progr.x.tipW}}">i</button></span><span class="t-v">{{progr.x.kW}}<span class="t-u">{{progr.x.kWu}}</span></span><span class="t-d">{{progr.x.kWl}} <span class="{{progr.x.kWc.cls}}">{{progr.x.kWc.txt}}</span></span></div>
+<div class="tile"><span class="t-l">1RM max<button type="button" class="ib" aria-label="Explication : 1RM max" onClick="{{progr.x.tipM}}">i</button></span><span class="t-v">{{progr.x.kM}}<span class="t-u">{{progr.x.unit}}</span></span><span class="t-d">{{progr.x.kMd}}</span></div>
+<div class="tile"><span class="t-l">Écart au plan<button type="button" class="ib" aria-label="Explication : écart au plan" onClick="{{progr.x.tipG}}">i</button></span><span class="t-v">{{progr.x.kG}}</span><span class="t-d">{{progr.x.kGd}}</span></div>
+<div class="tile"><span class="t-l">Projection S12<button type="button" class="ib" aria-label="Explication : projection S12" onClick="{{progr.x.tipO}}">i</button></span><span class="t-v">{{progr.x.kO}}<span class="t-u">{{progr.x.kOu}}</span></span><span class="t-d">{{progr.x.kOd}}</span></div>
+</div>
+
+<figure class="mc">
+<div class="lgd" aria-label="Légende">
+<span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><circle class="c-d1" cx="11" cy="6" r="4"></circle></svg>Meilleure série (1RM)</span>
+<span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-s2" x1="1" y1="6" x2="21" y2="6"></line></svg>Niveau lissé</span>
+<sc-if value="{{progr.x.c.hasTg}}"><span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-tg" x1="1" y1="6" x2="21" y2="6"></line><rect class="c-gh" x="6.5" y="1.5" width="9" height="9" rx="2"></rect></svg>Cible séance du jour et S+1</span></sc-if>
+<sc-if value="{{progr.x.hasP}}"><span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><line class="c-p2" x1="1" y1="6" x2="21" y2="6"></line></svg>Plan</span><span><svg class="lk" viewBox="0 0 22 12" aria-hidden="true"><rect class="c-band" x="1" y="1" width="20" height="10" rx="2"></rect></svg>Projection à 80 %</span></sc-if>
+</div>
+<div class="mc-plot">
+<svg viewBox="{{progr.x.c.vb}}" role="img" aria-label="{{progr.x.c.aria}}" onPointerMove="{{progr.x.c.move}}" onPointerLeave="{{progr.x.c.leave}}" onClick="{{progr.x.c.click}}">
+<sc-for list="{{progr.x.c.yt}}" as="t"><line class="c-g" x1="{{progr.x.c.L}}" x2="{{progr.x.c.xR}}" y1="{{t.y}}" y2="{{t.y}}"></line></sc-for>
+<sc-for list="{{progr.x.c.xt}}" as="t"><line class="c-g c-gv" x1="{{t.x}}" x2="{{t.x}}" y1="{{progr.x.c.T}}" y2="{{progr.x.c.yB}}"></line></sc-for>
+<sc-for list="{{progr.x.c.rec}}" as="r"><line class="c-rec" x1="{{r.x}}" x2="{{r.x}}" y1="{{progr.x.c.T}}" y2="{{progr.x.c.yB}}"></line></sc-for>
+<sc-if value="{{progr.x.c.hasP}}"><polygon class="c-band" points="{{progr.x.c.band}}"></polygon><polyline class="c-p2" points="{{progr.x.c.p2}}"></polyline></sc-if>
+<sc-if value="{{progr.x.c.hasToday}}"><line class="c-today" x1="{{progr.x.c.tx}}" x2="{{progr.x.c.tx}}" y1="{{progr.x.c.T}}" y2="{{progr.x.c.yB}}"></line></sc-if>
+<sc-if value="{{progr.x.c.hasGoal}}"><line class="c-goal" x1="{{progr.x.c.gx1}}" x2="{{progr.x.c.gx2}}" y1="{{progr.x.c.gy}}" y2="{{progr.x.c.gy}}"></line></sc-if>
+<polyline class="c-s2" points="{{progr.x.c.s2}}"></polyline>
+<polyline class="c-s1" points="{{progr.x.c.s1}}"></polyline>
+<sc-if value="{{progr.x.c.hasTg}}"><polyline class="c-tg" points="{{progr.x.c.tgLine}}"></polyline><sc-for list="{{progr.x.c.tg}}" as="q"><rect class="c-gh" x="{{q.x}}" y="{{q.y}}" width="9" height="9" rx="2"></rect></sc-for></sc-if>
+<sc-if value="{{progr.x.c.hasHov}}"><line class="c-x" x1="{{progr.x.c.hx}}" x2="{{progr.x.c.hx}}" y1="{{progr.x.c.T}}" y2="{{progr.x.c.yB}}"></line></sc-if>
+<sc-for list="{{progr.x.c.pts}}" as="p"><sc-if value="{{p.has2}}"><rect class="c-d2" x="{{p.sx}}" y="{{p.sy}}" width="9" height="9" rx="2"></rect></sc-if><circle class="c-d1" cx="{{p.cx}}" cy="{{p.cy1}}" r="4.5"></circle><sc-if value="{{p.sel}}"><circle class="c-sel" cx="{{p.cx}}" cy="{{p.cy1}}" r="8.5"></circle></sc-if></sc-for>
+</svg>
+<div class="axl" aria-hidden="true">
+<span class="al al-u" style="{{progr.x.c.uls}}">{{progr.x.unit}}</span>
+<sc-for list="{{progr.x.c.yt}}" as="t"><span class="al al-y" style="{{t.ls}}">{{t.label}}</span></sc-for>
+<sc-for list="{{progr.x.c.xt}}" as="t"><span class="al al-x" style="{{t.ls}}"><b>{{t.l1}}</b><i>{{t.l2}}</i></span></sc-for>
+<sc-for list="{{progr.x.c.tops}}" as="r"><span class="{{r.cls}}" style="{{r.ls}}">{{r.t}}</span></sc-for>
+<sc-if value="{{progr.x.c.hasGoal}}"><span class="al al-g" style="{{progr.x.c.gls}}">{{progr.x.c.goalTxt}}</span></sc-if>
+<sc-if value="{{progr.x.c.hasLast}}"><span class="al al-v" style="{{progr.x.c.lls}}">{{progr.x.c.lastTxt}}</span></sc-if>
+<sc-if value="{{progr.x.c.hasTg}}"><span class="al al-t" style="{{progr.x.c.tgls}}">{{progr.x.c.tgTxt}}</span></sc-if>
+</div>
+</div>
+<sc-if value="{{progr.x.c.hasTip}}"><div class="tip" style="{{progr.x.c.tipStyle}}" aria-hidden="true"><span class="tip-d">{{progr.x.c.tip.d}}</span><span class="tip-r"><i class="tk tk1"></i><b>{{progr.x.c.tip.m}}</b> meilleure série</span><span class="tip-r"><i class="tk tk2"></i><b>{{progr.x.c.tip.w}}</b> niveau</span><sc-if value="{{progr.x.c.tip.hasP}}"><span class="tip-r"><i class="tk tkp"></i><b>{{progr.x.c.tip.p}}</b> plan</span></sc-if><span class="tip-r"><i class="tk"></i><b>{{progr.x.c.tip.v}}</b> volume</span><span class="tip-s">{{progr.x.c.tip.s}}</span></div></sc-if>
+<div class="mc-vol">
+<div class="mc-t"><span>{{progr.x.v.title}}</span><span>{{progr.x.v.maxTxt}}</span></div>
+<svg viewBox="{{progr.x.v.vb}}" role="img" aria-label="{{progr.x.v.aria}}" onPointerMove="{{progr.x.c.move}}" onPointerLeave="{{progr.x.c.leave}}" onClick="{{progr.x.c.click}}">
+<line class="c-g" x1="{{progr.x.c.L}}" x2="{{progr.x.c.xR}}" y1="{{progr.x.v.yb}}" y2="{{progr.x.v.yb}}"></line>
+<sc-if value="{{progr.x.c.hasHov}}"><line class="c-x" x1="{{progr.x.c.hx}}" x2="{{progr.x.c.hx}}" y1="{{progr.x.v.T}}" y2="{{progr.x.v.yb}}"></line></sc-if>
+<sc-for list="{{progr.x.v.bars}}" as="b"><path class="{{b.cls}}" d="{{b.d}}"></path></sc-for>
+</svg>
+</div>
+</figure>
+<p class="muted">Touche ou survole un point pour lire la séance, touche-le pour l'ouvrir ci-dessous. La liste des séances plus bas donne les mêmes valeurs.</p>
+
+<section class="block" aria-labelledby="ind-h">
+<h3 id="ind-h" class="bh">Indicateurs</h3>
+<div class="ind">
+<div class="icard"><div class="bh-row"><span class="ic-ic" aria-hidden="true">@@ICON_LOAD@@</span><h4>Charges utiles</h4><button type="button" class="ib" aria-label="Explication : charges utiles" onClick="{{progr.x.ind.tipC}}">i</button></div>
+<div class="ld"><sc-for list="{{progr.x.ind.loads}}" as="l"><div class="ld-c"><span class="ld-n">{{l.n}}</span><b class="ld-v">{{l.v}}</b><small>{{l.d}}</small></div></sc-for></div>
+<p class="muted">{{progr.x.ind.loadsSub}}</p></div>
+<div class="icard"><div class="bh-row"><span class="ic-ic" aria-hidden="true">@@ICON_DROP@@</span><h4>Chute de reps entre séries</h4><button type="button" class="ib" aria-label="Explication : chute de reps" onClick="{{progr.x.ind.tipF}}">i</button></div>
+<div class="iv"><b>{{progr.x.ind.dropV}}</b><span class="{{progr.x.ind.dropCls}}">{{progr.x.ind.dropSt}}</span></div>
+<p class="icap">Reps perdues entre la 1re et la dernière série, à la même charge. Repère : jusqu'à −20 % correct, au-delà de −30 % trop de fatigue.</p>
+<p class="muted">{{progr.x.ind.dropReps}}</p>
+<sc-if value="{{progr.x.ind.hasDrop}}"><p class="itxt">{{progr.x.ind.dropTxt}}</p></sc-if>
+<div class="dh"><sc-for list="{{progr.x.ind.dropHist}}" as="h"><span class="{{h.cls}}">{{h.t}}</span></sc-for></div></div>
+<div class="icard"><div class="bh-row"><span class="ic-ic" aria-hidden="true">@@ICON_FLAG@@</span><h4>Prochain cap</h4><button type="button" class="ib" aria-label="Explication : prochain cap" onClick="{{progr.x.ind.tipK}}">i</button></div>
+<div class="dtable" role="table" style="--cols: minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr)"><div class="drow dhead" role="row"><span role="columnheader">Cap</span><span role="columnheader">Plan</span><span role="columnheader">Ton rythme, à 80 %</span></div>
+<sc-for list="{{progr.x.ind.caps}}" as="k"><div class="drow" role="row"><span role="rowheader"><strong>{{k.t}}</strong></span><span role="cell">{{k.p2}}</span><span role="cell">{{k.r}}</span></div></sc-for></div>
+<p class="muted">{{progr.x.ind.capSub}}</p></div>
+<div class="icard"><div class="bh-row"><span class="ic-ic" aria-hidden="true">@@ICON_PACE@@</span><h4>Rythme et ralentissement</h4><button type="button" class="ib" aria-label="Explication : rythme des gains" onClick="{{progr.x.ind.tipR}}">i</button></div>
+<div class="iv"><span class="{{progr.x.ind.rCls}}">{{progr.x.ind.rPhase}}</span></div>
+<div class="rk"><div><span>3 dernières semaines</span><b>{{progr.x.ind.rNow}}</b></div><div><span>Modèle</span><b>{{progr.x.ind.rModel}}</b></div><div><span>3 semaines d'avant</span><b>{{progr.x.ind.rPrev}}</b></div></div>
+<p class="itxt">{{progr.x.ind.rTxt}}</p></div>
+</div>
+</section>
+
+<section class="detail" aria-labelledby="det-h" aria-live="polite">
+<div class="det-h"><span class="eyebrow">Séance sélectionnée</span><h3 id="det-h">{{progr.x.det.title}}</h3><span class="muted">{{progr.x.det.sub}}</span></div>
+<div class="det-k">
+<sc-for list="{{progr.x.det.k}}" as="k"><div class="dk"><span class="dk-l">{{k.l}}</span><span class="dk-v">{{k.v}}</span><span class="dk-d"><span class="{{k.d.cls}}">{{k.d.txt}}</span></span></div></sc-for>
+</div>
+<p class="muted">{{progr.x.det.proj}}</p>
+<div class="jsets" role="table" aria-label="Séries de la séance">
+<div class="jrow jhead" role="row"><span role="columnheader">Série</span><span role="columnheader">Charge × reps</span><span role="columnheader">1RM · rôle</span></div>
+<sc-for list="{{progr.x.det.rows}}" as="r"><div class="{{r.cls}}" role="row"><span role="cell">{{r.n}}</span><span role="cell">{{r.txt}}</span><span role="cell">{{r.e1}}<span class="rstate">{{r.role}}</span></span></div></sc-for>
+</div>
+<sc-for list="{{progr.x.det.notes}}" as="n"><p class="why"><strong>{{n.k}}</strong> {{n.t}}</p></sc-for>
+</section>
+
+<section class="block" aria-labelledby="sl-h">
+<div class="bh-row"><h3 id="sl-h" class="bh">Séances comparées</h3><button type="button" class="ib" aria-label="Explication : variation vs séance précédente" onClick="{{progr.x.tipD}}">i</button></div>
+<div class="slist">
+<div class="srow shead" aria-hidden="true"><span>Date</span><span>Meilleure série</span><span>1RM</span><span>vs préc.</span><span>Volume</span></div>
+<sc-for list="{{progr.x.rows}}" as="r"><button type="button" class="{{r.cls}}" aria-pressed="{{r.on}}" aria-label="{{r.aria}}" onClick="{{r.pick}}"><span>{{r.d}}</span><span>{{r.top}}</span><span class="num">{{r.w}}</span><span><span class="{{r.dw.cls}}">{{r.dw.txt}}</span></span><span>{{r.vol}}</span></button></sc-for>
+</div>
+</section>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{progr.isLog}}">
+<div class="logbar">
+<div class="seg" role="group" aria-label="Filtrer par séance">
+<button type="button" class="{{progr.fAll.cls}}" aria-pressed="{{progr.fAll.on}}" onClick="{{progr.fAll.pick}}">Tout</button>
+<button type="button" class="{{progr.fPush.cls}}" aria-pressed="{{progr.fPush.on}}" onClick="{{progr.fPush.pick}}"><span class="sw sw-push" aria-hidden="true"></span>Push</button>
+<button type="button" class="{{progr.fPull.cls}}" aria-pressed="{{progr.fPull.on}}" onClick="{{progr.fPull.pick}}"><span class="sw sw-pull" aria-hidden="true"></span>Pull</button>
+<button type="button" class="{{progr.fLegs.cls}}" aria-pressed="{{progr.fLegs.on}}" onClick="{{progr.fLegs.pick}}"><span class="sw sw-legs" aria-hidden="true"></span>Jambes</button>
+</div>
+<div class="chiprow" role="group" aria-label="Filtrer par exercice">
+<sc-for list="{{progr.exChips}}" as="f"><button type="button" class="{{f.cls}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for>
+</div>
+</div>
+<p class="muted">{{progr.logInfo}}</p>
+<sc-for list="{{progr.sessions}}" as="j">
+<article class="jsess">
+<header class="jsess-h"><span class="sp sp-sm {{j.spCls}}">{{j.t}}</span><h3>{{j.when}}</h3></header>
+<sc-if value="{{j.hasNote}}"><p class="note">{{j.note}}</p></sc-if>
+<sc-for list="{{j.groups}}" as="g">
+<div class="{{g.cls}}">
+<sc-if value="{{g.isSS}}"><p class="ss-label">Superset</p></sc-if>
+<sc-for list="{{g.items}}" as="x">
+<div class="jex">
+<div class="jex-h"><sc-if value="{{x.px.has}}"><span class="pxt jx-px {{x.px.acc}}">@@PX(x.px)@@</span></sc-if><span class="jex-name">{{x.name}}</span><sc-for list="{{x.tags}}" as="tg"><span class="tag">{{tg.t}}</span></sc-for></div>
+<sc-if value="{{x.hasNote}}"><p class="note">Note de séance : « {{x.note}} »</p></sc-if>
+<div class="jsets" role="table" aria-label="Séries, {{x.name}}">
+<div class="jrow jhead" role="row"><span role="columnheader">Série</span><span role="columnheader">Charge × reps</span><span role="columnheader">1RM estimé</span></div>
+<sc-for list="{{x.rows}}" as="r"><div class="{{r.cls}}" role="row"><span role="cell">{{r.n}}</span><span role="cell">{{r.txt}}</span><span role="cell">{{r.orm}}<span class="rstate">{{r.state}}</span></span></div></sc-for>
+</div>
+<sc-for list="{{x.whys}}" as="y"><p class="why"><strong>{{y.k}}</strong> {{y.t}}</p></sc-for>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</article>
+</sc-for>
+</sc-if>
+</section>
+</sc-if>
+
+<!-- ============ CORPS ============ -->
+<sc-if value="{{isBody}}">
+<section class="view v-narrow" aria-labelledby="h-body">
+<div class="ttl"><p class="eyebrow">Composition</p><h1 id="h-body" class="vh">Corps</h1></div>
+<section class="block card">
+<h2 class="bh">Poids de corps</h2>
+<p>@@SEGS(body.wIntro)@@</p>
+<figure class="chart">
+<div class="mc-plot">
+<svg viewBox="0 0 340 190" role="img" aria-label="{{body.wAria}}">
+<sc-for list="{{body.wc.yt}}" as="t"><line class="g" x1="40" x2="330" y1="{{t.y}}" y2="{{t.y}}"></line></sc-for>
+<polygon class="band band-neutral" points="{{body.wc.band}}"></polygon>
+<sc-for list="{{body.wc.rec}}" as="r"><line class="rec" x1="{{r.x}}" x2="{{r.x}}" y1="12" y2="164"></line></sc-for>
+<polyline class="p3" points="{{body.wc.hi}}"></polyline>
+<polyline class="p2" points="{{body.wc.lo}}"></polyline>
+<sc-for list="{{body.wc.dots}}" as="d"><circle class="pt" cx="{{d.cx}}" cy="{{d.cy}}" r="4.5"></circle></sc-for>
+</svg>
+<div class="axl" aria-hidden="true">
+<span class="al al-u" style="left: 0; top: 0">kg</span>
+<sc-for list="{{body.wc.yt}}" as="t"><span class="al al-y" style="{{t.ls}}">{{t.label}}</span></sc-for>
+<sc-for list="{{body.wc.xt}}" as="t"><span class="al al-x" style="{{t.ls}}"><b>{{t.label}}</b></span></sc-for>
+</div>
+</div>
+<figcaption class="legend-k"><span><i class="lk lk-p2"></i>Prise basse, +0,25 %/sem.</span><span><i class="lk lk-p3"></i>Prise haute, +0,5 %/sem.</span><span><i class="lk lk-pt"></i>Pesée</span></figcaption>
+</figure>
+<div class="dtable" role="table" style="--cols: minmax(0,1fr) repeat(2, minmax(0,1.4fr))">
+<div class="drow dhead" role="row"><span role="columnheader">Contrôle</span><span role="columnheader">Prise basse, +0,25 %/sem. (kg)</span><span role="columnheader">Prise haute, +0,5 %/sem. (kg)</span></div>
+<sc-for list="{{body.wTable}}" as="r"><div class="drow" role="row"><span role="rowheader" class="dnum">{{r.c}}</span><span role="cell" class="dnum">{{r.lo}}</span><span role="cell" class="dnum">{{r.hi}}</span></div></sc-for>
+</div>
+<p class="muted">Cette prise inclut muscle, eau, glycogène et un peu de graisse : le tour de taille permet de faire la part.</p>
+<div class="inrow">
+<div class="field"><label for="w-date">Date</label><input id="w-date" type="date" value="{{body.wDate}}" onChange="{{body.setWDate}}"></div>
+<div class="field"><label for="w-kg">Poids (kg)</label><input id="w-kg" type="text" inputMode="decimal" autoComplete="off" placeholder="76,0" value="{{body.wKg}}" onChange="{{body.setWKg}}"></div>
+<button type="button" class="btn" onClick="{{body.addW}}">Ajouter la pesée</button>
+</div>
+<sc-if value="{{body.hasWMsg}}"><p class="warnline" role="alert">{{body.wMsg}}</p></sc-if>
+<div class="readouts">
+<div class="readout"><span class="ro-v">{{body.avg7}}</span><span class="ro-l">{{body.avg7Label}}</span></div>
+<div class="readout"><span class="ro-v">{{body.lastW}}</span><span class="ro-l">{{body.lastWLabel}}</span></div>
+</div>
+<ul class="list" aria-label="Pesées">
+<sc-for list="{{body.wList}}" as="p"><li><span>{{p.txt}}</span><button type="button" class="btn ghost sm" aria-label="{{p.delAria}}" onClick="{{p.del}}">Retirer</button></li></sc-for>
+</ul>
+</section>
+
+<section class="block card">
+<h2 class="bh">Tour de bras</h2>
+<div class="prose">
+<sc-for list="{{body.armTxt}}" as="para"><p>@@SEGS(para.segs)@@</p></sc-for>
+</div>
+<div class="formula" role="math" aria-label="Delta C égale C zéro fois, racine de 1 plus 0,55 fois g, moins 1"><span class="v">ΔC</span> = <span class="v">C</span><sub>0</sub> × (√<span class="rad">1 + 0,55 × <span class="v">g</span></span> − 1)</div>
+<p class="fcap">C₀ = tour de bras de départ, g = gain de section (0,10 à 0,20). Pour 32 cm : +0,9 à +1,7 cm. Pour 35 cm : +1,0 à +1,9 cm.</p>
+<div class="inrow"><div class="field"><label for="arm-c0">Tour de bras de départ (cm)</label><input id="arm-c0" type="text" inputMode="decimal" autoComplete="off" placeholder="32" value="{{body.armC0}}" onChange="{{body.setArm}}"></div></div>
+<div class="readouts">
+<div class="readout"><span class="ro-v">{{body.arm1}}</span><span class="ro-l">{{body.arm1L}}</span></div>
+<div class="readout"><span class="ro-v">{{body.arm2}}</span><span class="ro-l">{{body.arm2L}}</span></div>
+</div>
+</section>
+
+<section class="block card">
+<h2 class="bh">Protéines</h2>
+<p>@@SEGS(body.protTxt)@@</p>
+<div class="inrow"><div class="field"><label for="prot-kg">Poids de corps (kg)</label><input id="prot-kg" type="text" inputMode="decimal" autoComplete="off" placeholder="{{body.protPh}}" value="{{body.protKg}}" onChange="{{body.setProt}}"></div></div>
+<div class="readouts">
+<div class="readout"><span class="ro-v">{{body.protLo}}<small>g</small></span><span class="ro-l">par jour à 1,6 g/kg</span></div>
+<div class="readout"><span class="ro-v">{{body.protHi}}<small>g</small></span><span class="ro-l">par jour à 2,2 g/kg</span></div>
+</div>
+</section>
+
+<section class="block card">
+<h2 class="bh">Mesures</h2>
+<h3 class="bh3">Protocole</h3>
+<p>Matin, à jeun, même mètre ruban, 3 mesures moyennées : bras relâché et contracté (point le plus large), poitrine, épaules, taille au nombril. Poids = moyenne de 7 pesées quotidiennes. Photos face, profil et dos, même lumière. L'onglet mensurations de Hevy ne contient aujourd'hui que le poids du 22 sept.</p>
+<h3 class="bh3">Checklist</h3>
+<div class="checks">
+<sc-for list="{{body.checks}}" as="k"><label class="check"><input type="checkbox" checked="{{k.on}}" onChange="{{k.toggle}}"><span class="check-t"><span><strong>{{k.w}}</strong> {{k.t}}</span><small>{{k.d}}</small></span></label></sc-for>
+</div>
+<p class="muted">Lecture : bras en hausse et taille stable = prise musculaire. Taille qui monte de plus de 1 cm par mois = surplus à réduire (règle pratique, pas un seuil publié).</p>
+<h3 class="bh3">Mensurations</h3>
+<div class="inrow"><div class="field"><label for="m-date">Date de la mesure</label><input id="m-date" type="date" value="{{body.mDate}}" onChange="{{body.setMDate}}"></div></div>
+<div class="fields">
+<sc-for list="{{body.mFields}}" as="f"><div class="field"><label for="{{f.id}}">{{f.label}}</label><input id="{{f.id}}" type="text" inputMode="decimal" autoComplete="off" placeholder="{{f.ph}}" value="{{f.v}}" onChange="{{f.set}}"></div></sc-for>
+</div>
+<div class="btnrow"><button type="button" class="btn" onClick="{{body.saveM}}">Enregistrer les mensurations</button></div>
+<sc-if value="{{body.hasMMsg}}"><p class="warnline" role="alert">{{body.mMsg}}</p></sc-if>
+<div>
+<sc-for list="{{body.mHist}}" as="m"><div class="mhist"><div class="mhist-h"><span class="mhist-d">{{m.d}}</span><button type="button" class="btn ghost sm" aria-label="{{m.delAria}}" onClick="{{m.del}}">Retirer</button></div><span class="mhist-v">{{m.v}}</span></div></sc-for>
+</div>
+</section>
+</section>
+</sc-if>
+
+<!-- ============ GUIDE ============ -->
+<sc-if value="{{isGuide}}">
+<section class="view v-narrow" aria-labelledby="h-guide">
+<div class="dhead">
+<div class="ttl"><p class="eyebrow">Référence</p><h1 id="h-guide" class="vh">Guide</h1></div>
+<div class="seg" role="group" aria-label="Rubrique">
+<button type="button" class="{{guide.tP.cls}}" aria-pressed="{{guide.tP.on}}" onClick="{{guide.tP.pick}}">Programme</button>
+<button type="button" class="{{guide.tM.cls}}" aria-pressed="{{guide.tM.on}}" onClick="{{guide.tM.pick}}">Méthode</button>
+<button type="button" class="{{guide.tT.cls}}" aria-pressed="{{guide.tT.on}}" onClick="{{guide.tT.pick}}">Technique</button>
+</div>
+</div>
+
+<sc-if value="{{guide.isP}}">
+<sc-for list="{{guide.prog.splits}}" as="g">
+<section class="block card">
+<h2 class="bh"><span class="sp {{g.spCls}}">{{g.label}}</span></h2>
+<div class="pst">
+<sc-for list="{{g.rows}}" as="r"><div class="pst-r"><sc-if value="{{r.px.has}}"><span class="pxt pst-px {{r.px.acc}}">@@PX(r.px)@@</span></sc-if><span class="pst-t"><span class="pst-n">{{r.name}}</span><span class="pst-s">{{r.scheme}}</span><span class="pst-m">{{r.meta}}</span><span class="pst-p">{{r.pal}}</span></span></div></sc-for>
+</div>
+</section>
+</sc-for>
+<section class="block card">
+<h2 class="bh3">Règles</h2>
+<ul class="prose rules">
+<sc-for list="{{guide.prog.info}}" as="it"><li>@@SEGS(it.segs)@@</li></sc-for>
+</ul>
+</section>
+</sc-if>
+
+<sc-if value="{{guide.isM}}">
+<div class="secs">
+<sc-for list="{{guide.meth.secs}}" as="sec">
+<details class="sec" id="{{sec.id}}">
+<summary>{{sec.title}}</summary>
+<div class="sec-body">
+<sc-for list="{{sec.blocks}}" as="b">
+<sc-if value="{{b.isH}}"><h3 class="bh3">{{b.t}}</h3></sc-if>
+<sc-if value="{{b.isP}}"><p>@@SEGS(b.segs)@@</p></sc-if>
+<sc-if value="{{b.isL}}"><ul><sc-for list="{{b.items}}" as="it"><li>@@SEGS(it.segs)@@</li></sc-for></ul></sc-if>
+<sc-if value="{{b.isTab}}"><div class="dtable" role="table" style="{{b.style}}"><div class="drow dhead" role="row"><sc-for list="{{b.cols}}" as="h"><span role="columnheader">{{h.t}}</span></sc-for></div><sc-for list="{{b.rows}}" as="r"><div class="drow" role="row"><sc-for list="{{r.cells}}" as="x"><span role="cell" class="{{x.cls}}">{{x.t}}</span></sc-for></div></sc-for></div></sc-if>
+<sc-if value="{{b.isF1}}"><div class="formula" role="math" aria-label="1RM de s égale 1RM zéro fois, 1 plus k fois logarithme népérien de, T zéro plus s, sur T zéro"><span class="v">1RM</span>(<span class="v">s</span>) = <span class="v">1RM</span><sub>0</sub> × (1 + <span class="v">k</span> × ln(<span class="frac"><span><span class="v">T</span><sub>0</sub> + <span class="v">s</span></span><span><span class="v">T</span><sub>0</sub></span></span>))</div></sc-if>
+<sc-if value="{{b.isF2}}"><div class="formula" role="math" aria-label="1RM égale charge fois, 1 plus reps sur 30"><span class="v">1RM</span> = charge × (1 + <span class="frac"><span>reps</span><span>30</span></span>)</div></sc-if>
+<sc-if value="{{b.isF3}}"><div><div class="formula" role="math" aria-label="Charge prescrite égale 1RM projeté divisé par, 1 plus, reps visées plus RIR, sur 30">Charge prescrite = <span class="frac"><span><span class="v">1RM</span> projeté</span><span>1 + <span class="frac"><span>reps visées + RIR</span><span>30</span></span></span></span></div><p class="fcap">Arrondie à l'incrément inférieur, comme la séance du jour.</p></div></sc-if>
+<sc-if value="{{b.isF4}}"><div><div class="formula" role="math" aria-label="Tractions : 1RM égale, poids de corps plus lest, fois, 1 plus reps sur 30">Tractions : <span class="v">1RM</span> = (poids de corps + lest) × (1 + <span class="frac"><span>reps</span><span>30</span></span>)</div></div></sc-if>
+<sc-if value="{{b.isCalc}}">
+<div class="calc">
+<h3 class="bh3">1RM estimé (Epley)</h3>
+<div class="inrow">
+<div class="field"><label for="ep-w">Charge (kg)</label><input id="ep-w" type="text" inputMode="decimal" autoComplete="off" value="{{guide.meth.calc.epW}}" onChange="{{guide.meth.calc.setEpW}}"></div>
+<div class="field"><label for="ep-r">Reps</label><input id="ep-r" type="text" inputMode="numeric" autoComplete="off" value="{{guide.meth.calc.epR}}" onChange="{{guide.meth.calc.setEpR}}"></div>
+</div>
+<div class="readout accent"><span class="ro-v">{{guide.meth.calc.epRes}}</span><span class="ro-l">1RM estimé</span></div>
+<sc-if value="{{guide.meth.calc.hasEpWarn}}"><p class="warnline">{{guide.meth.calc.epWarn}}</p></sc-if>
+<h3 class="bh3">Charge prescrite</h3>
+<div class="inrow">
+<div class="field"><label for="pr-o">1RM projeté (kg)</label><input id="pr-o" type="text" inputMode="decimal" autoComplete="off" value="{{guide.meth.calc.prO}}" onChange="{{guide.meth.calc.setPrO}}"></div>
+<div class="field"><label for="pr-r">Reps visées</label><input id="pr-r" type="text" inputMode="numeric" autoComplete="off" value="{{guide.meth.calc.prR}}" onChange="{{guide.meth.calc.setPrR}}"></div>
+<div class="field"><label for="pr-rir">RIR</label><input id="pr-rir" type="text" inputMode="decimal" autoComplete="off" value="{{guide.meth.calc.prRir}}" onChange="{{guide.meth.calc.setPrRir}}"></div>
+<div class="field"><label for="pr-inc">Incrément (kg)</label><input id="pr-inc" type="text" inputMode="decimal" autoComplete="off" value="{{guide.meth.calc.prInc}}" onChange="{{guide.meth.calc.setPrInc}}"></div>
+</div>
+<div class="readout accent"><span class="ro-v">{{guide.meth.calc.prRes}}</span><span class="ro-l">{{guide.meth.calc.prRaw}}</span></div>
+</div>
+</sc-if>
+<sc-if value="{{b.isGloss}}">
+<div class="dtable" role="table" style="--cols: minmax(0,1fr) minmax(0,3fr)"><sc-for list="{{guide.meth.gloss}}" as="g"><div class="drow" role="row"><span role="rowheader"><strong>{{g.t}}</strong></span><span role="cell">@@SEGS(g.segs)@@</span></div></sc-for></div>
+</sc-if>
+</sc-for>
+</div>
+</details>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{guide.isT}}">
+<section class="block card">
+<h2 class="bh">Règle générale</h2>
+<p>Amplitude complète, charge bien tenue en position étirée, descente contrôlée, montée franche.</p>
+<ul class="prose rules">
+<sc-for list="{{guide.tech.rules}}" as="it"><li>@@SEGS(it.segs)@@</li></sc-for>
+</ul>
+</section>
+@@FICHES(guide.tech.push|Fiches Push)@@
+@@FICHES(guide.tech.pull|Fiches Pull)@@
+@@FICHES(guide.tech.legs|Fiches Jambes)@@
+<p class="muted">Les recommandations sans source citée relèvent de la biomécanique et de la pratique courante, pas d'essais comparatifs dédiés.</p>
+<section class="block card" aria-labelledby="h-refs">
+<h2 id="h-refs" class="bh">Références</h2>
+<ol class="refs">
+<sc-for list="{{guide.tech.refs}}" as="r"><li class="{{r.cls}}" id="{{r.id}}" tabIndex="-1"><span class="ref-n">{{r.n}}</span><span class="ref-b"><span>{{r.full}}</span><a href="{{r.url}}" target="_blank" rel="noopener noreferrer">{{r.urlLabel}}</a></span></li></sc-for>
+</ol>
+<p class="muted">Pictogrammes : dessins originaux du dashboard, poses inspirées d'Everkinetic (everkinetic.com, Greg Priday), licence CC BY-SA 4.0.</p>
+</section>
+</sc-if>
+</section>
+</sc-if>
+</div>
+</div>
+
+<nav class="botnav" aria-label="Navigation principale">
+<button type="button" class="{{nav.sx}}" aria-current="{{navCur.sx}}" onClick="{{go.sx}}">@@ICON_SX@@<span>Séance</span></button>
+<button type="button" class="{{nav.progr}}" aria-current="{{navCur.progr}}" onClick="{{go.progr}}">@@ICON_PROGR@@<span>Progression</span></button>
+<button type="button" class="{{nav.body}}" aria-current="{{navCur.body}}" onClick="{{go.body}}">@@ICON_BODY@@<span>Corps</span></button>
+<button type="button" class="{{nav.guide}}" aria-current="{{navCur.guide}}" onClick="{{go.guide}}">@@ICON_GUIDE@@<span>Guide</span></button>
+</nav>
+
+<sc-if value="{{sheet.on}}">
+<button type="button" class="scrim" aria-label="Fermer" tabIndex="-1" onClick="{{sheet.close}}"></button>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" onKeyDown="{{sheet.key}}">
+<span class="grab" aria-hidden="true"></span>
+<div class="sheet-h"><h2 id="sheet-title" class="sheet-t">{{sheet.title}}</h2><button type="button" class="iconbtn sheet-x" aria-label="Fermer" onClick="{{sheet.close}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg></button></div>
+<sc-if value="{{sheet.isTip}}"><p class="sheet-p">@@SEGS(sheet.def)@@</p></sc-if>
+<sc-if value="{{sheet.isFiche}}">
+<div class="fbody">
+<p class="muted">{{sheet.f.hevy}}</p>
+<p class="muted">{{sheet.f.meta}}</p>
+<p><span class="fk">Exécution</span>{{sheet.f.x}}</p>
+<p><span class="fk">Pourquoi</span>@@SEGS(sheet.f.ysegs)@@</p>
+<p><span class="fk">Source</span>@@SEGS(sheet.f.srcSegs)@@</p>
+<p><span class="fk">Règle générale</span>Amplitude complète, charge tenue en position étirée, descente d'environ 2 s, montée aussi rapide que possible, sans rebond. Une rep avec élan ne compte ni pour le RIR ni pour la progression.</p>
+</div>
+</sc-if>
+<sc-if value="{{sheet.isSet}}">
+<div class="field"><label for="s1-date">Début de S1 (lundi)</label><input id="s1-date" type="date" value="{{sheet.s1}}" onChange="{{sheet.setS1}}"></div>
+<p class="muted">La semaine courante se calcule à partir de cette date. S0 = semaine qui précède.</p>
+<div class="field"><span class="flabel">Thème</span>
+<div class="seg" role="group" aria-label="Thème">
+<button type="button" class="{{sheet.thAuto.cls}}" aria-pressed="{{sheet.thAuto.on}}" onClick="{{sheet.thAuto.pick}}">Auto</button>
+<button type="button" class="{{sheet.thLight.cls}}" aria-pressed="{{sheet.thLight.on}}" onClick="{{sheet.thLight.pick}}">Clair</button>
+<button type="button" class="{{sheet.thDark.cls}}" aria-pressed="{{sheet.thDark.on}}" onClick="{{sheet.thDark.pick}}">Sombre</button>
+</div>
+</div>
+<p class="muted">{{sheet.storeTxt}}</p>
+<button type="button" class="{{sheet.wipeCls}}" onClick="{{sheet.wipe}}">{{sheet.wipeLabel}}</button>
+</sc-if>
+</div>
+</sc-if>
+</div>

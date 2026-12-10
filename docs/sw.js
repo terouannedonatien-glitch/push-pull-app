@@ -1,7 +1,7 @@
 /* Hors ligne : tout est mis en cache à l'installation ; chaque nouvelle version publiée
    remplace l'ancienne dès que l'app est rouverte avec du réseau. */
-const VERSION = "b7c4744a742b";
-const FILES = ["./", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "index.html", "manifest.webmanifest", "runtime.js", "vendor/PREACT-LICENSE", "vendor/fonts.css", "vendor/fonts/Archivo-italic-100-900.woff2", "vendor/fonts/Archivo-normal-100-900.woff2", "vendor/fonts/IBMPlexMono-normal-400.woff2", "vendor/fonts/IBMPlexMono-normal-500.woff2", "vendor/preact.min.js"];
+const VERSION = "26b49d374ea2";
+const FILES = ["./", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "index.html", "manifest.webmanifest", "runtime.js", "style.css", "vendor/PREACT-LICENSE", "vendor/fonts.css", "vendor/fonts/Geist.woff2", "vendor/fonts/GeistMono.woff2", "vendor/preact.min.js"];
 const CACHE = "pushpull-" + VERSION;
 
 self.addEventListener("install", (e) => {
