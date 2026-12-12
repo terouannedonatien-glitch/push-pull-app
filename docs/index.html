@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Push Pull">
 <meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0B0D" media="(prefers-color-scheme: dark)">
-<meta name="data-through" content="2026-12-10">
+<meta name="data-through" content="2026-12-12">
 <title>Push Pull</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -672,7 +672,7 @@ const BASE = [["Couché Smith","60 × 10, 60 × 8 (1er oct.)","1RM 80 kg"],["Inc
 const WEIGHT_TABLE = [["S0","76","76"],["S4","76,8","77,5"],["S8","77,5","79,1"],["S12","78,3","80,7"]];
 
 /* Carnet Hevy : export cumulatif, 13 séances du 22 sept. au 7 oct. 2026. [nom Hevy, séries [charge, reps, drapeau], superset, rattachement, note]. Charge 0 sur les tractions = poids de corps (PDC). */
-const DATA_THROUGH = "2026-12-10";
+const DATA_THROUGH = "2026-12-12";
 const J0 = [
  {t:"Pull",s:"2026-09-22T18:30",e:"2026-09-22T19:20",ex:[
   ["Tirage Poitrine (Poulie)",[[12,10],[12,10],[12,10]]],
@@ -1026,7 +1026,20 @@ const J0 = [
   ["Tirage Banc Inverse Poulie Haute Double Prise",[[35,10],[35,10],[40,10]],0,"","Quasi meme charge que lancien ; bien garder les coudes le long du corps + ramener au nombril + faire bien lentement"],
   ["Face Pull",[[20,10],[25,10],[20,10]],0,"","Bon exo mais equilibre bizarre dinc diffivile denvoyer de lechec car momentim ; le faire assis"],
   ["Tirage Poulie Haute Unilatéral",[[25,10],[25,10],[25,10]]],
-  ["Curl Biceps (Poulie)",[[25,10],[25,7],[25,6]]]]}
+  ["Curl Biceps (Poulie)",[[25,10],[25,7],[25,6]]]]},
+ {t:"Bras/Epaule",s:"2026-12-11T17:56",e:"2026-12-11T18:56",ex:[
+  ["Overhead Press (Smith Machine)",[[40,10],[50,10],[50,8],[50,6]]],
+  ["Seated Incline Curl (Dumbbell)",[[15,10],[15,6],[10,12],[10,10]],0,"","Pas plus pr l’instant ; explosif puis lent sur excentrique"],
+  ["Extension Triceps Poulie Haute",[[30,12],[30,12],[30,9]]],
+  ["Élévation Latérale (Haltère)",[[9,10],[9,10]],0,"","Curcuit (lateral frontal arrierre sous les jambes 9 7 5"],
+  ["Skullcrusher (Haltère)",[[9,10],[9,10],[9,10]],0,"","Trop facile 8 (pas de devcouch)"],
+  ["Curl Marteau (Haltère)",[[17.5,10],[20,8],[20,7]]]]},
+ {t:"Leg",s:"2026-12-12T17:06",e:"2026-12-12T18:19",note:"Description Hevy : « Long ; cardio très limitant ».",ex:[
+  ["Squat (Barbell)",[[50,10],[60,10],[60,10]],0,"","Verifier position pied et dos."],
+  ["Romanian Deadlift (Smith Machine)",[[40,10],[60,10],[70,10],[70,10]],0,"","Je pense mal faire le mouvement. Garder la barre la plus proche du corps."],
+  ["Fente Bulgare",[[12,8],[12,10],[12,10]],0,"","10 rep de chaque cotee en marchant. Impossibke de faire des belles rep; on revient au banc. Exo le plus cardio."],
+  ["Leg Press Horizontal (Machine)",[[14,10],[14,10],[14,10]]],
+  ["Leg Extension (Machine)",[[5,10],[5,10],[5,10]],0,"","5 plaques hein"]]}
 ];
 const FLAGS = {
  xa:["Écartée (aberrante).","Charge jamais utilisée dans une autre séance, 1RM estimé plus de 5 % au-dessus de la meilleure série des autres séances et plus de 10 % au-dessus des autres séries du jour (ou plus de 20 reps hors de proportion). Exclue du 1RM et du volume."],
@@ -1171,6 +1184,8 @@ const METHOD = [
   ["l",["Curl biceps (Poulie) du 11 nov., 25 × 6 : écarté par la règle automatique (charge jamais vue ailleurs, {1RM} estimé au-dessus des deux séries à 20 kg du même jour). Pas une faute de frappe apparente : série finale volontairement plus lourde, en fin de montée (20, 20, 25), même profil que le rowing haltère du 10 oct. Note Hevy « sensation bizarre tendon » sur cette série, à surveiller sans toucher à la mesure. La série reste écartée en l'état, à confirmer si 25 kg revient à la prochaine séance pull."]],
   ["h","Révision au 7 déc. avec la nouvelle séance"],
   ["l",["Squat (Barbell) du 7 déc., 50 × 10 : écarté par la règle automatique (charge jamais vue ailleurs, {1RM} estimé au-dessus de la série précédente à 40 kg du même jour). Montée en rampe d'une première séance sur un nouvel exercice, pas une faute de frappe apparente. La série reste écartée en l'état, à confirmer si 50 kg revient à la prochaine séance jambes.","Presse jambes (Leg Press Horizontal) du 7 déc., 15 × 10 : même traitement, pour la même raison (charge jamais vue ailleurs, au-dessus des deux séries à 13 kg du même jour). À confirmer si 15 kg revient à la prochaine séance jambes."]],
+  ["h","Révision au 12 déc. avec la nouvelle séance"],
+  ["l",["Fente bulgare du 7 déc., 20 × 10 et 16 × 10 : écartées par la règle automatique (charges jamais revues ailleurs, {1RM} estimés au-dessus de la série suivante à 12 kg du même jour). Montée en rampe d'une première séance sur un nouvel exercice, pas une faute de frappe apparente : la séance démarre à poids du corps puis monte avant de redescendre à 12 kg en fin de série, note Hevy « très essoufflé ». Les séries restent écartées en l'état, à confirmer si 20 kg ou 16 kg reviennent à une prochaine séance jambes. Squat (Barbell) : le 50 kg du 7 déc. est réintégré, revu à l'identique le 12 déc."]],
   ["h","Format des données"],
   ["p","CSV Hevy : title, start_time, end_time, description, exercise_title, superset_id, exercise_notes, set_index, set_type, weight_kg, reps, distance_km, duration_seconds, rpe. Dates au format « 1 oct. 2026, 17:51 ». Correspondance des noms par la colonne Nom Hevy du catalogue. Une charge vide sur des tractions vaut PDC."]]},
  {id:"m-calc",t:"Calculatrice 1RM et charge prescrite",b:[["calc"]]},
@@ -1323,15 +1338,13 @@ function pxOf(h){ const k=PXH[h]; return k?{has:true,acc:"acc-"+(PX_PUSH[k]?"pus
 const ROLE_LABEL = {work:"travail",up:"montée",down:"baisse",xa:"écartée",hr:"> 20 reps",u:"unité ?",n:"non saisie"};
 
 /* Analyse rédigée à chaque import dans la conversation. */
-const ANALYSIS = {date:"2026-12-10",points:[
- {h:"Synthèse.",t:"Recalage du 10 déc. : chaque plan part désormais de ton départ réel, ton meilleur niveau des 2 premières semaines du bloc, au lieu des bases du document prises sur des séries de reprise loin de l'échec. Les écarts redeviennent comparables : couché en ligne (+1,2 %) ; incliné, militaire, écarté, élévation latérale et curl poulie au-dessus ; tractions et curl marteau sous le plan deux séances de suite (retards potentiels). 43 séances, dernières : Push le 9 déc., Pull le 10 déc. Calibrage toujours suspendu sur les jambes (moins de 4 séances propres)."},
- {x:"couche",h:"Développé couché.",t:"75 × 10, 75 × 8, 75 × 6 le 9 déc., en premier exercice, note Hevy « c'est propre ». Niveau 73,4 kg pour 10 reps (1RM 97,9 kg), bande 80 % : 71,2 à 75,6 kg. Vs 2 déc. : +2,2 kg. En ligne (+1,2 %, seuil ±3,1 %) : depuis ton départ réel (89,4 kg au 15 oct.), tu progresses au rythme du plan à k = 0,115 (1,8 séances/sem.). Effet de position mesuré nul (−0,4 %). Projection S12 : 96,2 à 102,7 kg, centre 99,4 kg, plan S12 98,2 kg."},
- {x:"incline",h:"Développé couché incliné.",t:"55 × 9, 55 × 5, 40 × 10 le 9 déc. Niveau 53,0 kg pour 10 reps (1RM 70,6 kg), bande 80 % : 51,1 à 54,8 kg. Vs 2 déc. : +1,4 kg. Au-dessus (+8 %, seuil ±3,8 %) : nette accélération depuis mi-novembre, de 50 × 8 à 55 × 9. Projection S12 : 69,1 à 74,5 kg, centre 71,8 kg, plan S12 66,5 kg."},
- {x:"dev_ep",h:"Développé épaules.",t:"25 × 10, 25 × 10, 25 × 10 le 9 déc., note Hevy « trivial maintenant ». Niveau 25,2 kg pour 10 reps (1RM 33,6 kg), ramené à la position « après » : en premier exercice (séances Bras/Épaules), tu fais +4,9 %. Au-dessus (+5,2 %, seuil ±4,1 %). Projection S12 : 32,8 à 35,6 kg, centre 34,2 kg, plan S12 32,5 kg."},
- {x:"ecarte",h:"Écarté.",t:"16 pl. × 5, 13 pl. × 10, 13 pl. × 10 le 9 déc. Niveau 13,4 pl. pour 10 reps (1RM 17,9 pl.), position « après ». Vs 2 déc. : +0,6 pl. Au-dessus (+11,1 %, seuil ±3,6 %). Projection S12 : 17,6 à 18,9 pl., centre 18,2 pl., plan S12 16,4 pl."},
- {x:"tractions",h:"Tractions.",t:"PDC × 12 le 6 déc., première hausse après 8 séances à 10 reps. 1RM 104,0 kg en charge système. Sous le plan (−4,2 %, seuil ±2,1 %), deux séances de suite : retard potentiel. Projection S12 : 103,2 à 108,5 kg, centre 105,9 kg, plan S12 110,5 kg."},
- {x:"curl_marteau",h:"Curl marteau.",t:"20 × 8 le 4 déc. Niveau 18,2 kg pour 10 reps (1RM 24,3 kg), quasi stable depuis début octobre. Sous le plan (−10,3 %, seuil ±2,9 %), deux séances de suite : retard potentiel. Projection S12 : 24,0 à 25,7 kg, centre 24,8 kg, plan S12 27,7 kg."},
- {x:"curl_poulie",h:"Curl biceps poulie.",t:"25 × 10, 25 × 7, 25 × 6 le 10 déc. Niveau 23,7 kg pour 10 reps (1RM 31,6 kg). Vs 6 déc. : +1,7 kg. Au-dessus (+20,5 %, seuil ±7,9 %). Projection S12 : 29,9 à 34,2 kg, centre 32,0 kg, plan S12 26,6 kg."}
+const ANALYSIS = {date:"2026-12-12",points:[
+ {h:"Synthèse.",t:"Deux séances ajoutées : Bras/Épaule le 11 déc. et Jambes le 12 déc. (2e séance du split jambes), pour 45 séances au total. Fréquence stable : 1 push + 2 pull en S9, puis 1 push + 1 pull en S10 jusqu'ici. Deux retards confirmés par la bande de confiance : tractions pronation et curl marteau, tous deux 2 séances sous le plan. Les exercices jambes restent tous en calibrage (statut suspendu), l'historique est encore trop court pour un seuil de bruit fiable. Quatre exercices non reconnus (mêmes que côté V1) apparaissent en Autres exercices."},
+ {x:"tractions",h:"Tractions pronation.",t:"Sous le plan 2 séances de suite (−4,2 %, seuil ±2,1 %) : contrairement à V1 qui la place encore dans la trajectoire, la bande resserrée ici détecte le retard plus tôt."},
+ {x:"curl_marteau",h:"Curl marteau.",t:"Même profil, 2 séances sous le plan (−8,2 %, seuil ±2,8 %). La séance du 11 déc. à l'haltère (17,5 à 20 kg) ne suffit pas à repasser au-dessus du plan."},
+ {x:"tractions_sup",h:"Tractions supination.",t:"Calibrage suspendu (3 séances propres sur 4) plutôt qu'un retard : le modèle attend une séance de plus avant de juger, contrairement à V1 qui la signale déjà en retard."},
+ {x:"squat",h:"Jambes (groupe).",t:"Squat, fente bulgare, presse jambes, SDT roumain, leg extension et glute bridge restent tous en calibrage (1 à 3 séances propres sur 4, statut suspendu) : il faut encore 1 à 2 séances pour que les bandes se resserrent et que les plans deviennent fiables. Charge en nette hausse au squat (+11,4 kg vs 7 déc.) malgré le calibrage en attente."},
+ {x:"tirage",h:"Tirage poitrine.",t:"En ligne (−0,2 %, seuil ±3,8 %) malgré la machine cassée depuis le 4 oct. et une séance du 10 déc. marquée d'une amplitude incomplète en note Hevy."}
 ]};
 function wkTxt(w){ return w<0?"−"+(-w):String(w); }
 function loadOnly(h,w,u){ if(w==null) return "non saisie"; if(isPdcH(h)) return w?"PDC + "+fmt(w,2)+NB+"kg":"PDC"; return fmt(w,2)+(u==="pl"?NB+"pl.":NB+"kg"); }
