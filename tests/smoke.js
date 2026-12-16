@@ -43,6 +43,18 @@ const server = http.createServer((req, res) => {
     const bb = await svg.boundingBox();
     if (bb) { await p.mouse.move(bb.x + bb.width * 0.8, bb.y + bb.height * 0.5); await p.waitForTimeout(200); await shot('3c-tooltip'); }
     await p.locator('.seg button', { hasText: 'Carnet' }).click(); await p.waitForTimeout(300); await shot('4-carnet');
+    await nav('Bilan'); await shot('5a-bilan-mois');
+    if (run.name === 'ipad-dark' || run.name === 'iphone-dark' || run.name === 'iphone-light') await shot('5a-bilan-mois-full', true);
+    await p.locator('.bl-bar').first().click(); await p.waitForTimeout(200);
+    await p.locator('.bl .seg button', { hasText: 'Semaine' }).click(); await p.waitForTimeout(300); await shot('5b-bilan-semaine');
+    if (run.name === 'iphone-dark' || run.name === 'ipad-light') await shot('5b-bilan-semaine-full', true);
+    await p.locator('.bl-step').first().click(); await p.waitForTimeout(200);
+    await p.locator('.bl .seg button', { hasText: 'Depuis le début' }).click(); await p.waitForTimeout(300); await shot('5c-bilan-total');
+    if (run.name === 'iphone-dark' || run.name === 'ipad-land-dark') await shot('5c-bilan-total-full', true);
+    for (const t of ['Durée', 'Volume', 'Séries', 'Reps']) { await p.locator('.bl-tabs button', { hasText: t }).click(); await p.waitForTimeout(120); }
+    await p.locator('.bl-bar').nth(3).click(); await p.waitForTimeout(250);
+    await p.locator('.bl .seg button', { hasText: 'Mois' }).click(); await p.waitForTimeout(250);
+    const day = p.locator('button.bl-d.on').first(); if (await day.count()) { await day.click(); await p.waitForTimeout(300); }
     await nav('Corps'); await shot('5-corps');
     if (run.name === 'ipad-dark') await shot('5b-corps-full', true);
     await nav('Guide'); await shot('6-guide');

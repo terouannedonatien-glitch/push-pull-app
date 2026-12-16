@@ -5,6 +5,9 @@ Web app (PWA) hors ligne générée à partir du dashboard « Trajectoire Push /
 
 - `source/Main.dc.html` : copie du fichier du dashboard. L'app n'en reprend que le script
   (données + logique `renderVals()`), pas le gabarit ni le CSS.
+- Onglet Bilan (semaine, mois, depuis le début) : la logique (`blBase`, `blAgg`, `vBilan`) vit dans le script
+  du dashboard ; son gabarit existe en deux versions, dans le dashboard et dans `design/template.html`
+  (mêmes liaisons `{{bl.*}}`, classes `bl-*` stylées dans chaque fichier).
 - `design/template.html` : gabarit de l'app (même syntaxe `{{}}`, `<sc-if>`, `<sc-for>`),
   avec des macros `@@...@@` développées par `build.py`.
 - `design/style.css` : design de l'app (thèmes clair et sombre, polices Geist en local).

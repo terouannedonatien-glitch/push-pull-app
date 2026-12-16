@@ -48,6 +48,7 @@ ICONS = {
     "PROGR": icon('<path d="M3.5 17l5.5-5.5 4 4 7.5-7.5"></path><path d="M15 8h5.5v5.5"></path>'),
     "BODY": icon('<rect x="3.5" y="3.5" width="17" height="17" rx="4"></rect><path d="M8 10a5.5 5.5 0 018 0"></path><path d="M12 10l1.5-2"></path>'),
     "GUIDE": icon('<path d="M12 6.5C10.3 5.2 7.9 4.5 4 4.5v13c3.9 0 6.3.7 8 2 1.7-1.3 4.1-2 8-2v-13c-3.9 0-6.3.7-8 2z"></path><path d="M12 6.5v13"></path>'),
+    "CAL": icon('<rect x="3.5" y="4.5" width="17" height="16" rx="3.5"></rect><path d="M3.5 9.5h17M8 3v3M16 3v3"></path><path d="M8 16.5v-2.5M12 16.5v-4.5M16 16.5v-3"></path>'),
     "SET": icon('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle>'),
     "SPARK": icon('<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"></path><path d="M18.5 16v4M16.5 18h4"></path>'),
     "LOAD": icon('<path d="M6.5 8h11l2 11.5h-15z"></path><path d="M9.5 8a2.5 2.5 0 015 0"></path>'),

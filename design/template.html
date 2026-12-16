@@ -5,6 +5,7 @@
 <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span class="brand-txt"><strong>Push / Pull</strong><span>Bloc 12 semaines</span></span></div>
 <button type="button" class="{{nav.sx}}" aria-current="{{navCur.sx}}" onClick="{{go.sx}}">@@ICON_SX@@<span>Séance</span></button>
 <button type="button" class="{{nav.progr}}" aria-current="{{navCur.progr}}" onClick="{{go.progr}}">@@ICON_PROGR@@<span>Progression</span></button>
+<button type="button" class="{{nav.bilan}}" aria-current="{{navCur.bilan}}" onClick="{{go.bilan}}">@@ICON_CAL@@<span>Bilan</span></button>
 <button type="button" class="{{nav.body}}" aria-current="{{navCur.body}}" onClick="{{go.body}}">@@ICON_BODY@@<span>Corps</span></button>
 <button type="button" class="{{nav.guide}}" aria-current="{{navCur.guide}}" onClick="{{go.guide}}">@@ICON_GUIDE@@<span>Guide</span></button>
 <span class="side-sp"></span>
@@ -321,6 +322,164 @@
 </section>
 </sc-if>
 
+<!-- ============ BILAN ============ -->
+<sc-if value="{{isBilan}}">
+<section class="view bl" aria-labelledby="h-bl">
+<div class="dhead">
+<div class="ttl"><p class="eyebrow">Rétrospective</p><h1 id="h-bl" class="vh">Bilan</h1></div>
+<div class="seg" role="group" aria-label="Période du bilan">
+<button type="button" class="{{bl.mW.cls}}" aria-pressed="{{bl.mW.on}}" onClick="{{bl.mW.pick}}">Semaine</button>
+<button type="button" class="{{bl.mM.cls}}" aria-pressed="{{bl.mM.on}}" onClick="{{bl.mM.pick}}">Mois</button>
+<button type="button" class="{{bl.mA.cls}}" aria-pressed="{{bl.mA.on}}" onClick="{{bl.mA.pick}}">Depuis le début</button>
+</div>
+</div>
+
+<div class="bl-per">
+<sc-if value="{{bl.prev.on}}"><button type="button" class="bl-step" aria-label="{{bl.prev.aria}}" onClick="{{bl.prev.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"></path></svg></button></sc-if>
+<sc-if value="{{bl.prev.off}}"><span class="bl-step off" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"></path></svg></span></sc-if>
+<div class="bl-pt">
+<h2 class="bl-ti">{{bl.title}} <span class="bl-rg">{{bl.range}}</span></h2>
+<p class="bl-sub"><sc-if value="{{bl.isProg}}"><i class="bl-live" aria-hidden="true"></i></sc-if>{{bl.sub}}</p>
+</div>
+<sc-if value="{{bl.next.on}}"><button type="button" class="bl-step" aria-label="{{bl.next.aria}}" onClick="{{bl.next.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"></path></svg></button></sc-if>
+<sc-if value="{{bl.next.off}}"><span class="bl-step off" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"></path></svg></span></sc-if>
+</div>
+
+<sc-if value="{{bl.noData}}"><p class="bl-empty">{{bl.empty}}</p></sc-if>
+
+<sc-if value="{{bl.has}}">
+<div class="bl-kpis">
+<sc-for list="{{bl.kpis}}" as="k"><div class="bl-k"><span class="bl-kl">{{k.l}}</span><span class="bl-kv">{{k.v}}<sc-if value="{{k.hasU}}"><small>{{k.u}}</small></sc-if></span><span class="bl-kd"><sc-if value="{{k.d.has}}"><span class="{{k.d.cls}}">{{k.d.txt}}</span></sc-if><span class="bl-ks">{{k.sub}}</span></span></div></sc-for>
+</div>
+<p class="muted bl-cmp">{{bl.cmpTxt}}</p>
+
+<section class="block card bl-pts" aria-labelledby="h-bl-pts">
+<h2 id="h-bl-pts" class="bh">Points clés</h2>
+<ul class="bl-ul"><sc-for list="{{bl.pts}}" as="p"><li><strong>{{p.h}}</strong> {{p.t}}</li></sc-for></ul>
+</section>
+
+<div class="bl-grid">
+<section class="block card bl-wide" aria-labelledby="h-bl-ch">
+<h2 id="h-bl-ch" class="bh">Évolution</h2>
+<div class="chiprow bl-tabs" role="group" aria-label="Mesure affichée"><sc-for list="{{bl.ch.tabs}}" as="t"><button type="button" class="fchip {{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<div class="bl-plot">
+<div class="bl-area">
+<sc-for list="{{bl.ch.ticks}}" as="t"><span class="bl-gl" style="{{t.s}}" aria-hidden="true"><i>{{t.l}}</i></span></sc-for>
+<sc-if value="{{bl.ch.hasAvg}}"><span class="bl-avg" style="{{bl.ch.avg}}" aria-hidden="true"><i>{{bl.ch.avgL}}</i></span></sc-if>
+<div class="bl-bars"><sc-for list="{{bl.ch.bars}}" as="b"><button type="button" class="{{b.cls}}" aria-label="{{b.aria}}" onClick="{{b.pick}}"><span class="bl-b" style="{{b.h}}"><sc-if value="{{b.val}}"><em>{{b.val}}</em></sc-if></span><span class="bl-bx">{{b.lab}}</span></button></sc-for></div>
+</div>
+</div>
+<p class="chart-read">{{bl.ch.read}}</p>
+<p class="muted">En {{bl.ch.unit}}, par {{bl.ch.xlab}}. {{bl.ch.tip}}</p>
+</section>
+
+<section class="block card" aria-labelledby="h-bl-cal">
+<h2 id="h-bl-cal" class="bh">Jours d'entraînement</h2>
+<div class="bl-streak">
+<span class="bl-fl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.6 2.5c.5 3.2-1.2 5-2.9 6.7C8 10.9 6.5 12.6 6.5 15.4a5.5 5.5 0 0011 0c0-2.3-1-4-2.2-5.3-.2 1.3-.8 2.3-1.9 2.9.4-3.6-.3-7.7-.8-10.5z"></path></svg></span>
+<div class="bl-sk"><p class="bl-sv"><strong>{{bl.streak.v}}</strong> {{bl.streak.l}}</p><p class="muted">{{bl.streak.best}}. {{bl.streak.act}}.</p></div>
+</div>
+<sc-if value="{{bl.isMonth}}">
+<div class="bl-cal">
+<div class="bl-cr bl-chd" aria-hidden="true"><span class="bl-cw"></span><sc-for list="{{bl.cal.hd}}" as="h"><span class="bl-cd">{{h.t}}</span></sc-for></div>
+<sc-for list="{{bl.cal.rows}}" as="r"><div class="bl-cr"><button type="button" class="bl-cw" aria-label="{{r.aria}}" onClick="{{r.go}}">{{r.wl}}</button><sc-for list="{{r.days}}" as="d"><sc-if value="{{d.has}}"><button type="button" class="{{d.cls}}" aria-label="{{d.aria}}" onClick="{{d.pick}}">{{d.n}}</button></sc-if><sc-if value="{{d.no}}"><span class="{{d.cls}}" title="{{d.aria}}">{{d.n}}</span></sc-if></sc-for></div></sc-for>
+</div>
+<p class="muted">Touche un jour pour voir sa séance, ou un numéro de semaine pour l'ouvrir.</p>
+</sc-if>
+<sc-if value="{{bl.isWeek}}">
+<div class="bl-strip"><sc-for list="{{bl.cal.strip}}" as="d"><div class="bl-sd"><span class="bl-swd">{{d.wd}}</span><sc-if value="{{d.has}}"><button type="button" class="{{d.cls}}" aria-label="{{d.aria}}" onClick="{{d.pick}}">{{d.n}}</button></sc-if><sc-if value="{{d.no}}"><span class="{{d.cls}}" title="{{d.aria}}">{{d.n}}</span></sc-if><span class="bl-st">{{d.t}}</span><span class="bl-su">{{d.dur}}</span></div></sc-for></div>
+</sc-if>
+<sc-if value="{{bl.isAll}}">
+<div class="bl-hmw"><div class="bl-hm" style="{{bl.cal.hmStyle}}" role="img" aria-label="{{bl.cal.hmAria}}">
+<div class="bl-hmc bl-hmk" aria-hidden="true"><span class="bl-hmm"></span><sc-for list="{{bl.cal.hd}}" as="h"><i>{{h.t}}</i></sc-for><span class="bl-hml"></span></div>
+<sc-for list="{{bl.cal.cols}}" as="c"><div class="bl-hmc" aria-hidden="true"><span class="bl-hmm">{{c.mon}}</span><sc-for list="{{c.cells}}" as="x"><i class="{{x.cls}}"></i></sc-for><span class="bl-hml">{{c.lab}}</span></div></sc-for>
+</div></div>
+<p class="muted">Une colonne par semaine du programme, du lundi (haut) au dimanche (bas).</p>
+</sc-if>
+<p class="legend-k"><span><i class="lk bl-lk d-push"></i>Push</span><span><i class="lk bl-lk d-pull"></i>Pull</span><span><i class="lk bl-lk d-legs"></i>Jambes</span><span><i class="lk bl-lk d-other"></i>Autre</span></p>
+</section>
+
+<section class="block card" aria-labelledby="h-bl-mus">
+<h2 id="h-bl-mus" class="bh">Muscles travaillés</h2>
+<div class="bl-mgrid">
+<figure class="bl-bmf">
+<svg class="bm" viewBox="0 0 240 246" role="img" aria-label="{{bl.bmAria}}"><path class="bm-n" d="M60 4.2 C66.2 4.2 70.6 9.4 70.6 16.8 C70.6 24.4 66 30.2 60 30.2 C54 30.2 49.4 24.4 49.4 16.8 C49.4 9.4 53.8 4.2 60 4.2 Z"></path><path class="bm-n" d="M54.2 29.4 C57.8 31.6 62.2 31.6 65.8 29.4 L67 37.6 C63 39.6 57 39.6 53 37.6 Z"></path><path class="bm-n" d="M53 72.2 L67 72.2 C67.4 86 67.2 100 66.6 111 C64.4 115.6 55.6 115.6 53.4 111 C52.8 100 52.6 86 53 72.2 Z"></path><path class="bm-n" d="M48.2 114.8 C52.4 117.6 56.4 118.6 60 118.6 C63.6 118.6 67.6 117.6 71.8 114.8 C73 116.4 73.6 118.2 73.8 120.2 C69.4 122.6 64.6 125.8 60 129.4 C55.4 125.8 50.6 122.6 46.2 120.2 C46.4 118.2 47 116.4 48.2 114.8 Z"></path><path class="{{bl.bm.epaules}}" d="M47 39 C40 38.5 33.5 42 31.5 49.5 C30.6 55 31.2 60 33 64 C35.6 58.5 40 54.6 46 52.6 C47.2 48 47.8 43.5 47 39 Z"></path><path class="{{bl.bm.pecs}}" d="M59.2 42.2 C54.5 40.4 50 40.4 47.8 41.2 C48.6 45.5 48 49.8 46.8 53.6 C45.6 58.6 46.3 63.6 49.2 67.2 C52.6 70.3 56.6 70.6 59.2 69.4 Z"></path><path class="{{bl.bm.biceps}}" d="M32.8 66.2 C35.6 60.8 40.2 57 45 55.8 C45.3 64 43.6 73.6 40.6 81.4 C38.8 86 34.6 87.3 32.4 84.4 C30.4 79.4 30.7 72.2 32.8 66.2 Z"></path><path class="bm-n" d="M31.2 87.6 C34.2 89.6 38 88.8 40.2 85.6 C40.3 93.8 37.6 103.4 34.4 112 L28.2 112 C27.2 104 27.9 95.2 31.2 87.6 Z"></path><path class="bm-n" d="M30.6 113.8 C33.6 113.4 35.4 115.6 35.2 119.4 C34.9 123.4 32.6 125.8 30 125.4 C27.2 124.9 26.2 121.6 26.8 118 C27.3 115.4 28.6 114 30.6 113.8 Z"></path><path class="bm-n" d="M49.6 70.4 C51.2 82 51.6 99 52.6 112.4 C49.4 110.6 47.2 104.6 46.4 98 C45.8 88 47.2 78.4 49.6 70.4 Z"></path><path class="{{bl.bm.quadriceps}}" d="M45.2 121.4 C50.2 123.6 55.2 126.8 58.4 130.2 C59.4 145.4 57.6 162 55.2 176.2 C53.4 182.2 49.2 184.2 46 182 C42.8 170 41.2 152 42 136 C42.3 130 43.4 125 45.2 121.4 Z"></path><path class="bm-n" d="M46.4 185 C49.4 186.6 53.2 186.4 55.4 184.6 C56.2 187.4 56 190.6 54.8 193 C52.4 194.6 48.6 194.6 46.4 193 C45.4 190.4 45.6 187.4 46.4 185 Z"></path><path class="bm-n" d="M45.2 195.6 C48.4 197.4 52.4 197.4 55.4 195.6 C56.6 207 55.6 220.4 53.4 232.4 L47.6 232.4 C45.2 220.4 44.2 207 45.2 195.6 Z"></path><path class="bm-n" d="M47 234.4 L53.6 234.4 C55 236.4 55.8 238.6 55.4 241 L45.2 241 C45 238.6 45.6 236.2 47 234.4 Z"></path><g transform="matrix(-1 0 0 1 120 0)"><path class="{{bl.bm.epaules}}" d="M47 39 C40 38.5 33.5 42 31.5 49.5 C30.6 55 31.2 60 33 64 C35.6 58.5 40 54.6 46 52.6 C47.2 48 47.8 43.5 47 39 Z"></path><path class="{{bl.bm.pecs}}" d="M59.2 42.2 C54.5 40.4 50 40.4 47.8 41.2 C48.6 45.5 48 49.8 46.8 53.6 C45.6 58.6 46.3 63.6 49.2 67.2 C52.6 70.3 56.6 70.6 59.2 69.4 Z"></path><path class="{{bl.bm.biceps}}" d="M32.8 66.2 C35.6 60.8 40.2 57 45 55.8 C45.3 64 43.6 73.6 40.6 81.4 C38.8 86 34.6 87.3 32.4 84.4 C30.4 79.4 30.7 72.2 32.8 66.2 Z"></path><path class="bm-n" d="M31.2 87.6 C34.2 89.6 38 88.8 40.2 85.6 C40.3 93.8 37.6 103.4 34.4 112 L28.2 112 C27.2 104 27.9 95.2 31.2 87.6 Z"></path><path class="bm-n" d="M30.6 113.8 C33.6 113.4 35.4 115.6 35.2 119.4 C34.9 123.4 32.6 125.8 30 125.4 C27.2 124.9 26.2 121.6 26.8 118 C27.3 115.4 28.6 114 30.6 113.8 Z"></path><path class="bm-n" d="M49.6 70.4 C51.2 82 51.6 99 52.6 112.4 C49.4 110.6 47.2 104.6 46.4 98 C45.8 88 47.2 78.4 49.6 70.4 Z"></path><path class="{{bl.bm.quadriceps}}" d="M45.2 121.4 C50.2 123.6 55.2 126.8 58.4 130.2 C59.4 145.4 57.6 162 55.2 176.2 C53.4 182.2 49.2 184.2 46 182 C42.8 170 41.2 152 42 136 C42.3 130 43.4 125 45.2 121.4 Z"></path><path class="bm-n" d="M46.4 185 C49.4 186.6 53.2 186.4 55.4 184.6 C56.2 187.4 56 190.6 54.8 193 C52.4 194.6 48.6 194.6 46.4 193 C45.4 190.4 45.6 187.4 46.4 185 Z"></path><path class="bm-n" d="M45.2 195.6 C48.4 197.4 52.4 197.4 55.4 195.6 C56.6 207 55.6 220.4 53.4 232.4 L47.6 232.4 C45.2 220.4 44.2 207 45.2 195.6 Z"></path><path class="bm-n" d="M47 234.4 L53.6 234.4 C55 236.4 55.8 238.6 55.4 241 L45.2 241 C45 238.6 45.6 236.2 47 234.4 Z"></path></g><path class="bm-n" d="M167.6 100.4 C171.4 103.2 175.6 104.2 180 104.2 C184.4 104.2 188.6 103.2 192.4 100.4 C193.4 103.4 193.4 106.6 192.6 109.4 C188.6 111.6 184.4 112.4 180 112.4 C175.6 112.4 171.4 111.6 167.4 109.4 C166.6 106.6 166.6 103.4 167.6 100.4 Z"></path><path class="bm-n" d="M180 4.2 C186.2 4.2 190.6 9.4 190.6 16.8 C190.6 24.4 186 30.2 180 30.2 C174 30.2 169.4 24.4 169.4 16.8 C169.4 9.4 173.8 4.2 180 4.2 Z"></path><path class="{{bl.bm.dos}}" d="M180 29.6 C176.6 33.6 170.6 37 162.8 39.6 C169.2 43.6 175.4 51.4 180 64.4 C184.6 51.4 190.8 43.6 197.2 39.6 C189.4 37 183.4 33.6 180 29.6 Z"></path><path class="{{bl.bm.epaules}}" d="M163.2 40.6 C156.4 40 151.2 43.8 150 50.8 C149.6 56 150.6 60.4 152.6 63.6 C155.4 58.4 159.6 54.6 165 52.4 C166 48.2 165.6 44 163.2 40.6 Z"></path><path class="{{bl.bm.dos}}" d="M165.6 53.6 C171.4 55.2 176.2 60.6 179.2 66.4 L179.2 99.6 C174.4 101.8 169.4 100.6 166.4 96.4 C163.4 86.4 161.8 72.4 162.4 61.4 C162.6 58 163.6 55.2 165.6 53.6 Z"></path><path class="{{bl.bm.triceps}}" d="M152.6 66 C155.4 60.8 159.4 57.2 163.4 56.2 C164 64.2 162.4 73.8 159.8 81.6 C158 86.2 154 87.4 152 84.6 C150 79.6 150.4 72.2 152.6 66 Z"></path><path class="bm-n" d="M151.2 87.6 C154.2 89.6 158 88.8 160.2 85.6 C160.3 93.8 157.6 103.4 154.4 112 L148.2 112 C147.2 104 147.9 95.2 151.2 87.6 Z"></path><path class="bm-n" d="M150.6 113.8 C153.6 113.4 155.4 115.6 155.2 119.4 C154.9 123.4 152.6 125.8 150 125.4 C147.2 124.9 146.2 121.6 146.8 118 C147.3 115.4 148.6 114 150.6 113.8 Z"></path><path class="{{bl.bm.fessiers}}" d="M166.4 110 C170.6 113.8 175 115 179.2 115 L179.2 135.6 C176.2 140 170.4 141.2 166.2 138.2 C163 133 163.2 120.6 166.4 110 Z"></path><path class="{{bl.bm.ischios}}" d="M166.2 141 C170.2 143.6 175 143.8 178.6 141.6 C179.4 155.4 177.6 168.6 175.4 180.4 C173.4 184.6 169.4 185.6 166.2 183.2 C163 170.6 162.4 155.4 166.2 141 Z"></path><path class="bm-n" d="M166.6 185.2 C169.6 186.8 173.4 186.6 175.6 184.8 C176.4 187.6 176.2 190.6 175 192.6 C172.6 194 168.8 194 166.6 192.6 C165.6 190.2 165.8 187.4 166.6 185.2 Z"></path><path class="bm-n" d="M165.4 194.6 C169.2 193.4 174 193.6 176.6 195.6 C178.4 205.6 176.8 217.6 173.6 229 L167.4 229 C163.6 217.6 162.6 205.4 165.4 194.6 Z"></path><path class="bm-n" d="M167 231 L173.6 231 C175.2 234 175.8 237.6 175.4 241 L165.6 241 C165.2 237.6 165.6 234 167 231 Z"></path><g transform="matrix(-1 0 0 1 360 0)"><path class="{{bl.bm.epaules}}" d="M163.2 40.6 C156.4 40 151.2 43.8 150 50.8 C149.6 56 150.6 60.4 152.6 63.6 C155.4 58.4 159.6 54.6 165 52.4 C166 48.2 165.6 44 163.2 40.6 Z"></path><path class="{{bl.bm.dos}}" d="M165.6 53.6 C171.4 55.2 176.2 60.6 179.2 66.4 L179.2 99.6 C174.4 101.8 169.4 100.6 166.4 96.4 C163.4 86.4 161.8 72.4 162.4 61.4 C162.6 58 163.6 55.2 165.6 53.6 Z"></path><path class="{{bl.bm.triceps}}" d="M152.6 66 C155.4 60.8 159.4 57.2 163.4 56.2 C164 64.2 162.4 73.8 159.8 81.6 C158 86.2 154 87.4 152 84.6 C150 79.6 150.4 72.2 152.6 66 Z"></path><path class="bm-n" d="M151.2 87.6 C154.2 89.6 158 88.8 160.2 85.6 C160.3 93.8 157.6 103.4 154.4 112 L148.2 112 C147.2 104 147.9 95.2 151.2 87.6 Z"></path><path class="bm-n" d="M150.6 113.8 C153.6 113.4 155.4 115.6 155.2 119.4 C154.9 123.4 152.6 125.8 150 125.4 C147.2 124.9 146.2 121.6 146.8 118 C147.3 115.4 148.6 114 150.6 113.8 Z"></path><path class="{{bl.bm.fessiers}}" d="M166.4 110 C170.6 113.8 175 115 179.2 115 L179.2 135.6 C176.2 140 170.4 141.2 166.2 138.2 C163 133 163.2 120.6 166.4 110 Z"></path><path class="{{bl.bm.ischios}}" d="M166.2 141 C170.2 143.6 175 143.8 178.6 141.6 C179.4 155.4 177.6 168.6 175.4 180.4 C173.4 184.6 169.4 185.6 166.2 183.2 C163 170.6 162.4 155.4 166.2 141 Z"></path><path class="bm-n" d="M166.6 185.2 C169.6 186.8 173.4 186.6 175.6 184.8 C176.4 187.6 176.2 190.6 175 192.6 C172.6 194 168.8 194 166.6 192.6 C165.6 190.2 165.8 187.4 166.6 185.2 Z"></path><path class="bm-n" d="M165.4 194.6 C169.2 193.4 174 193.6 176.6 195.6 C178.4 205.6 176.8 217.6 173.6 229 L167.4 229 C163.6 217.6 162.6 205.4 165.4 194.6 Z"></path><path class="bm-n" d="M167 231 L173.6 231 C175.2 234 175.8 237.6 175.4 241 L165.6 241 C165.2 237.6 165.6 234 167 231 Z"></path></g></svg>
+<figcaption class="bl-bml" aria-hidden="true"><span>Moins</span><i class="bm-1"></i><i class="bm-2"></i><i class="bm-3"></i><i class="bm-4"></i><i class="bm-5"></i><span>Plus de séries</span></figcaption>
+</figure>
+<div class="bl-ml">
+<sc-for list="{{bl.mus.rows}}" as="r"><div class="bl-mr" title="{{r.aria}}"><span class="bl-mn">{{r.name}}</span><span class="bl-mv">{{r.v}} <small>{{r.share}}</small></span><span class="bl-md"><sc-if value="{{r.d.has}}"><span class="{{r.d.cls}}">{{r.d.txt}}</span></sc-if></span><span class="bl-mt"><span class="bl-mb" style="{{r.bar}}"></span><sc-if value="{{r.hasTick}}"><span class="bl-mk" style="{{r.tick}}"></span></sc-if></span></div></sc-for>
+<sc-if value="{{bl.mus.hasPrev}}"><p class="muted">Séries pondérées. {{bl.mus.legPrev}}.</p></sc-if>
+</div>
+</div>
+<div class="bl-bal"><div class="bl-bb"><sc-for list="{{bl.bal.segs}}" as="s"><span class="{{s.cls}}" style="{{s.s}}"><b>{{s.l}}</b> {{s.v}}</span></sc-for></div><p class="muted">{{bl.bal.txt}}</p></div>
+<sc-if value="{{bl.mus.hasUnk}}"><p class="muted">{{bl.mus.unk}}</p></sc-if>
+</section>
+
+<section class="block card" aria-labelledby="h-bl-rep">
+<h2 id="h-bl-rep" class="bh">Répartition des séries</h2>
+<figure class="bl-radar">
+<div class="bl-rp">
+<svg viewBox="0 0 300 250" role="img" aria-label="{{bl.radar.aria}}"><sc-for list="{{bl.radar.rings}}" as="g"><polygon class="rr" points="{{g.p}}"></polygon></sc-for><sc-for list="{{bl.radar.axes}}" as="x"><line class="ra" x1="150" y1="122" x2="{{x.x}}" y2="{{x.y}}"></line></sc-for><sc-if value="{{bl.radar.hasPrev}}"><polygon class="rp" points="{{bl.radar.prev}}"></polygon></sc-if><polygon class="rc" points="{{bl.radar.cur}}"></polygon></svg>
+<div class="axl" aria-hidden="true"><sc-for list="{{bl.radar.labs}}" as="l"><span class="{{l.cls}}" style="{{l.s}}"><b>{{l.t}}</b>{{l.v}}</span></sc-for></div>
+</div>
+<figcaption class="legend-k"><span><i class="lk bl-lrc"></i>{{bl.radar.lc}}</span><sc-if value="{{bl.radar.hasPrev}}"><span><i class="lk bl-lrp"></i>{{bl.radar.lp}}</span></sc-if><span>{{bl.radar.scale}}</span></figcaption>
+</figure>
+<div class="bl-htw"><div class="bl-ht" style="{{bl.ht.style}}" role="table" aria-label="Séries par muscle et par période">
+<div class="bl-htr" role="row"><span role="columnheader" class="ht-n"><span class="sr">Muscle</span></span><sc-for list="{{bl.ht.cols}}" as="c"><span role="columnheader" class="{{c.cls}}">{{c.l}}</span></sc-for></div>
+<sc-for list="{{bl.ht.rows}}" as="r"><div class="bl-htr" role="row"><span role="rowheader" class="ht-n">{{r.name}}</span><sc-for list="{{r.cells}}" as="x"><span role="cell" class="{{x.cls}}">{{x.v}}</span></sc-for></div></sc-for>
+</div></div>
+<p class="muted">{{bl.ht.cap}}</p>
+</section>
+
+<section class="block card" aria-labelledby="h-bl-rec">
+<h2 id="h-bl-rec" class="bh">{{bl.rec.title}}</h2>
+<p class="muted">{{bl.rec.cap}}</p>
+<sc-if value="{{bl.rec.has}}"><ul class="bl-list"><sc-for list="{{bl.rec.list}}" as="r"><li><sc-if value="{{r.px.has}}"><span class="bl-px pxt {{r.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{r.px.s}}" as="q"><sc-if value="{{q.P}}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="bl-ln"><b>{{r.name}}</b><small>{{r.set}} · {{r.when}}</small></span><span class="bl-lv"><b>{{r.val}}</b><small class="bl-up">{{r.gain}}</small></span></li></sc-for></ul></sc-if>
+<sc-if value="{{bl.rec.no}}"><p class="bl-empty sm">{{bl.rec.none}}</p></sc-if>
+</section>
+
+<section class="block card" aria-labelledby="h-bl-top">
+<h2 id="h-bl-top" class="bh">Exercices les plus faits</h2>
+<p class="muted">{{bl.top.cap}}</p>
+<ul class="bl-list"><sc-for list="{{bl.top.list}}" as="x"><li><sc-if value="{{x.px.has}}"><span class="bl-px pxt {{x.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{x.px.s}}" as="q"><sc-if value="{{q.P}}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="bl-ln"><b>{{x.name}}</b><small>{{x.sub}}</small><span class="bl-tt"><span class="bl-tb" style="{{x.bar}}"></span></span></span><span class="bl-lv"><b>{{x.v}}</b><small>séries</small></span></li></sc-for></ul>
+</section>
+
+<sc-if value="{{bl.hasDays}}">
+<section class="block card bl-wide" aria-labelledby="h-bl-days">
+<h2 id="h-bl-days" class="bh">Jour par jour</h2>
+<ol class="bl-days"><sc-for list="{{bl.days}}" as="d"><li id="{{d.id}}" tabIndex="-1" class="bl-day"><span class="bl-dd"><small>{{d.wd}}</small><b>{{d.n}}</b><small>{{d.mon}}</small></span><span class="bl-db"><span class="bl-dh"><span class="{{d.spCls}}">{{d.spL}}</span><b>{{d.t}}</b><sc-if value="{{d.hasPr}}"><span class="bl-prb">{{d.pr}}</span></sc-if></span><span class="bl-dm">{{d.meta}}</span><span class="bl-dx">{{d.exs}}</span></span></li></sc-for></ol>
+</section>
+</sc-if>
+
+<sc-if value="{{bl.isAll}}">
+<section class="block card" aria-labelledby="h-bl-mil">
+<h2 id="h-bl-mil" class="bh">Repères</h2>
+<dl class="bl-miles"><sc-for list="{{bl.miles}}" as="m"><div class="bl-mi"><dt>{{m.k}}</dt><dd><b>{{m.v}}</b><span>{{m.d}}</span></dd></div></sc-for></dl>
+</section>
+</sc-if>
+
+<sc-if value="{{bl.hasHab}}">
+<section class="block card" aria-labelledby="h-bl-hab">
+<h2 id="h-bl-hab" class="bh">Habitudes</h2>
+<figure class="bl-wd">
+<div class="bl-wdb"><sc-for list="{{bl.hab.wd}}" as="w"><span class="{{w.cls}}" title="{{w.aria}}"><span class="hb-t"><span class="hb-b" style="{{w.h}}"><em>{{w.v}}</em></span></span><span class="hb-l">{{w.l}}</span></span></sc-for></div>
+<figcaption class="muted">Séances par jour de la semaine</figcaption>
+</figure>
+<div class="readouts">
+<div class="readout"><span class="ro-v bl-rov">{{bl.hab.start}}</span><span class="ro-l">{{bl.hab.startL}}</span></div>
+<div class="readout"><span class="ro-v bl-rov">{{bl.hab.dens}}</span><span class="ro-l">{{bl.hab.densL}}</span></div>
+</div>
+<ul class="bl-hl"><sc-for list="{{bl.hab.slots}}" as="s"><li><span>{{s.l}}</span><b>{{s.v}}</b></li></sc-for></ul>
+<p class="bh3">Durée moyenne par split</p>
+<ul class="bl-hl"><sc-for list="{{bl.hab.durs}}" as="s"><li><span class="{{s.cls}}">{{s.l}}</span><span class="muted">{{s.n}}</span><b>{{s.v}}</b></li></sc-for></ul>
+</section>
+</sc-if>
+</div>
+<p class="muted bl-note">{{bl.note}}</p>
+</sc-if>
+</section>
+</sc-if>
+
 <!-- ============ CORPS ============ -->
 <sc-if value="{{isBody}}">
 <section class="view v-narrow" aria-labelledby="h-body">
@@ -514,6 +673,7 @@
 <nav class="botnav" aria-label="Navigation principale">
 <button type="button" class="{{nav.sx}}" aria-current="{{navCur.sx}}" onClick="{{go.sx}}">@@ICON_SX@@<span>Séance</span></button>
 <button type="button" class="{{nav.progr}}" aria-current="{{navCur.progr}}" onClick="{{go.progr}}">@@ICON_PROGR@@<span>Progression</span></button>
+<button type="button" class="{{nav.bilan}}" aria-current="{{navCur.bilan}}" onClick="{{go.bilan}}">@@ICON_CAL@@<span>Bilan</span></button>
 <button type="button" class="{{nav.body}}" aria-current="{{navCur.body}}" onClick="{{go.body}}">@@ICON_BODY@@<span>Corps</span></button>
 <button type="button" class="{{nav.guide}}" aria-current="{{navCur.guide}}" onClick="{{go.guide}}">@@ICON_GUIDE@@<span>Guide</span></button>
 </nav>

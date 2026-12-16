@@ -27,6 +27,7 @@
 <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span class="brand-txt"><strong>Push / Pull</strong><span>Bloc 12 semaines</span></span></div>
 <button type="button" class="{{nav.sx}}" aria-current="{{navCur.sx}}" onClick="{{go.sx}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"></path></svg><span>Séance</span></button>
 <button type="button" class="{{nav.progr}}" aria-current="{{navCur.progr}}" onClick="{{go.progr}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17l5.5-5.5 4 4 7.5-7.5"></path><path d="M15 8h5.5v5.5"></path></svg><span>Progression</span></button>
+<button type="button" class="{{nav.bilan}}" aria-current="{{navCur.bilan}}" onClick="{{go.bilan}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3.5"></rect><path d="M3.5 9.5h17M8 3v3M16 3v3"></path><path d="M8 16.5v-2.5M12 16.5v-4.5M16 16.5v-3"></path></svg><span>Bilan</span></button>
 <button type="button" class="{{nav.body}}" aria-current="{{navCur.body}}" onClick="{{go.body}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"></rect><path d="M8 10a5.5 5.5 0 018 0"></path><path d="M12 10l1.5-2"></path></svg><span>Corps</span></button>
 <button type="button" class="{{nav.guide}}" aria-current="{{navCur.guide}}" onClick="{{go.guide}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5.2 7.9 4.5 4 4.5v13c3.9 0 6.3.7 8 2 1.7-1.3 4.1-2 8-2v-13c-3.9 0-6.3.7-8 2z"></path><path d="M12 6.5v13"></path></svg><span>Guide</span></button>
 <span class="side-sp"></span>
@@ -343,6 +344,164 @@
 </section>
 </sc-if>
 
+<!-- ============ BILAN ============ -->
+<sc-if value="{{isBilan}}">
+<section class="view bl" aria-labelledby="h-bl">
+<div class="dhead">
+<div class="ttl"><p class="eyebrow">Rétrospective</p><h1 id="h-bl" class="vh">Bilan</h1></div>
+<div class="seg" role="group" aria-label="Période du bilan">
+<button type="button" class="{{bl.mW.cls}}" aria-pressed="{{bl.mW.on}}" onClick="{{bl.mW.pick}}">Semaine</button>
+<button type="button" class="{{bl.mM.cls}}" aria-pressed="{{bl.mM.on}}" onClick="{{bl.mM.pick}}">Mois</button>
+<button type="button" class="{{bl.mA.cls}}" aria-pressed="{{bl.mA.on}}" onClick="{{bl.mA.pick}}">Depuis le début</button>
+</div>
+</div>
+
+<div class="bl-per">
+<sc-if value="{{bl.prev.on}}"><button type="button" class="bl-step" aria-label="{{bl.prev.aria}}" onClick="{{bl.prev.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"></path></svg></button></sc-if>
+<sc-if value="{{bl.prev.off}}"><span class="bl-step off" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"></path></svg></span></sc-if>
+<div class="bl-pt">
+<h2 class="bl-ti">{{bl.title}} <span class="bl-rg">{{bl.range}}</span></h2>
+<p class="bl-sub"><sc-if value="{{bl.isProg}}"><i class="bl-live" aria-hidden="true"></i></sc-if>{{bl.sub}}</p>
+</div>
+<sc-if value="{{bl.next.on}}"><button type="button" class="bl-step" aria-label="{{bl.next.aria}}" onClick="{{bl.next.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"></path></svg></button></sc-if>
+<sc-if value="{{bl.next.off}}"><span class="bl-step off" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"></path></svg></span></sc-if>
+</div>
+
+<sc-if value="{{bl.noData}}"><p class="bl-empty">{{bl.empty}}</p></sc-if>
+
+<sc-if value="{{bl.has}}">
+<div class="bl-kpis">
+<sc-for list="{{bl.kpis}}" as="k"><div class="bl-k"><span class="bl-kl">{{k.l}}</span><span class="bl-kv">{{k.v}}<sc-if value="{{k.hasU}}"><small>{{k.u}}</small></sc-if></span><span class="bl-kd"><sc-if value="{{k.d.has}}"><span class="{{k.d.cls}}">{{k.d.txt}}</span></sc-if><span class="bl-ks">{{k.sub}}</span></span></div></sc-for>
+</div>
+<p class="muted bl-cmp">{{bl.cmpTxt}}</p>
+
+<section class="block card bl-pts" aria-labelledby="h-bl-pts">
+<h2 id="h-bl-pts" class="bh">Points clés</h2>
+<ul class="bl-ul"><sc-for list="{{bl.pts}}" as="p"><li><strong>{{p.h}}</strong> {{p.t}}</li></sc-for></ul>
+</section>
+
+<div class="bl-grid">
+<section class="block card bl-wide" aria-labelledby="h-bl-ch">
+<h2 id="h-bl-ch" class="bh">Évolution</h2>
+<div class="chiprow bl-tabs" role="group" aria-label="Mesure affichée"><sc-for list="{{bl.ch.tabs}}" as="t"><button type="button" class="fchip {{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<div class="bl-plot">
+<div class="bl-area">
+<sc-for list="{{bl.ch.ticks}}" as="t"><span class="bl-gl" style="{{t.s}}" aria-hidden="true"><i>{{t.l}}</i></span></sc-for>
+<sc-if value="{{bl.ch.hasAvg}}"><span class="bl-avg" style="{{bl.ch.avg}}" aria-hidden="true"><i>{{bl.ch.avgL}}</i></span></sc-if>
+<div class="bl-bars"><sc-for list="{{bl.ch.bars}}" as="b"><button type="button" class="{{b.cls}}" aria-label="{{b.aria}}" onClick="{{b.pick}}"><span class="bl-b" style="{{b.h}}"><sc-if value="{{b.val}}"><em>{{b.val}}</em></sc-if></span><span class="bl-bx">{{b.lab}}</span></button></sc-for></div>
+</div>
+</div>
+<p class="chart-read">{{bl.ch.read}}</p>
+<p class="muted">En {{bl.ch.unit}}, par {{bl.ch.xlab}}. {{bl.ch.tip}}</p>
+</section>
+
+<section class="block card" aria-labelledby="h-bl-cal">
+<h2 id="h-bl-cal" class="bh">Jours d'entraînement</h2>
+<div class="bl-streak">
+<span class="bl-fl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.6 2.5c.5 3.2-1.2 5-2.9 6.7C8 10.9 6.5 12.6 6.5 15.4a5.5 5.5 0 0011 0c0-2.3-1-4-2.2-5.3-.2 1.3-.8 2.3-1.9 2.9.4-3.6-.3-7.7-.8-10.5z"></path></svg></span>
+<div class="bl-sk"><p class="bl-sv"><strong>{{bl.streak.v}}</strong> {{bl.streak.l}}</p><p class="muted">{{bl.streak.best}}. {{bl.streak.act}}.</p></div>
+</div>
+<sc-if value="{{bl.isMonth}}">
+<div class="bl-cal">
+<div class="bl-cr bl-chd" aria-hidden="true"><span class="bl-cw"></span><sc-for list="{{bl.cal.hd}}" as="h"><span class="bl-cd">{{h.t}}</span></sc-for></div>
+<sc-for list="{{bl.cal.rows}}" as="r"><div class="bl-cr"><button type="button" class="bl-cw" aria-label="{{r.aria}}" onClick="{{r.go}}">{{r.wl}}</button><sc-for list="{{r.days}}" as="d"><sc-if value="{{d.has}}"><button type="button" class="{{d.cls}}" aria-label="{{d.aria}}" onClick="{{d.pick}}">{{d.n}}</button></sc-if><sc-if value="{{d.no}}"><span class="{{d.cls}}" title="{{d.aria}}">{{d.n}}</span></sc-if></sc-for></div></sc-for>
+</div>
+<p class="muted">Touche un jour pour voir sa séance, ou un numéro de semaine pour l'ouvrir.</p>
+</sc-if>
+<sc-if value="{{bl.isWeek}}">
+<div class="bl-strip"><sc-for list="{{bl.cal.strip}}" as="d"><div class="bl-sd"><span class="bl-swd">{{d.wd}}</span><sc-if value="{{d.has}}"><button type="button" class="{{d.cls}}" aria-label="{{d.aria}}" onClick="{{d.pick}}">{{d.n}}</button></sc-if><sc-if value="{{d.no}}"><span class="{{d.cls}}" title="{{d.aria}}">{{d.n}}</span></sc-if><span class="bl-st">{{d.t}}</span><span class="bl-su">{{d.dur}}</span></div></sc-for></div>
+</sc-if>
+<sc-if value="{{bl.isAll}}">
+<div class="bl-hmw"><div class="bl-hm" style="{{bl.cal.hmStyle}}" role="img" aria-label="{{bl.cal.hmAria}}">
+<div class="bl-hmc bl-hmk" aria-hidden="true"><span class="bl-hmm"></span><sc-for list="{{bl.cal.hd}}" as="h"><i>{{h.t}}</i></sc-for><span class="bl-hml"></span></div>
+<sc-for list="{{bl.cal.cols}}" as="c"><div class="bl-hmc" aria-hidden="true"><span class="bl-hmm">{{c.mon}}</span><sc-for list="{{c.cells}}" as="x"><i class="{{x.cls}}"></i></sc-for><span class="bl-hml">{{c.lab}}</span></div></sc-for>
+</div></div>
+<p class="muted">Une colonne par semaine du programme, du lundi (haut) au dimanche (bas).</p>
+</sc-if>
+<p class="legend-k"><span><i class="lk bl-lk d-push"></i>Push</span><span><i class="lk bl-lk d-pull"></i>Pull</span><span><i class="lk bl-lk d-legs"></i>Jambes</span><span><i class="lk bl-lk d-other"></i>Autre</span></p>
+</section>
+
+<section class="block card" aria-labelledby="h-bl-mus">
+<h2 id="h-bl-mus" class="bh">Muscles travaillés</h2>
+<div class="bl-mgrid">
+<figure class="bl-bmf">
+<svg class="bm" viewBox="0 0 240 246" role="img" aria-label="{{bl.bmAria}}"><path class="bm-n" d="M60 4.2 C66.2 4.2 70.6 9.4 70.6 16.8 C70.6 24.4 66 30.2 60 30.2 C54 30.2 49.4 24.4 49.4 16.8 C49.4 9.4 53.8 4.2 60 4.2 Z"></path><path class="bm-n" d="M54.2 29.4 C57.8 31.6 62.2 31.6 65.8 29.4 L67 37.6 C63 39.6 57 39.6 53 37.6 Z"></path><path class="bm-n" d="M53 72.2 L67 72.2 C67.4 86 67.2 100 66.6 111 C64.4 115.6 55.6 115.6 53.4 111 C52.8 100 52.6 86 53 72.2 Z"></path><path class="bm-n" d="M48.2 114.8 C52.4 117.6 56.4 118.6 60 118.6 C63.6 118.6 67.6 117.6 71.8 114.8 C73 116.4 73.6 118.2 73.8 120.2 C69.4 122.6 64.6 125.8 60 129.4 C55.4 125.8 50.6 122.6 46.2 120.2 C46.4 118.2 47 116.4 48.2 114.8 Z"></path><path class="{{bl.bm.epaules}}" d="M47 39 C40 38.5 33.5 42 31.5 49.5 C30.6 55 31.2 60 33 64 C35.6 58.5 40 54.6 46 52.6 C47.2 48 47.8 43.5 47 39 Z"></path><path class="{{bl.bm.pecs}}" d="M59.2 42.2 C54.5 40.4 50 40.4 47.8 41.2 C48.6 45.5 48 49.8 46.8 53.6 C45.6 58.6 46.3 63.6 49.2 67.2 C52.6 70.3 56.6 70.6 59.2 69.4 Z"></path><path class="{{bl.bm.biceps}}" d="M32.8 66.2 C35.6 60.8 40.2 57 45 55.8 C45.3 64 43.6 73.6 40.6 81.4 C38.8 86 34.6 87.3 32.4 84.4 C30.4 79.4 30.7 72.2 32.8 66.2 Z"></path><path class="bm-n" d="M31.2 87.6 C34.2 89.6 38 88.8 40.2 85.6 C40.3 93.8 37.6 103.4 34.4 112 L28.2 112 C27.2 104 27.9 95.2 31.2 87.6 Z"></path><path class="bm-n" d="M30.6 113.8 C33.6 113.4 35.4 115.6 35.2 119.4 C34.9 123.4 32.6 125.8 30 125.4 C27.2 124.9 26.2 121.6 26.8 118 C27.3 115.4 28.6 114 30.6 113.8 Z"></path><path class="bm-n" d="M49.6 70.4 C51.2 82 51.6 99 52.6 112.4 C49.4 110.6 47.2 104.6 46.4 98 C45.8 88 47.2 78.4 49.6 70.4 Z"></path><path class="{{bl.bm.quadriceps}}" d="M45.2 121.4 C50.2 123.6 55.2 126.8 58.4 130.2 C59.4 145.4 57.6 162 55.2 176.2 C53.4 182.2 49.2 184.2 46 182 C42.8 170 41.2 152 42 136 C42.3 130 43.4 125 45.2 121.4 Z"></path><path class="bm-n" d="M46.4 185 C49.4 186.6 53.2 186.4 55.4 184.6 C56.2 187.4 56 190.6 54.8 193 C52.4 194.6 48.6 194.6 46.4 193 C45.4 190.4 45.6 187.4 46.4 185 Z"></path><path class="bm-n" d="M45.2 195.6 C48.4 197.4 52.4 197.4 55.4 195.6 C56.6 207 55.6 220.4 53.4 232.4 L47.6 232.4 C45.2 220.4 44.2 207 45.2 195.6 Z"></path><path class="bm-n" d="M47 234.4 L53.6 234.4 C55 236.4 55.8 238.6 55.4 241 L45.2 241 C45 238.6 45.6 236.2 47 234.4 Z"></path><g transform="matrix(-1 0 0 1 120 0)"><path class="{{bl.bm.epaules}}" d="M47 39 C40 38.5 33.5 42 31.5 49.5 C30.6 55 31.2 60 33 64 C35.6 58.5 40 54.6 46 52.6 C47.2 48 47.8 43.5 47 39 Z"></path><path class="{{bl.bm.pecs}}" d="M59.2 42.2 C54.5 40.4 50 40.4 47.8 41.2 C48.6 45.5 48 49.8 46.8 53.6 C45.6 58.6 46.3 63.6 49.2 67.2 C52.6 70.3 56.6 70.6 59.2 69.4 Z"></path><path class="{{bl.bm.biceps}}" d="M32.8 66.2 C35.6 60.8 40.2 57 45 55.8 C45.3 64 43.6 73.6 40.6 81.4 C38.8 86 34.6 87.3 32.4 84.4 C30.4 79.4 30.7 72.2 32.8 66.2 Z"></path><path class="bm-n" d="M31.2 87.6 C34.2 89.6 38 88.8 40.2 85.6 C40.3 93.8 37.6 103.4 34.4 112 L28.2 112 C27.2 104 27.9 95.2 31.2 87.6 Z"></path><path class="bm-n" d="M30.6 113.8 C33.6 113.4 35.4 115.6 35.2 119.4 C34.9 123.4 32.6 125.8 30 125.4 C27.2 124.9 26.2 121.6 26.8 118 C27.3 115.4 28.6 114 30.6 113.8 Z"></path><path class="bm-n" d="M49.6 70.4 C51.2 82 51.6 99 52.6 112.4 C49.4 110.6 47.2 104.6 46.4 98 C45.8 88 47.2 78.4 49.6 70.4 Z"></path><path class="{{bl.bm.quadriceps}}" d="M45.2 121.4 C50.2 123.6 55.2 126.8 58.4 130.2 C59.4 145.4 57.6 162 55.2 176.2 C53.4 182.2 49.2 184.2 46 182 C42.8 170 41.2 152 42 136 C42.3 130 43.4 125 45.2 121.4 Z"></path><path class="bm-n" d="M46.4 185 C49.4 186.6 53.2 186.4 55.4 184.6 C56.2 187.4 56 190.6 54.8 193 C52.4 194.6 48.6 194.6 46.4 193 C45.4 190.4 45.6 187.4 46.4 185 Z"></path><path class="bm-n" d="M45.2 195.6 C48.4 197.4 52.4 197.4 55.4 195.6 C56.6 207 55.6 220.4 53.4 232.4 L47.6 232.4 C45.2 220.4 44.2 207 45.2 195.6 Z"></path><path class="bm-n" d="M47 234.4 L53.6 234.4 C55 236.4 55.8 238.6 55.4 241 L45.2 241 C45 238.6 45.6 236.2 47 234.4 Z"></path></g><path class="bm-n" d="M167.6 100.4 C171.4 103.2 175.6 104.2 180 104.2 C184.4 104.2 188.6 103.2 192.4 100.4 C193.4 103.4 193.4 106.6 192.6 109.4 C188.6 111.6 184.4 112.4 180 112.4 C175.6 112.4 171.4 111.6 167.4 109.4 C166.6 106.6 166.6 103.4 167.6 100.4 Z"></path><path class="bm-n" d="M180 4.2 C186.2 4.2 190.6 9.4 190.6 16.8 C190.6 24.4 186 30.2 180 30.2 C174 30.2 169.4 24.4 169.4 16.8 C169.4 9.4 173.8 4.2 180 4.2 Z"></path><path class="{{bl.bm.dos}}" d="M180 29.6 C176.6 33.6 170.6 37 162.8 39.6 C169.2 43.6 175.4 51.4 180 64.4 C184.6 51.4 190.8 43.6 197.2 39.6 C189.4 37 183.4 33.6 180 29.6 Z"></path><path class="{{bl.bm.epaules}}" d="M163.2 40.6 C156.4 40 151.2 43.8 150 50.8 C149.6 56 150.6 60.4 152.6 63.6 C155.4 58.4 159.6 54.6 165 52.4 C166 48.2 165.6 44 163.2 40.6 Z"></path><path class="{{bl.bm.dos}}" d="M165.6 53.6 C171.4 55.2 176.2 60.6 179.2 66.4 L179.2 99.6 C174.4 101.8 169.4 100.6 166.4 96.4 C163.4 86.4 161.8 72.4 162.4 61.4 C162.6 58 163.6 55.2 165.6 53.6 Z"></path><path class="{{bl.bm.triceps}}" d="M152.6 66 C155.4 60.8 159.4 57.2 163.4 56.2 C164 64.2 162.4 73.8 159.8 81.6 C158 86.2 154 87.4 152 84.6 C150 79.6 150.4 72.2 152.6 66 Z"></path><path class="bm-n" d="M151.2 87.6 C154.2 89.6 158 88.8 160.2 85.6 C160.3 93.8 157.6 103.4 154.4 112 L148.2 112 C147.2 104 147.9 95.2 151.2 87.6 Z"></path><path class="bm-n" d="M150.6 113.8 C153.6 113.4 155.4 115.6 155.2 119.4 C154.9 123.4 152.6 125.8 150 125.4 C147.2 124.9 146.2 121.6 146.8 118 C147.3 115.4 148.6 114 150.6 113.8 Z"></path><path class="{{bl.bm.fessiers}}" d="M166.4 110 C170.6 113.8 175 115 179.2 115 L179.2 135.6 C176.2 140 170.4 141.2 166.2 138.2 C163 133 163.2 120.6 166.4 110 Z"></path><path class="{{bl.bm.ischios}}" d="M166.2 141 C170.2 143.6 175 143.8 178.6 141.6 C179.4 155.4 177.6 168.6 175.4 180.4 C173.4 184.6 169.4 185.6 166.2 183.2 C163 170.6 162.4 155.4 166.2 141 Z"></path><path class="bm-n" d="M166.6 185.2 C169.6 186.8 173.4 186.6 175.6 184.8 C176.4 187.6 176.2 190.6 175 192.6 C172.6 194 168.8 194 166.6 192.6 C165.6 190.2 165.8 187.4 166.6 185.2 Z"></path><path class="bm-n" d="M165.4 194.6 C169.2 193.4 174 193.6 176.6 195.6 C178.4 205.6 176.8 217.6 173.6 229 L167.4 229 C163.6 217.6 162.6 205.4 165.4 194.6 Z"></path><path class="bm-n" d="M167 231 L173.6 231 C175.2 234 175.8 237.6 175.4 241 L165.6 241 C165.2 237.6 165.6 234 167 231 Z"></path><g transform="matrix(-1 0 0 1 360 0)"><path class="{{bl.bm.epaules}}" d="M163.2 40.6 C156.4 40 151.2 43.8 150 50.8 C149.6 56 150.6 60.4 152.6 63.6 C155.4 58.4 159.6 54.6 165 52.4 C166 48.2 165.6 44 163.2 40.6 Z"></path><path class="{{bl.bm.dos}}" d="M165.6 53.6 C171.4 55.2 176.2 60.6 179.2 66.4 L179.2 99.6 C174.4 101.8 169.4 100.6 166.4 96.4 C163.4 86.4 161.8 72.4 162.4 61.4 C162.6 58 163.6 55.2 165.6 53.6 Z"></path><path class="{{bl.bm.triceps}}" d="M152.6 66 C155.4 60.8 159.4 57.2 163.4 56.2 C164 64.2 162.4 73.8 159.8 81.6 C158 86.2 154 87.4 152 84.6 C150 79.6 150.4 72.2 152.6 66 Z"></path><path class="bm-n" d="M151.2 87.6 C154.2 89.6 158 88.8 160.2 85.6 C160.3 93.8 157.6 103.4 154.4 112 L148.2 112 C147.2 104 147.9 95.2 151.2 87.6 Z"></path><path class="bm-n" d="M150.6 113.8 C153.6 113.4 155.4 115.6 155.2 119.4 C154.9 123.4 152.6 125.8 150 125.4 C147.2 124.9 146.2 121.6 146.8 118 C147.3 115.4 148.6 114 150.6 113.8 Z"></path><path class="{{bl.bm.fessiers}}" d="M166.4 110 C170.6 113.8 175 115 179.2 115 L179.2 135.6 C176.2 140 170.4 141.2 166.2 138.2 C163 133 163.2 120.6 166.4 110 Z"></path><path class="{{bl.bm.ischios}}" d="M166.2 141 C170.2 143.6 175 143.8 178.6 141.6 C179.4 155.4 177.6 168.6 175.4 180.4 C173.4 184.6 169.4 185.6 166.2 183.2 C163 170.6 162.4 155.4 166.2 141 Z"></path><path class="bm-n" d="M166.6 185.2 C169.6 186.8 173.4 186.6 175.6 184.8 C176.4 187.6 176.2 190.6 175 192.6 C172.6 194 168.8 194 166.6 192.6 C165.6 190.2 165.8 187.4 166.6 185.2 Z"></path><path class="bm-n" d="M165.4 194.6 C169.2 193.4 174 193.6 176.6 195.6 C178.4 205.6 176.8 217.6 173.6 229 L167.4 229 C163.6 217.6 162.6 205.4 165.4 194.6 Z"></path><path class="bm-n" d="M167 231 L173.6 231 C175.2 234 175.8 237.6 175.4 241 L165.6 241 C165.2 237.6 165.6 234 167 231 Z"></path></g></svg>
+<figcaption class="bl-bml" aria-hidden="true"><span>Moins</span><i class="bm-1"></i><i class="bm-2"></i><i class="bm-3"></i><i class="bm-4"></i><i class="bm-5"></i><span>Plus de séries</span></figcaption>
+</figure>
+<div class="bl-ml">
+<sc-for list="{{bl.mus.rows}}" as="r"><div class="bl-mr" title="{{r.aria}}"><span class="bl-mn">{{r.name}}</span><span class="bl-mv">{{r.v}} <small>{{r.share}}</small></span><span class="bl-md"><sc-if value="{{r.d.has}}"><span class="{{r.d.cls}}">{{r.d.txt}}</span></sc-if></span><span class="bl-mt"><span class="bl-mb" style="{{r.bar}}"></span><sc-if value="{{r.hasTick}}"><span class="bl-mk" style="{{r.tick}}"></span></sc-if></span></div></sc-for>
+<sc-if value="{{bl.mus.hasPrev}}"><p class="muted">Séries pondérées. {{bl.mus.legPrev}}.</p></sc-if>
+</div>
+</div>
+<div class="bl-bal"><div class="bl-bb"><sc-for list="{{bl.bal.segs}}" as="s"><span class="{{s.cls}}" style="{{s.s}}"><b>{{s.l}}</b> {{s.v}}</span></sc-for></div><p class="muted">{{bl.bal.txt}}</p></div>
+<sc-if value="{{bl.mus.hasUnk}}"><p class="muted">{{bl.mus.unk}}</p></sc-if>
+</section>
+
+<section class="block card" aria-labelledby="h-bl-rep">
+<h2 id="h-bl-rep" class="bh">Répartition des séries</h2>
+<figure class="bl-radar">
+<div class="bl-rp">
+<svg viewBox="0 0 300 250" role="img" aria-label="{{bl.radar.aria}}"><sc-for list="{{bl.radar.rings}}" as="g"><polygon class="rr" points="{{g.p}}"></polygon></sc-for><sc-for list="{{bl.radar.axes}}" as="x"><line class="ra" x1="150" y1="122" x2="{{x.x}}" y2="{{x.y}}"></line></sc-for><sc-if value="{{bl.radar.hasPrev}}"><polygon class="rp" points="{{bl.radar.prev}}"></polygon></sc-if><polygon class="rc" points="{{bl.radar.cur}}"></polygon></svg>
+<div class="axl" aria-hidden="true"><sc-for list="{{bl.radar.labs}}" as="l"><span class="{{l.cls}}" style="{{l.s}}"><b>{{l.t}}</b>{{l.v}}</span></sc-for></div>
+</div>
+<figcaption class="legend-k"><span><i class="lk bl-lrc"></i>{{bl.radar.lc}}</span><sc-if value="{{bl.radar.hasPrev}}"><span><i class="lk bl-lrp"></i>{{bl.radar.lp}}</span></sc-if><span>{{bl.radar.scale}}</span></figcaption>
+</figure>
+<div class="bl-htw"><div class="bl-ht" style="{{bl.ht.style}}" role="table" aria-label="Séries par muscle et par période">
+<div class="bl-htr" role="row"><span role="columnheader" class="ht-n"><span class="sr">Muscle</span></span><sc-for list="{{bl.ht.cols}}" as="c"><span role="columnheader" class="{{c.cls}}">{{c.l}}</span></sc-for></div>
+<sc-for list="{{bl.ht.rows}}" as="r"><div class="bl-htr" role="row"><span role="rowheader" class="ht-n">{{r.name}}</span><sc-for list="{{r.cells}}" as="x"><span role="cell" class="{{x.cls}}">{{x.v}}</span></sc-for></div></sc-for>
+</div></div>
+<p class="muted">{{bl.ht.cap}}</p>
+</section>
+
+<section class="block card" aria-labelledby="h-bl-rec">
+<h2 id="h-bl-rec" class="bh">{{bl.rec.title}}</h2>
+<p class="muted">{{bl.rec.cap}}</p>
+<sc-if value="{{bl.rec.has}}"><ul class="bl-list"><sc-for list="{{bl.rec.list}}" as="r"><li><sc-if value="{{r.px.has}}"><span class="bl-px pxt {{r.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{r.px.s}}" as="q"><sc-if value="{{q.P}}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="bl-ln"><b>{{r.name}}</b><small>{{r.set}} · {{r.when}}</small></span><span class="bl-lv"><b>{{r.val}}</b><small class="bl-up">{{r.gain}}</small></span></li></sc-for></ul></sc-if>
+<sc-if value="{{bl.rec.no}}"><p class="bl-empty sm">{{bl.rec.none}}</p></sc-if>
+</section>
+
+<section class="block card" aria-labelledby="h-bl-top">
+<h2 id="h-bl-top" class="bh">Exercices les plus faits</h2>
+<p class="muted">{{bl.top.cap}}</p>
+<ul class="bl-list"><sc-for list="{{bl.top.list}}" as="x"><li><sc-if value="{{x.px.has}}"><span class="bl-px pxt {{x.px.acc}}"><svg class="px" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><sc-for list="{{x.px.s}}" as="q"><sc-if value="{{q.P}}"><polyline class="{{q.c}}" points="{{q.p}}"></polyline></sc-if><sc-if value="{{q.G}}"><polygon class="{{q.c}}" points="{{q.p}}"></polygon></sc-if><sc-if value="{{q.C}}"><circle class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" r="{{q.r}}"></circle></sc-if><sc-if value="{{q.R}}"><rect class="{{q.c}}" x="{{q.x}}" y="{{q.y}}" width="{{q.w}}" height="{{q.h}}" rx="{{q.rx}}" transform="{{q.tf}}"></rect></sc-if><sc-if value="{{q.E}}"><ellipse class="{{q.c}}" cx="{{q.cx}}" cy="{{q.cy}}" rx="{{q.ex}}" ry="{{q.ey}}" transform="{{q.tf}}"></ellipse></sc-if><sc-if value="{{q.D}}"><path class="{{q.c}}" d="{{q.d}}"></path></sc-if></sc-for></svg></span></sc-if><span class="bl-ln"><b>{{x.name}}</b><small>{{x.sub}}</small><span class="bl-tt"><span class="bl-tb" style="{{x.bar}}"></span></span></span><span class="bl-lv"><b>{{x.v}}</b><small>séries</small></span></li></sc-for></ul>
+</section>
+
+<sc-if value="{{bl.hasDays}}">
+<section class="block card bl-wide" aria-labelledby="h-bl-days">
+<h2 id="h-bl-days" class="bh">Jour par jour</h2>
+<ol class="bl-days"><sc-for list="{{bl.days}}" as="d"><li id="{{d.id}}" tabIndex="-1" class="bl-day"><span class="bl-dd"><small>{{d.wd}}</small><b>{{d.n}}</b><small>{{d.mon}}</small></span><span class="bl-db"><span class="bl-dh"><span class="{{d.spCls}}">{{d.spL}}</span><b>{{d.t}}</b><sc-if value="{{d.hasPr}}"><span class="bl-prb">{{d.pr}}</span></sc-if></span><span class="bl-dm">{{d.meta}}</span><span class="bl-dx">{{d.exs}}</span></span></li></sc-for></ol>
+</section>
+</sc-if>
+
+<sc-if value="{{bl.isAll}}">
+<section class="block card" aria-labelledby="h-bl-mil">
+<h2 id="h-bl-mil" class="bh">Repères</h2>
+<dl class="bl-miles"><sc-for list="{{bl.miles}}" as="m"><div class="bl-mi"><dt>{{m.k}}</dt><dd><b>{{m.v}}</b><span>{{m.d}}</span></dd></div></sc-for></dl>
+</section>
+</sc-if>
+
+<sc-if value="{{bl.hasHab}}">
+<section class="block card" aria-labelledby="h-bl-hab">
+<h2 id="h-bl-hab" class="bh">Habitudes</h2>
+<figure class="bl-wd">
+<div class="bl-wdb"><sc-for list="{{bl.hab.wd}}" as="w"><span class="{{w.cls}}" title="{{w.aria}}"><span class="hb-t"><span class="hb-b" style="{{w.h}}"><em>{{w.v}}</em></span></span><span class="hb-l">{{w.l}}</span></span></sc-for></div>
+<figcaption class="muted">Séances par jour de la semaine</figcaption>
+</figure>
+<div class="readouts">
+<div class="readout"><span class="ro-v bl-rov">{{bl.hab.start}}</span><span class="ro-l">{{bl.hab.startL}}</span></div>
+<div class="readout"><span class="ro-v bl-rov">{{bl.hab.dens}}</span><span class="ro-l">{{bl.hab.densL}}</span></div>
+</div>
+<ul class="bl-hl"><sc-for list="{{bl.hab.slots}}" as="s"><li><span>{{s.l}}</span><b>{{s.v}}</b></li></sc-for></ul>
+<p class="bh3">Durée moyenne par split</p>
+<ul class="bl-hl"><sc-for list="{{bl.hab.durs}}" as="s"><li><span class="{{s.cls}}">{{s.l}}</span><span class="muted">{{s.n}}</span><b>{{s.v}}</b></li></sc-for></ul>
+</section>
+</sc-if>
+</div>
+<p class="muted bl-note">{{bl.note}}</p>
+</sc-if>
+</section>
+</sc-if>
+
 <!-- ============ CORPS ============ -->
 <sc-if value="{{isBody}}">
 <section class="view v-narrow" aria-labelledby="h-body">
@@ -536,6 +695,7 @@
 <nav class="botnav" aria-label="Navigation principale">
 <button type="button" class="{{nav.sx}}" aria-current="{{navCur.sx}}" onClick="{{go.sx}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"></path></svg><span>Séance</span></button>
 <button type="button" class="{{nav.progr}}" aria-current="{{navCur.progr}}" onClick="{{go.progr}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17l5.5-5.5 4 4 7.5-7.5"></path><path d="M15 8h5.5v5.5"></path></svg><span>Progression</span></button>
+<button type="button" class="{{nav.bilan}}" aria-current="{{navCur.bilan}}" onClick="{{go.bilan}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3.5"></rect><path d="M3.5 9.5h17M8 3v3M16 3v3"></path><path d="M8 16.5v-2.5M12 16.5v-4.5M16 16.5v-3"></path></svg><span>Bilan</span></button>
 <button type="button" class="{{nav.body}}" aria-current="{{navCur.body}}" onClick="{{go.body}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"></rect><path d="M8 10a5.5 5.5 0 018 0"></path><path d="M12 10l1.5-2"></path></svg><span>Corps</span></button>
 <button type="button" class="{{nav.guide}}" aria-current="{{navCur.guide}}" onClick="{{go.guide}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5.2 7.9 4.5 4 4.5v13c3.9 0 6.3.7 8 2 1.7-1.3 4.1-2 8-2v-13c-3.9 0-6.3.7-8 2z"></path><path d="M12 6.5v13"></path></svg><span>Guide</span></button>
 </nav>
@@ -581,7 +741,7 @@
 const S1_DEFAULT = "2026-10-05";
 const BW0 = 76;
 const LS_KEY = "pp12-trajectoire-v1";
-const PERSIST = ["theme","s1","weigh","meas","check","armC0","protKg","progTab","gTab","seenS","cSplit","cEx","ep","pr","xSel","range","selS"];
+const PERSIST = ["theme","s1","weigh","meas","check","armC0","protKg","progTab","gTab","seenS","cSplit","cEx","ep","pr","xSel","range","selS","bView","bMet"];
 const UPD_UTC = [13,55]; /* import Hevy quotidien : tâche planifiée à 20 h 52, heure de Jakarta */
 const MONTHS = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
 const WD = ["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
@@ -1303,6 +1463,8 @@ const MMAP = {
  "Tirage Poulie Haute Unilatéral":{dos:1,biceps:.5},"Tirage Banc Inverse Poulie Haute":{dos:1,biceps:.5},"Tirage Corde Bras Tendus":{dos:1},
  "Curl Marteau (Haltère)":{biceps:1},"Curl Marteau (Poulie)":{biceps:1},"Curl Biceps (Poulie)":{biceps:1},"Curl derrière le Dos (Poulie)":{biceps:1},
  "Shrug (Haltère)":{},
+ "Triceps Dip":{triceps:1,pecs:.5},"Écarte Incline Poulie":{pecs:1},"Extension Triceps Au Dessus De La Tête Corde":{triceps:1},"Incline Bench Press (Dumbbell)":{pecs:1,epaules:.5,triceps:.5},"Overhead Press (Smith Machine)":{epaules:1,triceps:.5},
+ "Bicep Curl (Dumbbell)":{biceps:1},"Seated Incline Curl (Dumbbell)":{biceps:1},"Chin Up (Weighted)":{dos:1,biceps:.5},"Tirage Banc Inverse Poulie Haute Double Prise":{dos:1,biceps:.5},"Face Pull":{epaules:1,dos:.5},"Romanian Deadlift (Smith Machine)":{ischios:1,fessiers:.75},
  "Squat (Barbell)":{quadriceps:1,fessiers:.5},"Romanian Deadlift (Dumbbell)":{ischios:1,fessiers:.75},"Fente Bulgare":{quadriceps:1,fessiers:.5},"Leg Press Horizontal (Machine)":{quadriceps:1,fessiers:.3},"Single Leg Glute Bridge":{fessiers:1,ischios:.3},"Leg Extension (Machine)":{quadriceps:1}
 };
 function dot(t){ return /\.$/.test(t)?t:t+"."; }
@@ -1363,8 +1525,82 @@ function gProfile(cs){ const g2=[],g3=[];
  const m2=median(g2),m3=median(g3);
  return [1,m2==null?0.95:clamp(m2,0.75,1),m3==null?0.9:clamp(m3,0.75,1)]; }
 
+/* ===== Bilan : séances agrégées par semaine, par mois et depuis le début ===== */
+const MONTHS_L = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const WD_S = ["L","M","M","J","V","S","D"];
+const WD_L = ["lundi","mardi","mercredi","jeudi","vendredi","samedi","dimanche"];
+const BL_MET = [["n","Séances"],["dur","Durée"],["vol","Volume"],["sets","Séries"],["reps","Reps"]];
+const SP_NAME = {push:"Push",pull:"Pull",legs:"Jambes",other:"Autre"};
+const BL_PUSH = ["pecs","epaules","triceps"], BL_PULL = ["dos","biceps"], BL_LEGS = ["quadriceps","ischios","fessiers"];
+function cap1(t){ return t?t.charAt(0).toUpperCase()+t.slice(1):""; }
+function monthKey(dn){ const d=new Date(dn*864e5); return d.getUTCFullYear()*12+d.getUTCMonth(); }
+function monthStart(k){ return dnum(Math.floor(k/12),k%12,1); }
+function monthEnd(k){ return dnum(Math.floor((k+1)/12),(k+1)%12,1)-1; }
+function monthName(k,withYear){ return MONTHS_L[k%12]+(withYear?" "+Math.floor(k/12):""); }
+function wdMon(dn){ return (new Date(dn*864e5).getUTCDay()+6)%7; }
+function durTxt(min){ if(min==null||!isFinite(min)) return ""; min=Math.round(min); const h=Math.floor(min/60),m=min%60; return h?h+NB+"h"+(m?NB+String(m).padStart(2,"0"):""):m+NB+"min"; }
+function volTxt(kg){ if(kg==null||!isFinite(kg)) return ""; return Math.abs(kg)>=10000?fmt(kg/1000,1)+NB+"t":fmtInt(kg)+NB+"kg"; }
+function setsTxt1(v){ return Math.abs(v-Math.round(v))<0.05?String(Math.round(v)):fmt(v,1); }
+function hourTxt(h){ if(h==null||!isFinite(h)) return ""; let m=Math.round(h*60); const hh=Math.floor(m/60)%24; m=m%60; return hh+NB+"h"+NB+String(m).padStart(2,"0"); }
+function plural(n,one,many){ return n+NB+(Math.abs(n)>=2?(many||one+"s"):one); }
+/* Unité d'affichage d'un exercice : kg, plaques ou poids de corps. */
+function unitOf(h){ const id=H2X[h]; return id?ALLX[id].u:(isPdcH(h)?"pdc":"kg"); }
+function shortName(h){ const id=H2X[h]; return id?ALLX[id].n:h; }
+function e1Txt(h,v){ return fmt1(v)+(unitOf(h)==="pl"?NB+"pl.":NB+"kg"); }
+/* Variation affichée en valeur absolue, couleur selon le sens (neutre sous 1 %). */
+function blDelta(a,b,txt){
+ if(b==null||!isFinite(b)||a==null||!isFinite(a)) return {has:false,txt:"",cls:"dl dl-none"};
+ if(!b&&!a) return {has:true,txt:"=",cls:"dl dl-eq"};
+ const eq=b?Math.abs(a/b-1)<0.01:false;
+ return {has:true,txt:txt,cls:"dl "+(eq||a===b?"dl-eq":a>b?"dl-up":"dl-dn")};
+}
+/* Socle : une ligne par séance (durée, séries, reps, volume, séries par muscle) et les records de 1RM estimé. */
+function blBase(J,byH){
+ const xs=new Map();
+ Object.keys(byH).forEach(function(h){ byH[h].forEach(function(o){ xs.set(o.x,o); }); });
+ const S=J.map(function(s){
+  const a=Date.parse(s.s+":00Z"),b=s.e?Date.parse(s.e+":00Z"):NaN; let dur=(b-a)/60000; if(!(dur>0&&dur<360)) dur=null;
+  const mus={}; MUSCLES.forEach(function(m){ mus[m[0]]=0; });
+  let sets=0,reps=0,vol=0;
+  s.ex.forEach(function(x){ let n=0; x.sets.forEach(function(z){ if(z.r>=1){ n++; reps+=z.r; } }); sets+=n;
+   const o=xs.get(x); if(o) vol+=o.vol;
+   const mm=MMAP[x.h]; if(mm) Object.keys(mm).forEach(function(k){ mus[k]+=mm[k]*n; }); });
+  return {s:s,dn:s.dn,sp:s.sp,t:s.t,hr:s.hr*24,dur:dur,sets:sets,reps:reps,vol:vol,mus:mus,prs:[]};
+ });
+ const byS=new Map(); S.forEach(function(o){ byS.set(o.s,o); });
+ const best={},first={},seen={};
+ Object.keys(byH).forEach(function(h){ let run=null;
+  byH[h].forEach(function(o){ if(seen[h]==null) seen[h]=o.dn;
+   if(o.q||!o.best||o.best.e1==null) return; const e=o.best.e1;
+   if(first[h]==null) first[h]={e1:e,dn:o.dn,w:o.best.w,r:o.best.r};
+   if(run!=null&&e>run.e1+0.05){ const so=byS.get(o.s); if(so) so.prs.push({h:h,e1:e,prev:run.e1,prevDn:run.dn,w:o.best.w,r:o.best.r,dn:o.dn}); }
+   if(run==null||e>run.e1) run={e1:e,dn:o.dn,w:o.best.w,r:o.best.r}; });
+  if(run) best[h]=run; });
+ return {S:S,best:best,first:first,seen:seen};
+}
+function blAgg(S,a,b){
+ const o={n:0,dur:0,durN:0,vol:0,sets:0,reps:0,prs:[],days:{},mus:{},sp:{push:0,pull:0,legs:0,other:0},list:[],hrs:[]};
+ MUSCLES.forEach(function(m){ o.mus[m[0]]=0; });
+ S.forEach(function(x){ if(x.dn<a||x.dn>b) return;
+  o.n++; if(x.dur!=null){ o.dur+=x.dur; o.durN++; } o.vol+=x.vol; o.sets+=x.sets; o.reps+=x.reps; o.prs=o.prs.concat(x.prs);
+  (o.days[x.dn]=o.days[x.dn]||[]).push(x); Object.keys(x.mus).forEach(function(k){ o.mus[k]+=x.mus[k]; });
+  o.sp[x.sp]=(o.sp[x.sp]||0)+1; o.list.push(x); o.hrs.push(x.hr); });
+ o.active=Object.keys(o.days).length;
+ o.musT=MUSCLES.reduce(function(t,m){ return t+o.mus[m[0]]; },0);
+ return o;
+}
+function blMet(o,k){ return k==="n"?o.n:k==="dur"?o.dur:k==="vol"?o.vol:k==="sets"?o.sets:o.reps; }
+/* Semaines d'affilée avec au moins une séance, en semaines du programme (lundi au dimanche). */
+function blStreak(S,s1n,refW,grace){
+ const wk={}; S.forEach(function(x){ wk[weekOf(x.dn,s1n)]=1; });
+ let w=wk[refW]?refW:(grace?refW-1:null),cur=0; while(w!=null&&wk[w]){ cur++; w--; }
+ const ks=Object.keys(wk).map(Number).sort(function(a,b){ return a-b; });
+ let best=0,run=0,prev=null,bestEnd=null; ks.forEach(function(k){ run=(prev!=null&&k===prev+1)?run+1:1; if(run>best){ best=run; bestEnd=k; } prev=k; });
+ return {cur:cur,best:best,bestEnd:bestEnd};
+}
+
 /* ===== Composant ===== */
-const VIEWS = ["sx","progr","body","guide"];
+const VIEWS = ["sx","progr","bilan","body","guide"];
 class Component extends DCLogic {
  constructor(p){
   super(p);
@@ -1382,7 +1618,7 @@ class Component extends DCLogic {
   try{ base.vw=window.innerWidth||390; }catch(e){ base.vw=390; }
   this.state=base;
  }
- defaults(){ return {view:"sx",theme:"auto",s1:S1_DEFAULT,weigh:[{d:"2026-09-22",kg:76}],meas:[{d:"2026-09-22",f:{poids:"76"}}],check:{},armC0:"",protKg:"",progTab:"dash",gTab:"prog",dView:"grid",sxSp:null,anaMore:false,seenS:"",cSplit:"all",cEx:"all",ep:{w:"60",r:"10"},pr:{o:"81,5",r:"5",rir:"2",inc:"2,5"},xSel:"couche",range:"recent",selS:{},hov:null,wDate:"",wKg:"",wMsg:"",mDate:"",mDraft:{},mMsg:"",sheet:null,refFocus:null,confirmWipe:false,vw:390}; }
+ defaults(){ return {view:"sx",theme:"auto",s1:S1_DEFAULT,weigh:[{d:"2026-09-22",kg:76}],meas:[{d:"2026-09-22",f:{poids:"76"}}],check:{},armC0:"",protKg:"",progTab:"dash",gTab:"prog",dView:"grid",sxSp:null,anaMore:false,seenS:"",cSplit:"all",cEx:"all",ep:{w:"60",r:"10"},pr:{o:"81,5",r:"5",rir:"2",inc:"2,5"},xSel:"couche",range:"recent",selS:{},hov:null,wDate:"",wKg:"",wMsg:"",mDate:"",mDraft:{},mMsg:"",sheet:null,refFocus:null,confirmWipe:false,vw:390,bView:"month",bMet:"n",bW:null,bM:null,blJump:null}; }
  save(){ if(!this.store) return; try{ const o={}; const st=this.state; PERSIST.forEach(function(k){ o[k]=st[k]; }); this.store.setItem(LS_KEY,JSON.stringify(o)); }catch(e){} }
  set(patch){ this.setState(patch,()=>this.save()); }
  componentDidMount(){
@@ -1442,9 +1678,10 @@ class Component extends DCLogic {
    tipRIR:tipF("RIR"),tipDP:tipF("double progression"),tipAll:tipF("allègement"),tip1RM:tipF("1RM"),
    hdr:{wk:"S"+w,dates:weekRange(w,s1n),isDeload:realW===7,hasTag:!!tag,tag:tag},
    fresh:this.vFresh(c),
-   isSx:v==="sx",isProgr:v==="progr",isBody:v==="body",isGuide:v==="guide",
+   isSx:v==="sx",isProgr:v==="progr",isBilan:v==="bilan",isBody:v==="body",isGuide:v==="guide",
    sx:v==="sx"?this.vSeance(c):{},
    progr:v==="progr"?this.vProgr(c):{},
+   bl:v==="bilan"?this.vBilan(c):{},
    body:v==="body"?this.vBody(c):{},
    guide:v==="guide"?this.vGuide(c):{},
    sheet:this.vSheet(c)
@@ -2138,6 +2375,262 @@ class Component extends DCLogic {
   };
  }
 
+ /* ----- Bilan : semaine, mois, depuis le début ----- */
+ blB(){ this.ana(); const k=this._A; if(this._B&&this._B.k===k) return this._B.v; const v=blBase(this.journal(),k.byH); this._B={k:k,v:v}; return v; }
+ vBilan(c){
+  const st=this.state,B=this.blB(),S=B.S,s1n=c.s1n;
+  const sg=(on,fn)=>({on:on,cls:on?"on":"",pick:fn});
+  const mode=["week","month","all"].indexOf(st.bView)>=0?st.bView:"month";
+  const met=BL_MET.some(function(m){ return m[0]===st.bMet; })?st.bMet:"n";
+  const o={mW:sg(mode==="week",()=>this.set({bView:"week"})),mM:sg(mode==="month",()=>this.set({bView:"month"})),mA:sg(mode==="all",()=>this.set({bView:"all"})),
+   isWeek:mode==="week",isMonth:mode==="month",isAll:mode==="all"};
+  if(!S.length){ o.has=false; o.noData=true; o.empty="Aucune séance Hevy importée pour l'instant."; o.title="Bilan"; o.range=""; o.sub=""; o.prev={on:false,off:false}; o.next={on:false,off:false}; return o; }
+  const wl=function(w){ return "S"+wkTxt(w); };
+  const firstDn=S[0].dn,lastDn=S[S.length-1].dn,dth=isoToDnum(DATA_THROUGH);
+  const thr=Math.max(isFinite(dth)?dth:lastDn,lastDn),nowN=Math.max(c.todayN,thr);
+  const sgnN=function(n,f){ return (n>0?"+":n<0?"−":"")+f(Math.abs(n)); };
+  const intF=function(n){ return fmtInt(n); };
+  /* --- Période choisie et période de comparaison --- */
+  let a,b,pa,pb,key=null,minK=null,maxK=null,prevName="",prevShort="",unitName="";
+  if(mode==="week"){ minK=weekOf(firstDn,s1n); maxK=weekOf(nowN,s1n); key=clamp(st.bW!=null?st.bW:weekOf(lastDn,s1n),minK,maxK);
+   a=weekStart(key,s1n); b=a+6; pa=a-7; pb=a-1; prevName=wl(key-1); prevShort="en "+wl(key-1); unitName="semaine";
+   o.title=wl(key); o.range=weekRange(key,s1n); }
+  else if(mode==="month"){ minK=monthKey(firstDn); maxK=monthKey(nowN); key=clamp(st.bM!=null?st.bM:monthKey(lastDn),minK,maxK);
+   a=monthStart(key); b=monthEnd(key); pa=monthStart(key-1); pb=monthEnd(key-1);
+   const sameY=Math.floor((key-1)/12)===Math.floor(key/12);
+   prevName=monthName(key-1,!sameY); prevShort="en "+MONTHS[(key-1)%12]; unitName="mois";
+   o.title=cap1(monthName(key,false)); o.range=String(Math.floor(key/12)); }
+  else { a=firstDn; b=thr; o.title="Depuis le début"; o.range=dLabel(firstDn,true)+" au "+dLabel(thr,true); }
+  const inProg=mode!=="all"&&b>thr,fut=mode!=="all"&&a>thr,len=b-a+1,elapsed=clamp(thr-a+1,0,len);
+  const cb=Math.min(b,thr),pbC=inProg?Math.min(pb,pa+elapsed-1):pb;
+  const cur=blAgg(S,a,cb),hasPrev=mode!=="all"&&!fut&&pbC>=firstDn&&pbC>=pa;
+  const P=hasPrev?blAgg(S,pa,pbC):null;
+  const nWeeks=Math.max(1,Math.round((thr-firstDn+1)/7*10)/10);
+  o.hasStep=mode!=="all";
+  if(o.hasStep){
+   const step=(d)=>()=>{ if(mode==="week") this.setState({bW:key+d}); else this.setState({bM:key+d}); };
+   const nm=(k)=>mode==="week"?wl(k):cap1(monthName(k,true));
+   o.prev={on:key>minK,off:!(key>minK),go:step(-1),aria:"Période précédente"+(key>minK?" : "+nm(key-1):"")};
+   o.next={on:key<maxK,off:!(key<maxK),go:step(1),aria:"Période suivante"+(key<maxK?" : "+nm(key+1):"")};
+  } else { o.prev={on:false,off:false}; o.next={on:false,off:false}; }
+  const elTxt=mode==="week"?(elapsed>=7?"":WD_L[0]+" à "+WD_L[elapsed-1]):"du 1er au "+elapsed;
+  o.sub=mode==="all"?plural(cur.n,"séance")+" en "+fmt(nWeeks,1)+NB+"semaines":
+   fut?"Pas encore de séance importée (Hevy au "+dLabel(thr)+")":
+   inProg?"En cours : jour "+elapsed+" sur "+len+", Hevy au "+dLabel(thr):(mode==="week"?"Semaine terminée":"Mois terminé");
+  o.isProg=inProg; o.cmpTxt=hasPrev?"Variations vs "+prevName+(inProg?", au même stade ("+elTxt+")":"")+".":(mode==="all"?"Totaux depuis la première séance importée.":"");
+  o.has=cur.n>0; o.noData=!o.has;
+  o.empty=fut?dot("Aucune séance importée pour cette "+(mode==="week"?"semaine":"période")+" : données Hevy jusqu'au "+dLabel(thr)):"Aucune séance sur cette période.";
+  /* --- Chiffres clés --- */
+  const prEx={}; cur.prs.forEach(function(p){ const q=prEx[p.h]; if(!q||p.e1>q.e1) prEx[p.h]={h:p.h,e1:p.e1,w:p.w,r:p.r,dn:p.dn,prev:q?Math.min(q.prev,p.prev):p.prev}; else q.prev=Math.min(q.prev,p.prev); });
+  const nPR=Object.keys(prEx).length,pPR=P?Object.keys(P.prs.reduce(function(m,p){ m[p.h]=1; return m; },{})).length:null;
+  const vSplit=function(kg){ return Math.abs(kg)>=10000?{v:fmt(kg/1000,1),u:"t"}:{v:fmtInt(kg),u:"kg"}; };
+  const vs=vSplit(cur.vol);
+  const D=function(x,y,f){ return P?blDelta(x,y,sgnN(x-y,f)):{has:false,txt:"",cls:"dl dl-none"}; };
+  const avgW=function(x,d){ return fmt(x/nWeeks,d==null?1:d); };
+  o.kpis=[
+   {l:"Séances",v:String(cur.n),u:"",d:D(cur.n,P&&P.n,intF),sub:mode==="all"?avgW(cur.n)+" par semaine":P?P.n+" "+prevShort:plural(cur.active,"jour")+" actif"+(cur.active>1?"s":"")},
+   {l:"Durée",v:durTxt(cur.dur),u:"",d:D(cur.dur,P&&P.dur,durTxt),sub:cur.durN?"moy. "+durTxt(cur.dur/cur.durN)+" par séance":""},
+   {l:"Volume",v:vs.v,u:vs.u,d:D(cur.vol,P&&P.vol,volTxt),sub:cur.n?"moy. "+volTxt(cur.vol/cur.n)+" par séance":""},
+   {l:"Séries",v:fmtInt(cur.sets),u:"",d:D(cur.sets,P&&P.sets,intF),sub:cur.n?fmt(cur.sets/cur.n,1)+" par séance":""},
+   {l:"Reps",v:fmtInt(cur.reps),u:"",d:D(cur.reps,P&&P.reps,intF),sub:cur.sets?fmt(cur.reps/cur.sets,1)+" par série":""},
+   {l:"Records",v:String(nPR),u:"",d:P?blDelta(nPR,pPR,sgnN(nPR-pPR,intF)):{has:false,txt:"",cls:"dl dl-none"},sub:nPR?"exercice"+(nPR>1?"s":"")+" au 1RM battu":"aucun 1RM battu"}
+  ];
+  o.kpis.forEach(function(k){ k.hasU=!!k.u; });
+  /* --- Graphique par période --- */
+  const pers=[];
+  if(mode==="month"){ const k1=monthKey(nowN),k0=Math.min(monthKey(firstDn),k1-5); for(let k=k0;k<=k1;k++) pers.push({k:k,a:monthStart(k),b:monthEnd(k),lab:MONTHS[k%12],name:cap1(monthName(k,true))}); }
+  else { const w0=weekOf(firstDn,s1n),w1=weekOf(nowN,s1n); for(let w=w0;w<=w1;w++) pers.push({k:w,a:weekStart(w,s1n),b:weekStart(w,s1n)+6,lab:wkTxt(w),name:wl(w)+", "+weekRange(w,s1n)}); }
+  pers.forEach(function(p){ p.ag=blAgg(S,p.a,Math.min(p.b,thr)); p.v=blMet(p.ag,met); p.fut=p.a>thr; p.prog=p.b>thr&&!p.fut; p.pre=p.b<firstDn; });
+  const big=met==="vol"&&Math.max.apply(null,pers.map(function(p){ return p.v; }))>=10000;
+  const scale=met==="dur"?1/60:met==="vol"&&big?1/1000:1;
+  const unitL={n:"séances",dur:"heures",vol:big?"tonnes":"kg",sets:"séries",reps:"reps"}[met];
+  const fmtV=function(v){ return met==="dur"?durTxt(v):met==="vol"?volTxt(v):fmtInt(v); };
+  const fmtA=function(v){ return met==="n"?fmt(v,1):fmtV(v); };
+  const vmax=Math.max.apply(null,pers.map(function(p){ return p.v*scale; }).concat([met==="n"?4:1]));
+  const nice=function(raw){ const e=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/e; return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e; };
+  const stp=nice(vmax/3),top=Math.ceil(vmax/stp-1e-9)*stp;
+  const done=pers.filter(function(p){ return !p.prog&&!p.fut&&!p.pre&&firstDn-p.a<=2; });
+  const avgV=done.length?done.reduce(function(t,p){ return t+p.v; },0)/done.length:null;
+  const tdec=Math.abs(stp-Math.round(stp))>1e-9?1:0,ticks=[]; for(let i=0;i*stp<=top+1e-9;i++) ticks.push({s:"bottom: "+(i*stp/top*100).toFixed(2)+"%",l:fmt(i*stp,tdec)});
+  const rankOf=function(p){ return done.filter(function(q){ return q.v>p.v; }).length+1; };
+  o.ch={tabs:BL_MET.map((m)=>({label:m[1],on:m[0]===met,cls:m[0]===met?"on":"",pick:()=>this.set({bMet:m[0]})})),unit:unitL,ticks:ticks,
+   hasAvg:avgV!=null,avg:"bottom: "+(avgV!=null?(avgV*scale/top*100).toFixed(2):0)+"%",avgL:avgV!=null?"moy. "+fmtA(avgV):"",
+   bars:pers.map((p)=>{ const on=mode!=="all"&&p.k===key,h=p.v*scale/top*100;
+    return {h:"height: "+(p.v?Math.max(h,1.5):0).toFixed(2)+"%",cls:"bl-bar"+(on?" on":"")+(p.prog?" prog":"")+(p.fut?" fut":"")+(!p.v?" zero":""),lab:p.lab,
+     val:on||(mode==="all"&&p.v===Math.max.apply(null,pers.map(function(q){ return q.v; }))&&p.v>0)?fmtV(p.v):"",
+     aria:p.name+" : "+fmtV(p.v)+" "+(met==="n"?(p.v>1?"séances":"séance"):met==="sets"?"séries":met==="reps"?"reps":"")+(p.prog?", en cours":"")+(on?", période affichée":""),
+     pick:()=>{ if(mode==="all") this.set({bView:"week",bW:p.k}); else if(mode==="week") this.setState({bW:p.k}); else this.setState({bM:p.k}); }}; }),
+   xlab:mode==="month"?"mois":"semaine du programme",
+   tip:mode==="all"?"Touche une barre pour ouvrir la semaine.":"Touche une barre pour afficher la période."};
+  const selP=pers.find(function(p){ return p.k===key; });
+  const best=done.slice().sort(function(x,y){ return y.v-x.v; })[0];
+  let rd="";
+  if(mode==="all"){ if(avgV!=null) rd="Moyenne "+fmtA(avgV)+" par semaine terminée"+(best?", record "+best.name.split(",")[0]+" avec "+fmtV(best.v):"")+"."; }
+  else if(selP&&selP.v){ rd=o.title+" : "+fmtV(selP.v)+(selP.prog?" à ce stade, période en cours":", "+(rankOf(selP)===1?"meilleur":rankOf(selP)+"e")+" total sur "+done.length+" "+(mode==="week"?"semaines":"mois")+" terminés")+(avgV!=null?" (moyenne "+fmtA(avgV)+")":"")+"."; }
+  o.ch.read=rd;
+  /* --- Calendrier --- */
+  const spCls=function(ss){ if(!ss||!ss.length) return ""; const sp={}; ss.forEach(function(x){ sp[x.sp]=1; }); const k=Object.keys(sp); return k.length>1?"d-multi":"d-"+k[0]; };
+  const jump=(dn)=>()=>{ this._scrollId="bl-j-"+dn; this.setState({blJump:dn}); };
+  const dayCell=(dn,inside)=>{ const ss=cur.days[dn]||[],has=inside&&ss.length>0;
+   return {n:inside?String(new Date(dn*864e5).getUTCDate()):"",has:has,no:!has,cls:"bl-d"+(inside?"":" out")+(has?" on "+spCls(ss):"")+(dn===c.todayN&&inside?" today":"")+(inside&&dn>thr?" fut":""),
+    aria:dLabelW(dn)+(has?" : "+ss.map(function(x){ return x.t; }).join(", "):dn>thr?" : pas encore importé":" : repos"),pick:has?jump(dn):null}; };
+  o.cal={hd:WD_S.map(function(t,i){ return {t:t,full:WD_L[i]}; })};
+  if(mode==="month"){
+   const w0=weekOf(a,s1n),w1=weekOf(b,s1n),rows=[];
+   for(let w=w0;w<=w1;w++){ const ws=weekStart(w,s1n),days=[]; for(let i=0;i<7;i++){ const dn=ws+i; days.push(dayCell(dn,dn>=a&&dn<=b)); }
+    rows.push({wl:wl(w),go:()=>this.set({bView:"week",bW:w}),aria:"Ouvrir la semaine "+wl(w),days:days}); }
+   o.cal.rows=rows;
+  }
+  if(mode==="week"){
+   o.cal.strip=[0,1,2,3,4,5,6].map((i)=>{ const dn=a+i,ss=cur.days[dn]||[],cell=dayCell(dn,true);
+    return Object.assign(cell,{wd:WD[(i+1)%7],t:ss.map(function(x){ return x.t.replace(/\//g,"/\u200b"); }).join(" + "),dur:ss.length?durTxt(ss.reduce(function(t,x){ return t+(x.dur||0); },0)):(dn>thr?"":"Repos")}); });
+  }
+  if(mode==="all"){
+   const cols=pers.map(function(p){ const cells=[]; for(let i=0;i<7;i++){ const dn=p.a+i,ss=cur.days[dn]||[]; cells.push({cls:"hm"+(ss.length?" on "+spCls(ss):"")+(dn<firstDn||dn>thr?" fut":"")}); }
+    const m=monthKey(p.a+6),pm=monthKey(p.a-1);
+    return {lab:p.lab,mon:m!==pm?MONTHS[m%12]:"",cells:cells}; });
+   o.cal.cols=cols; o.cal.hmStyle="--n: "+cols.length;
+   o.cal.hmAria="Calendrier de toutes les semaines depuis "+dLabel(firstDn,true)+" : "+plural(cur.n,"séance")+" sur "+plural(cur.active,"jour")+".";
+  }
+  const refDn=mode==="all"?nowN:Math.min(b,nowN),refW=weekOf(refDn,s1n),grace=weekStart(refW,s1n)+6>thr;
+  const sk=blStreak(S.filter(function(x){ return x.dn<=Math.min(refDn,thr); }),s1n,refW,grace),skAll=blStreak(S,s1n,refW,grace);
+  const skCur=sk.cur; sk.best=skAll.best; sk.bestEnd=skAll.bestEnd;
+  o.streak={v:String(skCur),l:(skCur>1?"semaines":"semaine")+" d'affilée avec au moins une séance"+(mode==="all"||inProg?"":" à la fin de la période"),best:"Record : "+plural(sk.best,"semaine")+(sk.bestEnd!=null?", jusqu'à "+wl(sk.bestEnd):""),
+   act:mode==="all"?plural(cur.active,"jour")+" d'entraînement sur "+(thr-firstDn+1):plural(cur.active,"jour")+" d'entraînement sur "+(inProg?elapsed+" écoulés":len)};
+  /* --- Muscles --- */
+  const mv=function(ag,k){ return ag?ag.mus[k]:0; };
+  const RC=mode==="all"?blAgg(S,Math.max(firstDn,weekStart(weekOf(thr,s1n),s1n)-21),thr):P;
+  const cmx=Math.max.apply(null,MUSCLES.map(function(m){ return cur.mus[m[0]]; }).concat([0.0001]));
+  const rmx=Math.max(cmx,P?Math.max.apply(null,MUSCLES.map(function(m){ return P.mus[m[0]]; })):0);
+  const rows=MUSCLES.map(function(m){ const v=cur.mus[m[0]],pv=P?P.mus[m[0]]:null;
+   return {k:m[0],_v:v,name:m[1],v:setsTxt1(v),share:cur.musT?Math.round(v/cur.musT*100)+NB+"%":"",bar:"width: "+(v/rmx*100).toFixed(1)+"%",hasTick:pv!=null,tick:"left: "+((pv||0)/rmx*100).toFixed(1)+"%",
+    d:P?blDelta(v,pv,sgnN(v-pv,setsTxt1)):{has:false,txt:"",cls:"dl dl-none"},
+    aria:m[1]+" : "+setsTxt1(v)+" séries"+(pv!=null?", "+setsTxt1(pv)+" "+prevShort:"")}; }).sort(function(x,y){ return y._v-x._v; });
+  const lvl=function(v){ return v<=0?0:Math.min(5,1+Math.floor(4.999*v/cmx)); };
+  o.bm={}; MUSCLES.forEach(function(m){ o.bm[m[0]]="bm-"+lvl(cur.mus[m[0]]); });
+  o.bmAria="Muscles travaillés, du plus au moins sollicité : "+rows.filter(function(r){ return r._v>0; }).map(function(r){ return r.name+" "+r.v+" séries"; }).join(", ")+".";
+  o.mus={rows:rows,hasPrev:!!P,legPrev:P?"Trait : "+prevName+(inProg?" au même stade":""):"",unk:""};
+  const unk={}; cur.list.forEach(function(x){ x.s.ex.forEach(function(e){ if(!MMAP[e.h]) unk[shortName(e.h)]=1; }); });
+  o.mus.hasUnk=Object.keys(unk).length>0; o.mus.unk="Non comptés : "+Object.keys(unk).join(", ")+".";
+  const grp=function(ag,ks){ return ks.reduce(function(t,k){ return t+mv(ag,k); },0); };
+  const gp=grp(cur,BL_PUSH),gl=grp(cur,BL_PULL),gg=grp(cur,BL_LEGS),gt=gp+gl+gg||1;
+  const ratio=function(ag){ const p=grp(ag,BL_PUSH); return p?grp(ag,BL_PULL)/p:null; };
+  const rc=ratio(cur),rp=P?ratio(P):null;
+  o.bal={segs:[{l:"Poussée",cls:"bs bs-push",v:Math.round(gp/gt*100)+NB+"%",s:"flex-grow: "+gp.toFixed(2)},{l:"Tirage",cls:"bs bs-pull",v:Math.round(gl/gt*100)+NB+"%",s:"flex-grow: "+gl.toFixed(2)},{l:"Jambes",cls:"bs bs-legs",v:Math.round(gg/gt*100)+NB+"%",s:"flex-grow: "+gg.toFixed(2)}].filter(function(x){ return x.s!=="flex-grow: 0.00"; }),
+   txt:rc!=null?"Tirage ÷ poussée : "+fmt(rc,2)+(rp!=null?" ("+fmt(rp,2)+" "+prevShort+")":"")+". Poussée = pecs, épaules, triceps ; tirage = dos, biceps.":"Pas de séries de poussée sur la période."};
+  /* Radar : part de chaque muscle dans les séries, période vs comparaison. */
+  const shareOf=function(ag){ const t=ag?ag.musT:0; return MUSCLES.map(function(m){ return t?ag.mus[m[0]]/t:0; }); };
+  const sc=shareOf(cur),sp2=RC&&RC.musT?shareOf(RC):null;
+  const smax=Math.max(0.2,Math.ceil(Math.max.apply(null,sc.concat(sp2||[]))*10)/10);
+  const CX=150,CY=122,R=86,nA=MUSCLES.length;
+  const pt=function(i,f){ const an=-Math.PI/2+i*2*Math.PI/nA; return [CX+Math.cos(an)*R*f,CY+Math.sin(an)*R*f]; };
+  const poly=function(arr){ return arr.map(function(v,i){ const p=pt(i,Math.min(1,v/smax)); return p[0].toFixed(1)+","+p[1].toFixed(1); }).join(" "); };
+  o.radar={cur:poly(sc),hasPrev:!!sp2,prev:sp2?poly(sp2):"",
+   rings:[0.25,0.5,0.75,1].map(function(f){ return {p:MUSCLES.map(function(m,i){ const q=pt(i,f); return q[0].toFixed(1)+","+q[1].toFixed(1); }).join(" ")}; }),
+   axes:MUSCLES.map(function(m,i){ const q=pt(i,1); return {x:q[0].toFixed(1),y:q[1].toFixed(1)}; }),
+   labs:MUSCLES.map(function(m,i){ const q=pt(i,1.17),cx=q[0]/300*100,cy=q[1]/250*100,side=Math.abs(q[0]-CX)<8?"c":q[0]<CX?"l":"r";
+    return {t:m[1]==="Ischio-jambiers"?"Ischios":m[1],v:Math.round(sc[i]*100)+NB+"%",cls:"bl-rl "+side,s:"left: "+cx.toFixed(1)+"%; top: "+cy.toFixed(1)+"%"}; }),
+   scale:"Bord = "+Math.round(smax*100)+NB+"% des séries",
+   lc:mode==="all"?"Depuis le début":o.title,lp:mode==="all"?"4 dernières semaines":prevName+(inProg?" (même stade)":""),
+   aria:"Répartition des séries par muscle : "+MUSCLES.map(function(m,i){ return m[1]+" "+Math.round(sc[i]*100)+" %"; }).join(", ")+"."};
+  /* Carte de chaleur muscles × périodes */
+  let hcols=[];
+  if(mode==="week"){ for(let w=Math.max(weekOf(firstDn,s1n),key-7);w<=key;w++) hcols.push({k:w,a:weekStart(w,s1n),b:weekStart(w,s1n)+6,l:wl(w),on:w===key}); }
+  else { const k1=mode==="month"?key:monthKey(thr),k0=Math.max(monthKey(firstDn),k1-5); for(let k=k0;k<=k1;k++) hcols.push({k:k,a:monthStart(k),b:monthEnd(k),l:MONTHS[k%12],on:mode==="month"&&k===key}); }
+  hcols.forEach(function(h){ h.ag=blAgg(S,h.a,Math.min(h.b,thr)); });
+  const hmx=Math.max(0.0001,Math.max.apply(null,[].concat.apply([],hcols.map(function(h){ return MUSCLES.map(function(m){ return h.ag.mus[m[0]]; }); }))));
+  o.ht={style:"--n: "+hcols.length,cols:hcols.map(function(h){ return {l:h.l,cls:"ht-h"+(h.on?" on":"")}; }),
+   rows:MUSCLES.map(function(m){ return {name:m[1]==="Ischio-jambiers"?"Ischios":m[1],cells:hcols.map(function(h){ const v=h.ag.mus[m[0]],L=v<=0?0:Math.min(5,1+Math.floor(4.999*v/hmx));
+    return {v:v?String(Math.round(v)):"·",cls:"ht-c h"+L+(h.on?" on":"")+(h.b>thr&&h.a<=thr?" prog":"")}; })}; }),
+   cap:mode==="week"?"Séries par muscle sur les 8 dernières semaines jusqu'à "+o.title+".":"Séries par muscle et par mois."};
+  /* --- Records --- */
+  const recRow=function(h,e1,w,r,dn,gainTxt){ const u=unitOf(h);
+   return {name:shortName(h),px:pxOf(h),val:e1Txt(h,e1),set:"série "+setTxt(h,w,r,u),gain:gainTxt,when:dLabelW(dn)}; };
+  if(mode==="all"){
+   const ks=Object.keys(B.best).filter(function(h){ return B.first[h]&&B.best[h].e1>B.first[h].e1+0.05&&(EX[H2X[h]]||S.filter(function(x){ return x.s.ex.some(function(e){ return e.h===h; }); }).length>=3); });
+   const rs=ks.map(function(h){ const bb=B.best[h],f=B.first[h]; return {g:bb.e1/f.e1-1,row:recRow(h,bb.e1,bb.w,bb.r,bb.dn,pctTxt(bb.e1/f.e1-1)+" depuis le "+dLabel(f.dn))}; }).sort(function(x,y){ return y.g-x.g; });
+   o.rec={title:"Progression depuis la première séance",cap:"Meilleur 1RM estimé de chaque exercice, comparé à sa première séance mesurable.",list:rs.slice(0,10).map(function(x){ return x.row; }),has:rs.length>0,no:!rs.length,none:"Pas encore de progression mesurable."};
+  } else {
+   const rs=Object.keys(prEx).map(function(h){ const p=prEx[h],u=unitOf(h); return {g:p.e1/p.prev-1,row:recRow(h,p.e1,p.w,p.r,p.dn,sgn(p.e1-p.prev,1)+(u==="pl"?NB+"pl.":NB+"kg")+" ("+pctTxt(p.e1/p.prev-1)+")")}; }).sort(function(x,y){ return y.g-x.g; });
+   o.rec={title:"Records de la période",cap:"1RM estimé supérieur à toutes les séances précédentes, hors séries en qualité réduite. Variation vs le record d'avant.",list:rs.map(function(x){ return x.row; }),has:rs.length>0,no:!rs.length,none:"Aucun 1RM battu sur cette période."};
+  }
+  /* --- Exercices les plus faits --- */
+  const exA={}; cur.list.forEach(function(x){ const seenS={}; x.s.ex.forEach(function(e){ const q=exA[e.h]=exA[e.h]||{h:e.h,sets:0,ses:0,vol:0};
+   e.sets.forEach(function(z){ if(z.r>=1) q.sets++; if(z.L!=null&&z.f2!=="xa"&&z.f2!=="u") q.vol+=z.L*z.r; }); if(!seenS[e.h]){ q.ses++; seenS[e.h]=1; } }); });
+  const exL=Object.keys(exA).map(function(h){ return exA[h]; }).sort(function(x,y){ return y.sets-x.sets||y.vol-x.vol; });
+  const exMax=exL.length?exL[0].sets:1;
+  o.top={list:exL.slice(0,mode==="week"?6:8).map(function(q){ return {name:shortName(q.h),px:pxOf(q.h),v:String(q.sets),sub:plural(q.ses,"séance")+" · "+volTxt(q.vol),bar:"width: "+(q.sets/exMax*100).toFixed(1)+"%"}; }),
+   cap:plural(exL.length,"exercice")+" différent"+(exL.length>1?"s":"")+", classés par séries."};
+  /* --- Séances jour par jour, ou repères depuis le début --- */
+  const shownDn={};
+  o.days=mode==="all"?[]:cur.list.map(function(x){ const id=shownDn[x.dn]?"":"bl-j-"+x.dn; shownDn[x.dn]=1; const dd=new Date(x.dn*864e5);
+   const names=[]; x.s.ex.forEach(function(e){ const n=shortName(e.h); if(names.indexOf(n)<0) names.push(n); });
+   return {id:id,wd:WD[dd.getUTCDay()],n:String(dd.getUTCDate()),mon:MONTHS[dd.getUTCMonth()],t:x.t,spCls:"sp sp-sm sp-"+x.sp,spL:SP_NAME[x.sp],
+    meta:[durTxt(x.dur),plural(x.sets,"série"),volTxt(x.vol)].filter(Boolean).join(" · "),exs:names.join(", "),hasPr:x.prs.length>0,pr:x.prs.length>1?x.prs.length+" records":"Record",
+    hasNote:!!x.s.note,note:x.s.note}; });
+  o.hasDays=o.days.length>0;
+  if(mode==="all"){
+   const wkA={},mA={}; S.forEach(function(x){ const w=weekOf(x.dn,s1n),k=monthKey(x.dn); (wkA[w]=wkA[w]||{n:0,vol:0,w:w}); wkA[w].n++; wkA[w].vol+=x.vol; (mA[k]=mA[k]||{n:0,vol:0,k:k}); mA[k].n++; mA[k].vol+=x.vol; });
+   const bw=Object.keys(wkA).map(function(k){ return wkA[k]; }).sort(function(x,y){ return y.n-x.n||y.vol-x.vol; })[0];
+   const bmn=Object.keys(mA).map(function(k){ return mA[k]; }).sort(function(x,y){ return y.n-x.n||y.vol-x.vol; })[0];
+   const lg=S.filter(function(x){ return x.dur!=null; }).sort(function(x,y){ return y.dur-x.dur; })[0];
+   const bv=S.slice().sort(function(x,y){ return y.vol-x.vol; })[0];
+   const nEx=Object.keys(B.seen).length;
+   o.miles=[
+    {k:"Première séance",v:cap1(dLabelW(firstDn,true)),d:S[0].t},
+    {k:"Semaine la plus chargée",v:wl(bw.w),d:plural(bw.n,"séance")+", "+volTxt(bw.vol)+" ("+weekRange(bw.w,s1n)+")"},
+    {k:"Mois le plus actif",v:cap1(monthName(bmn.k,false)),d:plural(bmn.n,"séance")+", "+volTxt(bmn.vol)},
+    {k:"Plus gros volume en une séance",v:volTxt(bv.vol),d:bv.t+" du "+dLabel(bv.dn)},
+    {k:"Plus longue séance",v:lg?durTxt(lg.dur):"",d:lg?lg.t+" du "+dLabel(lg.dn):""},
+    {k:"Meilleure série de semaines",v:plural(sk.best,"semaine"),d:"au moins une séance chaque semaine"},
+    {k:"Exercices différents",v:String(nEx),d:"dont "+Object.keys(EX).filter(function(id){ return B.seen[EX[id].h]!=null; }).length+" du programme"}
+   ].filter(function(m){ return m.v; });
+  } else o.miles=[];
+  /* --- Habitudes --- */
+  const wdC=[0,0,0,0,0,0,0]; cur.list.forEach(function(x){ wdC[wdMon(x.dn)]++; });
+  const wdM=Math.max.apply(null,wdC.concat([1]));
+  const hrs=cur.hrs,hc={}; hrs.forEach(function(h){ const k=Math.floor(h); hc[k]=(hc[k]||0)+1; });
+  const hk=Object.keys(hc).map(Number).sort(function(x,y){ return hc[y]-hc[x]||x-y; })[0];
+  const slot=function(f){ return hrs.length?Math.round(hrs.filter(f).length/hrs.length*100)+NB+"%":""; };
+  o.hab={wd:wdC.map(function(v,i){ return {l:WD_S[i],v:v?String(v):"",h:"height: "+(v/wdM*100).toFixed(1)+"%",cls:"hb"+(v===wdM&&v?" mx":""),aria:WD_L[i]+" : "+plural(v,"séance")}; }),
+   start:hk!=null?hk+NB+"h":"",startL:hk!=null?"créneau le plus fréquent, de "+hk+NB+"h à "+(hk+1)+NB+"h ("+plural(hc[hk],"séance")+")":"",slots:[{l:"Avant 12 h",v:slot(function(h){ return h<12; })},{l:"12 h à 17 h",v:slot(function(h){ return h>=12&&h<17; })},{l:"Après 17 h",v:slot(function(h){ return h>=17; })}],
+   durs:["push","pull","legs","other"].map(function(sp){ const L=cur.list.filter(function(x){ return x.sp===sp&&x.dur!=null; }); return L.length?{l:SP_NAME[sp],cls:"sp sp-sm sp-"+sp,v:durTxt(L.reduce(function(t,x){ return t+x.dur; },0)/L.length),n:plural(L.length,"séance")}:null; }).filter(Boolean),
+   dens:cur.dur?fmt(cur.vol/cur.dur,0)+NB+"kg/min":"",densL:"Densité : volume ÷ durée totale"+(P&&P.dur?" ("+fmt(P.vol/P.dur,0)+NB+"kg/min "+prevShort+")":"")};
+  o.hasHab=mode!=="week";
+  /* --- Points clés --- */
+  const pts=[],seg2=function(h,t){ pts.push({h:h,t:t.replace(/\.\.$/,".")}); };
+  const pc=function(x,y){ return y?pctTxt(x/y-1):""; };
+  const topM=rows[0],lowM=rows.filter(function(r){ return BL_LEGS.indexOf(r.k)<0||gg>0; }).slice(-1)[0];
+  if(mode==="all"){
+   seg2("Depuis le début.",plural(cur.n,"séance")+" en "+fmt(nWeeks,1)+" semaines, soit "+avgW(cur.n)+" par semaine : "+durTxt(cur.dur)+" d'entraînement, "+volTxt(cur.vol)+" soulevées, "+fmtInt(cur.sets)+" séries.");
+   const pr3=(o.rec.list||[]).slice(0,3);
+   if(pr3.length) seg2("Plus fortes progressions.",pr3.map(function(r){ return r.name+" "+r.gain.split(" depuis")[0]; }).join(", ")+" (1RM estimé, meilleure séance vs première).");
+   const lw=weekOf(thr,s1n),done4=function(w0,w1){ return blAgg(S,weekStart(w0,s1n),Math.min(weekStart(w1,s1n)+6,thr)); };
+   const lastFull=weekStart(lw,s1n)+6<=thr?lw:lw-1,r4=done4(lastFull-3,lastFull),p4=done4(lastFull-7,lastFull-4);
+   if(p4.n) seg2("Rythme récent.","Sur les 4 dernières semaines terminées ("+wl(lastFull-3)+" à "+wl(lastFull)+") : "+plural(r4.n,"séance")+" et "+volTxt(r4.vol)+", contre "+p4.n+" et "+volTxt(p4.vol)+" sur les 4 précédentes ("+pc(r4.vol,p4.vol)+" de volume).");
+  } else if(cur.n){
+   const proj=inProg&&mode==="month"&&elapsed>=7?Math.round(cur.n/elapsed*len):null;
+   let fq=plural(cur.n,"séance")+" sur "+plural(cur.active,"jour");
+   if(P){ const dn=cur.n-P.n; fq+=dn===0?", autant qu'"+prevShort:dn>0?", "+dn+" de plus qu'"+prevShort:", "+(-dn)+" de moins qu'"+prevShort; }
+   seg2("Fréquence.",dot(fq)+(proj?" Au rythme actuel, environ "+proj+" séances d'ici la fin du mois.":""));
+   if(P) seg2("Charge.","Volume "+volTxt(cur.vol)+" ("+pc(cur.vol,P.vol)+"), "+fmtInt(cur.sets)+" séries ("+pc(cur.sets,P.sets)+")"+(cur.dur&&P.dur?", densité "+fmt(cur.vol/cur.dur,0)+NB+"kg/min contre "+fmt(P.vol/P.dur,0)+" "+prevShort:"")+".");
+   else seg2("Charge.","Volume "+volTxt(cur.vol)+", "+fmtInt(cur.sets)+" séries, "+fmtInt(cur.reps)+" reps.");
+  }
+  if(cur.n&&cur.musT){
+   let mt="Le plus travaillé : "+topM.name.toLowerCase()+" ("+topM.v+" séries, "+topM.share+")";
+   if(lowM&&lowM!==topM) mt+=" ; le moins : "+lowM.name.toLowerCase()+" ("+lowM.v+")";
+   if(P&&P.musT&&mode!=="all"){ const ch=MUSCLES.map(function(m){ return {n:m[1].toLowerCase(),d:cur.mus[m[0]]-P.mus[m[0]]}; }).sort(function(x,y){ return Math.abs(y.d)-Math.abs(x.d); })[0];
+    if(ch&&Math.abs(ch.d)>=1) mt+=". Plus forte variation : "+ch.n+" ("+sgnN(ch.d,setsTxt1)+" séries)"; }
+   if(!gg) mt+=". Aucune série de jambes sur la période";
+   seg2("Muscles.",mt+".");
+   if(rc!=null) seg2("Équilibre.","Tirage ÷ poussée à "+fmt(rc,2)+(rp!=null?" ("+fmt(rp,2)+" "+prevShort+")":"")+(rc>=1?" : le dos reçoit au moins autant de séries que la poussée.":" : moins de séries de tirage que de poussée."));
+  }
+  if(mode!=="all"&&cur.n){ const r0=(o.rec.list||[])[0]; seg2("Records.",nPR?plural(nPR,"exercice")+" avec un 1RM battu"+(r0?", dont "+r0.name+" à "+r0.val+", "+r0.gain.replace(" (",", ").replace(/\)$/,"")+" vs son record précédent":"")+".":"Aucun 1RM battu sur la période."); }
+  seg2("Régularité.",plural(skCur,"semaine")+" d'affilée avec au moins une séance"+(sk.best>skCur?" (record "+sk.best+")":skCur>=2?", ton record":"")+".");
+  o.pts=pts;
+  o.note="Volume = charge × reps, poids de corps inclus aux tractions, séries écartées ou d'unité incertaine exclues. Séries par muscle : 1 pour le muscle principal, 0,5 pour un secondaire. Durées et séries viennent de l'export Hevy : l'app Hevy peut afficher quelques séries de plus. Semaines du lundi au dimanche, numérotées depuis S1 ("+dLabel(s1n,true)+").";
+  return o;
+ }
  vSheet(c){
   const st=this.state,sh=st.sheet; if(!sh) return {on:false};
   const close=()=>this.closeSheet();
