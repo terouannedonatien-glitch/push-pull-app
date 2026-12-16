@@ -754,6 +754,8 @@ button.bl-cw:hover{background:var(--surface-2);color:var(--ink)}
 .bl-bal{display:flex;flex-direction:column;gap:8px}
 .bl-bb{display:flex;gap:3px;min-height:34px}
 .bs{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;padding:0 8px;border-radius:10px;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;flex-basis:0;color:var(--on-acc)}
+.bs.sm{flex-shrink:0;min-width:44px;padding:0 4px}
+.bs.sm b{display:none}
 .bs b{font-weight:650}
 .bs-push{background:var(--push)}
 .bs-pull{background:var(--pull)}

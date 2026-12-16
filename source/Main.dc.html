@@ -649,6 +649,8 @@ button.bl-cw:hover{background:var(--surface-2);color:var(--ink)}
 .bl-bal{display:flex;flex-direction:column;gap:6px}
 .bl-bb{display:flex;min-height:36px;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
 .bs{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;padding:0 6px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;flex-basis:0}
+.bs.sm{flex-shrink:0;min-width:44px;padding:0 4px}
+.bs.sm b{display:none}
 .bs b{font-weight:800}
 .bs-push{background:var(--push);color:var(--push-on)}
 .bs-pull{background:repeating-linear-gradient(135deg,var(--pull) 0 5px,var(--pull-2) 5px 9px);color:var(--pull-on)}
@@ -3252,8 +3254,9 @@ class Component extends DCLogic {
   const gp=grp(cur,BL_PUSH),gl=grp(cur,BL_PULL),gg=grp(cur,BL_LEGS),gt=gp+gl+gg||1;
   const ratio=function(ag){ const p=grp(ag,BL_PUSH); return p?grp(ag,BL_PULL)/p:null; };
   const rc=ratio(cur),rp=P?ratio(P):null;
-  o.bal={segs:[{l:"Poussée",cls:"bs bs-push",v:Math.round(gp/gt*100)+NB+"%",s:"flex-grow: "+gp.toFixed(2)},{l:"Tirage",cls:"bs bs-pull",v:Math.round(gl/gt*100)+NB+"%",s:"flex-grow: "+gl.toFixed(2)},{l:"Jambes",cls:"bs bs-legs",v:Math.round(gg/gt*100)+NB+"%",s:"flex-grow: "+gg.toFixed(2)}].filter(function(x){ return x.s!=="flex-grow: 0.00"; }),
-   txt:rc!=null?"Tirage ÷ poussée : "+fmt(rc,2)+(rp!=null?" ("+fmt(rp,2)+" "+prevShort+")":"")+". Poussée = pecs, épaules, triceps ; tirage = dos, biceps.":"Pas de séries de poussée sur la période."};
+  const bseg=function(l,c,v){ return {l:l,cls:"bs bs-"+c+(v/gt<0.16?" sm":""),v:Math.round(v/gt*100)+NB+"%",s:"flex-grow: "+v.toFixed(2),_v:v}; };
+  o.bal={segs:[bseg("Poussée","push",gp),bseg("Tirage","pull",gl),bseg("Jambes","legs",gg)].filter(function(x){ return x._v>0; }),
+   txt:(gg/gt<0.16&&gg>0?"Jambes "+Math.round(gg/gt*100)+NB+"%. ":"")+(rc!=null?"Tirage ÷ poussée : "+fmt(rc,2)+(rp!=null?" ("+fmt(rp,2)+" "+prevShort+")":"")+". Poussée = pecs, épaules, triceps ; tirage = dos, biceps.":"Pas de séries de poussée sur la période.")};
   /* Radar : part de chaque muscle dans les séries, période vs comparaison. */
   const shareOf=function(ag){ const t=ag?ag.musT:0; return MUSCLES.map(function(m){ return t?ag.mus[m[0]]/t:0; }); };
   const sc=shareOf(cur),sp2=RC&&RC.musT?shareOf(RC):null;
