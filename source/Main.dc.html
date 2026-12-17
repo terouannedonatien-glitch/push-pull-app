@@ -1570,7 +1570,7 @@ const BASE = [["Couché Smith","60 × 10, 60 × 8 (1er oct.)","1RM 80 kg"],["Inc
 const WEIGHT_TABLE = [["S0","76","76"],["S4","76,8","77,5"],["S8","77,5","79,1"],["S12","78,3","80,7"]];
 
 /* Carnet Hevy : export cumulatif, 13 séances du 22 sept. au 7 oct. 2026. [nom Hevy, séries [charge, reps, drapeau], superset, rattachement, note]. Charge 0 sur les tractions = poids de corps (PDC). */
-const DATA_THROUGH = "2026-12-12";
+const DATA_THROUGH = "2026-12-16";
 const J0 = [
  {t:"Pull",s:"2026-09-22T18:30",e:"2026-09-22T19:20",ex:[
   ["Tirage Poitrine (Poulie)",[[12,10],[12,10],[12,10]]],
@@ -1937,7 +1937,32 @@ const J0 = [
   ["Romanian Deadlift (Smith Machine)",[[40,10],[60,10],[70,10],[70,10]],0,"","Je pense mal faire le mouvement. Garder la barre la plus proche du corps."],
   ["Fente Bulgare",[[12,8],[12,10],[12,10]],0,"","10 rep de chaque cotee en marchant. Impossibke de faire des belles rep; on revient au banc. Exo le plus cardio."],
   ["Leg Press Horizontal (Machine)",[[14,10],[14,10],[14,10]]],
-  ["Leg Extension (Machine)",[[5,10],[5,10],[5,10]],0,"","5 plaques hein"]]}
+  ["Leg Extension (Machine)",[[5,10],[5,10],[5,10]],0,"","5 plaques hein"]]},
+ {t:"Push + tentative PR100kg. Levée de fesse.",s:"2026-12-13T19:53",e:"2026-12-13T20:40",note:"Description Hevy : « Ne pas compter cette séance. ».",ex:[
+  ["Extension Triceps Corde",[[20,10],[20,10],[20,10]]],
+  ["Développé Couché (Machine Smith)",[[80,1],[90,1],[100,1],[100,1],[80,3]],0,"","Tentative PR ; levee de fesse. On retente. (Ne pas prendre en compte claude). Relevee de fesse. Technique pas validee."],
+  ["Développé Couché Incliné (Machine Smith)",[[50,10]],0,"","On a force sur les 100kg ; on fait une seance un peu plus chill"],
+  ["Écartés Poulie",[[15,10],[20,10],[15,10]],0,"","Drop set ; 20 trop déséquilibré"]]},
+ {t:"Pull",s:"2026-12-14T17:38",e:"2026-12-14T18:45",note:"Description Hevy : « Bien keep pushing tractions lestée. ».",ex:[
+  ["Tractions",[[10,9],[10,6],[10,4]]],
+  ["Face Pull",[[25,10],[20,12],[20,13]],0,"","Assis ; 25 ça me tire trop. Faire 20 lent"],
+  ["Tirage Poitrine Prise Inversée (Poulie)",[[14,10],[14,10],[14,10]],0,"","Vrmnt easy ; fruits de la lestée ? Dernier dure."],
+  ["Tirage Banc Inverse Poulie Haute Double Prise",[[35,10],[35,10],[35,10]],0,"","Quasi meme charge que lancien ; bien garder les coudes le long du corps + ramener au nombril + faire bien lentement"],
+  ["Tirage Poulie Haute Unilatéral",[[25,10],[25,10],[25,10]]],
+  ["Curl Incliné Assis (Haltère)",[[12.5,10],[12.5,10],[12.5,10]]],
+  ["Curl Marteau (Haltère)",[[20,8],[20,6],[17.5,10]],0,"","Échec global séries pourries"]]},
+ {t:"Bras/Epaule",s:"2026-12-15T19:40",e:"2026-12-15T20:34",ex:[
+  ["Élévation Latérale (Haltère)",[[8,10],[10,10],[10,10],[10,10]],0,"","Curcuit (lateral frontal arrierre sous les jambes 9 7 5"],
+  ["Curl Marteau (Haltère)",[[17.5,10],[17.5,10],[17.5,9]]],
+  ["Développé Militaire (Machine Smith)",[[40,10],[50,5],[40,5],[40,10]]],
+  ["Curl Incliné Assis (Haltère)",[[12.5,10],[12.5,10],[12.5,10]],0,"","Immense pump ; superset élévation frontale latérale kickback 5kg"]]},
+ {t:"Leg",s:"2026-12-16T17:36",e:"2026-12-16T18:46",note:"Description Hevy : « Super ».",ex:[
+  ["Squat (Barbell)",[[60,10],[60,10],[65,10]],0,"","Verifier position pied et dos."],
+  ["Soulevé de Terre Roumain (Machine Smith)",[[50,10],[70,10],[70,10],[70,7]],0,"","Trop peur de me faire mal aux lombaires"],
+  ["Fente Bulgare",[[12,10],[12,10],[12,10]],0,"","Progrès évident ; cardio un peu plus Ok, exécution top sans pause ; progrès visible  ; dernier dernière vrmnt dure"],
+  ["Leg Press Horizontal (Machine)",[[15,12],[16,10],[16,10]],0,"","15 plaques ; on tente 16 en restant bien lent."],
+  ["Leg Extension (Machine)",[[6,9],[6,8],[6,7]],0,"","5 plaques hein ; à perte"],
+  ["Single Leg Glute Bridge",[[null,10],[null,10],[null,10]]]]}
 ];
 const FLAGS = {
  xa:["Écartée (aberrante).","Charge jamais utilisée dans une autre séance, 1RM estimé plus de 5 % au-dessus de la meilleure série des autres séances et plus de 10 % au-dessus des autres séries du jour (ou plus de 20 reps hors de proportion). Exclue du 1RM et du volume."],
@@ -2238,13 +2263,14 @@ function pxOf(h){ const k=PXH[h]; return k?{has:true,acc:"acc-"+(PX_PUSH[k]?"pus
 const ROLE_LABEL = {work:"travail",up:"montée",down:"baisse",xa:"écartée",hr:"> 20 reps",u:"unité ?",n:"non saisie"};
 
 /* Analyse rédigée à chaque import dans la conversation. */
-const ANALYSIS = {date:"2026-12-12",points:[
- {h:"Synthèse.",t:"Deux séances ajoutées : Bras/Épaule le 11 déc. et Jambes le 12 déc. (2e séance du split jambes), pour 45 séances au total. Fréquence stable : 1 push + 2 pull en S9, puis 1 push + 1 pull en S10 jusqu'ici. Deux retards confirmés par la bande de confiance : tractions pronation et curl marteau, tous deux 2 séances sous le plan. Les exercices jambes restent tous en calibrage (statut suspendu), l'historique est encore trop court pour un seuil de bruit fiable. Quatre exercices non reconnus (mêmes que côté V1) apparaissent en Autres exercices."},
- {x:"tractions",h:"Tractions pronation.",t:"Sous le plan 2 séances de suite (−4,2 %, seuil ±2,1 %) : contrairement à V1 qui la place encore dans la trajectoire, la bande resserrée ici détecte le retard plus tôt."},
- {x:"curl_marteau",h:"Curl marteau.",t:"Même profil, 2 séances sous le plan (−8,2 %, seuil ±2,8 %). La séance du 11 déc. à l'haltère (17,5 à 20 kg) ne suffit pas à repasser au-dessus du plan."},
- {x:"tractions_sup",h:"Tractions supination.",t:"Calibrage suspendu (3 séances propres sur 4) plutôt qu'un retard : le modèle attend une séance de plus avant de juger, contrairement à V1 qui la signale déjà en retard."},
- {x:"squat",h:"Jambes (groupe).",t:"Squat, fente bulgare, presse jambes, SDT roumain, leg extension et glute bridge restent tous en calibrage (1 à 3 séances propres sur 4, statut suspendu) : il faut encore 1 à 2 séances pour que les bandes se resserrent et que les plans deviennent fiables. Charge en nette hausse au squat (+11,4 kg vs 7 déc.) malgré le calibrage en attente."},
- {x:"tirage",h:"Tirage poitrine.",t:"En ligne (−0,2 %, seuil ±3,8 %) malgré la machine cassée depuis le 4 oct. et une séance du 10 déc. marquée d'une amplitude incomplète en note Hevy."}
+const ANALYSIS = {date:"2026-12-17",points:[
+ {h:"Synthèse.",t:"Quatre séances ajoutées : push le 13 déc., pull le 14 déc., bras/épaules le 15 déc. et jambes le 16 déc., pour 49 séances au total. Rythme push/pull stable ; le bloc jambes passe sa 3e séance, encore en calibrage sur la plupart des mouvements. Un seul retard confirmé par la bande de confiance : curl marteau, 2 séances sous le plan. La détection automatique a levé le retard sur les tractions pronation, repassées en ligne. Trois exercices non reconnus apparaissent tels quels en Autres exercices : développé militaire machine Smith, curl incliné assis haltère et écartés poulie."},
+ {x:"couche",h:"Développé couché.",t:"Pondéré 76,2 kg (bande 80 % : 74,0 à 78,4), 1RM estimé 101,6 kg, en hausse de 2,2 kg depuis le 9 déc. Statut au-dessus du plan (seuil de bruit ±3 %), tiré par une série à 100 kg × 1 le 13 déc. que Donatien a lui-même notée comme technique non validée : à confirmer avant de valider ce statut."},
+ {x:"tractions",h:"Tractions pronation.",t:"Passage au lest le 14 déc., nouveau max 111,8 kg (PDC + 10 kg × 9). Pondéré 12,7 kg de lest, statut repassé en ligne (écart −0,7 %, seuil ±2,4 %) : le retard signalé le 12 déc. est résorbé."},
+ {x:"curl_poulie",h:"Curl poulie.",t:"Pondéré 23,7 kg (bande 80 % : 22,1 à 25,2), en hausse de 1,7 kg depuis le 6 déc. Statut au-dessus du plan, écart de +20,5 % au centre de bande (32,0 kg) ; plan S12 à 26,6 kg déjà dépassé."},
+ {x:"curl_marteau",h:"Curl marteau.",t:"Pondéré 18,3 kg (bande 80 % : 17,7 à 18,9), en baisse de 0,6 kg depuis le 14 déc. Statut sous le plan, 2 séances de suite sous le plan (seuil de bruit ±3 %)."},
+ {x:"tractions_sup",h:"Tractions supination.",t:"Calibrage encore fragile : 3 séances propres sur 4, statut de calibrage suspendu. Aucune séance depuis le 4 nov., écart −13,4 % au centre de bande ; à reprogrammer pour fiabiliser la projection."},
+ {x:"squat",h:"Jambes.",t:"Bloc à sa 3e séance (7, 12, 16 déc.) : squat, SDT roumain machine Smith (hors suivi), fente bulgare, presse jambes, leg extension et glute bridge, tous encore en calibrage (1 à 3 séances propres sur 4, statut suspendu). Charges en hausse partout (squat +9 kg, presse jambes +0,7 kg, leg extension +0,4 kg), mais aucun statut n'est encore stabilisé ; le seuil de bruit du squat (±16 %) reste large tant que la bande ne s'est pas resserrée."}
 ]};
 function wkTxt(w){ return w<0?"−"+(-w):String(w); }
 function loadOnly(h,w,u){ if(w==null) return "non saisie"; if(isPdcH(h)) return w?"PDC + "+fmt(w,2)+NB+"kg":"PDC"; return fmt(w,2)+(u==="pl"?NB+"pl.":NB+"kg"); }
