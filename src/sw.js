@@ -23,8 +23,12 @@ self.addEventListener("fetch", (e) => {
   if (e.request.mode === "navigate") {
     e.respondWith(
       fetch(e.request).then((r) => {
-        const copy = r.clone();
-        caches.open(CACHE).then((c) => c.put("./", copy));
+        // Seule la page de l'app remplace la copie hors ligne, jamais une autre page du site.
+        const root = new URL("./", self.registration.scope).pathname;
+        if (r.ok && (url.pathname === root || url.pathname === root + "index.html")) {
+          const copy = r.clone();
+          caches.open(CACHE).then((c) => c.put("./", copy));
+        }
         return r;
       }).catch(() => caches.match("./"))
     );

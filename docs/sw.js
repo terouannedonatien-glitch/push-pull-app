@@ -1,6 +1,6 @@
 /* Hors ligne : tout est mis en cache à l'installation ; chaque nouvelle version publiée
    remplace l'ancienne dès que l'app est rouverte avec du réseau. */
-const VERSION = "0e11ed1c8c1c";
+const VERSION = "eee24ffafbc3";
 const FILES = ["./", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "index.html", "manifest.webmanifest", "runtime.js", "style.css", "vendor/PREACT-LICENSE", "vendor/fonts.css", "vendor/fonts/GEIST-LICENSE.txt", "vendor/fonts/Geist.woff2", "vendor/fonts/GeistMono.woff2", "vendor/preact.min.js"];
 const CACHE = "pushpull-" + VERSION;
 
@@ -23,8 +23,12 @@ self.addEventListener("fetch", (e) => {
   if (e.request.mode === "navigate") {
     e.respondWith(
       fetch(e.request).then((r) => {
-        const copy = r.clone();
-        caches.open(CACHE).then((c) => c.put("./", copy));
+        // Seule la page de l'app remplace la copie hors ligne, jamais une autre page du site.
+        const root = new URL("./", self.registration.scope).pathname;
+        if (r.ok && (url.pathname === root || url.pathname === root + "index.html")) {
+          const copy = r.clone();
+          caches.open(CACHE).then((c) => c.put("./", copy));
+        }
         return r;
       }).catch(() => caches.match("./"))
     );

@@ -849,3 +849,22 @@ button.bl-cw:hover{background:var(--surface-2);color:var(--ink)}
 }
 
 @media (prefers-reduced-motion: reduce){.app *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- iPhone et iPad ----------
+   Safari iOS 26 ferme la page sur certains onglets. On y retire les deux suspects
+   principaux : la police téléchargée (police système d'Apple à la place) et le flou
+   d'arrière-plan (barres opaques). */
+@supports (-webkit-touch-callout: none){
+  .app{--f-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;--f-mono:ui-monospace,"SF Mono",Menlo,monospace}
+  .app *,.app *::before,.app *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .top,.picker{background:var(--ground)}
+  .botnav,.tip{background:var(--surface)}
+}
+/* Mode secours, activé tout seul après un plantage détecté (voir index.html). */
+.pp-safe .app *,.pp-safe .app *::before,.pp-safe .app *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none!important;letter-spacing:0!important;animation:none!important;transition:none!important}
+.pp-safe .app{--f-sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif;--f-mono:ui-monospace,Menlo,monospace}
+.pp-safe .app li{list-style:none}
+.pp-safe .top,.pp-safe .picker{position:relative!important;top:auto!important;background:var(--ground)}
+.pp-safe .botnav,.pp-safe .tip{background:var(--surface)}
+.pp-note{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:90;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#1B1E24;color:#F2F4F7;font:13px/1.4 -apple-system,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.pp-note button{margin-left:auto;padding:2px 8px;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:inherit;font:inherit}
