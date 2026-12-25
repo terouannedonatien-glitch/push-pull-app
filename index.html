@@ -14,7 +14,40 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="preload" href="vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function () {
+  var K = "pp-crumb", S = "pp-safe", d = document.documentElement, msg = "";
+  try {
+    var c = localStorage.getItem(K), was = localStorage.getItem(S);
+    if (c) {
+      localStorage.removeItem(K);
+      localStorage.setItem(S, "1");
+      var ios = (navigator.userAgent.match(/OS (\d+(?:_\d+)*)/) || [])[1];
+      msg = "L'app a planté sur l'onglet « " + c + " »" + (was ? ", mode secours déjà actif." : ". Mode secours activé : affichage simplifié.") + (ios ? " (iOS " + ios.replace(/_/g, ".") + ")" : "");
+    }
+    if (localStorage.getItem(S)) d.classList.add("pp-safe");
+  } catch (e) {}
+  if (!(window.CSS && CSS.supports("-webkit-touch-callout", "none")) && !d.classList.contains("pp-safe")) {
+    var l = document.createElement("link");
+    l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = "anonymous"; l.href = "vendor/fonts/Geist.woff2";
+    document.head.appendChild(l);
+  }
+  var t = 0, clear = function () { try { localStorage.removeItem(K); } catch (e) {} };
+  document.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("button.nb") : null;
+    if (!b) return;
+    try { localStorage.setItem(K, b.textContent.replace(/\s+/g, " ").trim()); } catch (e) {}
+    clearTimeout(t); t = setTimeout(clear, 4000);
+  }, true);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) clear(); });
+  if (msg) document.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"), sp = document.createElement("span"), b = document.createElement("button");
+    n.className = "pp-note"; n.setAttribute("role", "status"); sp.textContent = msg;
+    b.type = "button"; b.textContent = "OK"; b.onclick = function () { n.remove(); };
+    n.appendChild(sp); n.appendChild(b); document.body.appendChild(n);
+  });
+})();
+</script>
 <link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="style.css">
 </head>
